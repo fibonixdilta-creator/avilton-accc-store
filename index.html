@@ -2,82 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avilton ACCC — Luxury Digital Books</title>
 <meta name="description" content="Welcome to Avilton ACCC. Luxury digital books, instant download, read anywhere.">
-<meta name="theme-color" content="#1e4634">
+<meta name="theme-color" content="#123524">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e4634'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d4af37' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
-<script src="config.js" defer></script>
-<script src="app.js" defer></script>
 </head>
-<body data-page="home">
-<a class="skip-link" href="#shop">Skip to books</a>
-
-<header class="site-header">
-  <a class="brand" href="index.html" aria-label="Avilton ACCC home">
-    <span class="brand-mark" aria-hidden="true">A</span>
-    <span class="brand-name">Avilton ACCC</span>
-  </a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="#shop">Shop</a>
-    <a href="#about">About</a>
-    <button class="cart-button" type="button" data-open-cart aria-haspopup="dialog">
-      Cart <span class="cart-count" data-cart-count aria-label="items in cart">0</span>
-    </button>
-  </nav>
-</header>
-
-<main>
-  <section class="hero" aria-label="Welcome to Avilton ACCC">
-    <img class="hero-img" src="hero.webp" width="1920" height="1280"
-         alt="Welcome to Avilton ACCC — Luxury Digital Books. A Parisian salon with royal green and bordeaux walls, gold ornament, green velvet chairs, small trees, and an Italian leather floor."
-         fetchpriority="high" decoding="async">
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#shop">Explore the Books</a>
-    </div>
-  </section>
-
-  <section class="shop" id="shop" aria-labelledby="shop-title">
-    <p class="eyebrow">The Collection</p>
-    <h1 class="shop-title" id="shop-title">Digital Books</h1>
-    <p class="shop-note">Sample catalogue — these five titles are placeholders and will be replaced by the real books before sales open.</p>
-    <p class="status" data-status role="status" aria-live="polite">Loading books…</p>
-    <div class="product-grid" data-product-grid></div>
-  </section>
-
-  <section class="about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">A Parisian Salon for Readers</h2>
-    <p>Avilton ACCC is a luxury digital bookshop. Every book is delivered as PDF and ePub to read on your phone, tablet, or e-reader — anywhere in the world.</p>
-    <ul class="about-points">
-      <li>Secure payment through PayPal</li>
-      <li>PDF + ePub included with every book</li>
-      <li>Delivered by email after payment confirmation</li>
-    </ul>
-  </section>
+<body class="home">
+<main class="hero" aria-label="Welcome to Avilton ACCC">
+  <h1 class="visually-hidden">Avilton ACCC — Luxury Digital Books</h1>
+  <img class="hero-img" src="hero.webp" width="1920" height="1280"
+       alt="Welcome to Avilton ACCC — Luxury Digital Books. A Parisian salon with royal green and bordeaux walls, gold ornament, green velvet chairs, small trees, and an Italian leather floor."
+       fetchpriority="high" decoding="async">
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="books.html">Explore the Books</a>
+  </div>
 </main>
-
-<footer class="site-footer">
-  <p class="footer-brand">Avilton ACCC</p>
-  <p>Luxury Digital Books — Instant Download, Read Anywhere</p>
-  <p class="footer-small">Sample catalogue. Checkout opens when the real books are ready.</p>
-</footer>
-
-<div class="cart-overlay" data-cart-overlay hidden></div>
-<aside class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
-  <div class="cart-head">
-    <h2 id="cart-title">Your Cart</h2>
-    <button class="icon-button" type="button" data-close-cart aria-label="Close cart">×</button>
-  </div>
-  <div class="cart-items" data-cart-items></div>
-  <p class="cart-empty" data-cart-empty>Your cart is empty.</p>
-  <div class="cart-foot">
-    <p class="cart-total"><span>Total</span><strong data-cart-total>$0.00</strong></p>
-    <button class="btn btn-buy" type="button" data-checkout disabled>Pay with PayPal</button>
-    <p class="cart-note" data-checkout-note></p>
-  </div>
-</aside>
-
-<noscript><p class="noscript">This shop needs JavaScript to show the books and cart.</p></noscript>
 </body>
 </html>
