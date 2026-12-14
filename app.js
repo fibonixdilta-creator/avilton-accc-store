@@ -197,6 +197,8 @@ function renderFeatured(){
     btn.setAttribute("aria-label","Download "+p.title);
     btn.addEventListener("click",()=>openProduct(p.id));
     card.append(btn);
+    card.addEventListener("click",(e)=>{ if(e.target!==btn) openProduct(p.id); });
+    card.title="View "+p.title;
     return card;
   }));
 }
@@ -246,13 +248,59 @@ function renderCart(){
 
 /* ---------- product modal / page ---------- */
 function detailNode(p){
-  const wrap=el("div","detail");
-  const left=el("div"); left.append(coverNode(p));
-  const info=el("div");
+  const wrap=el("div","detail leather-page");
+  /* Elegant back button (closes the full-screen page / returns home) */
+  const back=el("button","leather-back","←  Back to the Salon"); back.type="button";
+  back.setAttribute("aria-label","Back to the salon");
+  back.addEventListener("click",()=>{
+    if($("[data-product-modal]")) closeProduct();
+    else window.location.href="index.html";
+  });
+  wrap.append(back);
+
+  /* ---- Promo gallery: 3 images, click thumb to switch, click main to zoom ---- */
+  const gallery=el("div","promo-gallery");
+  const frame=el("div","promo-frame");
+  const main=document.createElement("img");
+  main.className="promo-main"; main.alt=p.title+" — promotional image";
+  main.loading="eager"; main.decoding="sync";
+  const zoomHint=el("span","promo-zoom-hint","Tap to zoom");
+  frame.append(main,zoomHint);
+  const shots=[
+    {src:p.cover||"hall-luxury-v15.webp",label:"The Cover",cls:""},
+    {src:"hall-luxury-v15.webp",label:"The Salon",cls:"promo-salon"},
+    {src:p.cover||"hall-luxury-v15.webp",label:"Cover Detail",cls:"promo-detail-shot"}
+  ];
+  const thumbs=el("div","promo-thumbs");
+  const thumbBtns=shots.map((shot,i)=>{
+    const b=el("button","promo-thumb"); b.type="button";
+    b.setAttribute("aria-label","Show promotional image: "+shot.label);
+    b.setAttribute("aria-pressed",String(i===0));
+    const t=document.createElement("img"); t.src=shot.src; t.alt=""; t.loading="lazy";
+    if(shot.cls) t.className=shot.cls;
+    const tw=el("span","promo-thumb-imgwrap"); tw.append(t);
+    b.append(tw,el("span","promo-thumb-label",shot.label));
+    b.addEventListener("click",()=>{
+      main.src=shot.src;
+      main.className="promo-main "+shot.cls;
+      frame.classList.remove("zoomed");
+      thumbBtns.forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));
+    });
+    thumbs.append(b); return b;
+  });
+  main.src=shots[0].src;
+  frame.addEventListener("click",()=>frame.classList.toggle("zoomed"));
+  gallery.append(frame,thumbs);
+
+  /* ---- Book information ---- */
+  const info=el("div","leather-info");
+  info.append(el("p","leather-eyebrow","◆  "+p.category+"  ◆"));
   const h=el("h2","detail-title",p.title); h.id="modal-title"; info.append(h);
-  info.append(el("p","card-meta","by "+p.author));
+  info.append(el("p","leather-author","by "+p.author));
   const stars=el("p","stars","★★★★★"); stars.setAttribute("aria-label","Rated five stars");
   info.append(stars);
+  info.append(el("p","leather-meta",
+    p.category+"  •  "+p.pages+" Pages  •  "+p.format+"  •  "+p.language));
   info.append(el("p","detail-desc",p.description));
   const facts=el("ul","detail-facts");
   for(const [k,v] of [["Category",p.category],["Format",p.format],
@@ -264,13 +312,15 @@ function detailNode(p){
   info.append(facts);
   info.append(el("p","detail-price",money(p.price)));
   const actions=el("div","detail-actions");
-  const add=el("button","btn btn-cart","Add to Cart"); add.type="button";
-  add.addEventListener("click",()=>{ closeProduct(); addToCart(p.id); });
-  const buy=el("button","btn btn-buy","Buy Now"); buy.type="button";
+  const buy=el("button","btn btn-buy leather-buy","Buy Now"); buy.type="button";
   buy.setAttribute("aria-label","Buy "+p.title+" now with PayPal");
   buy.addEventListener("click",()=>buyNow(p));
-  actions.append(add,buy); info.append(actions);
-  wrap.append(left,info); return wrap;
+  const add=el("button","btn btn-cart leather-add","Add to Cart"); add.type="button";
+  add.addEventListener("click",()=>{ closeProduct(); addToCart(p.id); });
+  actions.append(buy,add); info.append(actions);
+  info.append(el("p","leather-note",
+    "Secure payment with PayPal · Delivered by email · PDF + ePub, read anywhere"));
+  wrap.append(gallery,info); return wrap;
 }
 function openProduct(id){
   const p=catalogue.get(id); if(!p) return;
@@ -280,7 +330,7 @@ function openProduct(id){
     modal.hidden=false;
     const ov=$("[data-product-overlay]"); if(ov) ov.hidden=false;
     document.body.style.overflow="hidden";
-    $("[data-close-product]")?.focus();
+    detail.querySelector(".leather-back")?.focus({preventScroll:true});
   } else {
     window.location.href="product.html?id="+encodeURIComponent(id);
   }

@@ -318,3 +318,148 @@ body[data-page="home"]{height:100dvh;overflow:hidden;
   .detail-facts{line-height:1.65;margin:.4rem 0}
   .detail-price{margin:.45rem 0 .7rem}
 }
+
+/* ===== v20: Shop Now removed; full-screen Italian-leather book page =====
+   Stage composition/metrics preserved exactly: an invisible spacer keeps
+   the approved 1600x900 layout where the Shop Now button used to sit. */
+.pc-stage .stage-shop-spacer{height:55px;flex:none}
+.stage-card{cursor:pointer}
+
+/* Full-screen book page (not a small modal): Italian leather, gold stitching,
+   double gold frame, emerald / bordeaux / gold / cream, classical serif. */
+.product-modal{inset:0;transform:none;width:100%;height:100dvh;max-height:none;
+  border-radius:0;border:0;padding:0;overflow-y:auto;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.14),transparent 55%),
+    radial-gradient(90% 70% at 85% 100%,rgba(94,28,44,.55),transparent 60%),
+    radial-gradient(90% 70% at 8% 100%,rgba(27,53,42,.8),transparent 60%),
+    repeating-radial-gradient(circle at 18% 22%,rgba(255,240,200,.028) 0 1px,transparent 1px 4px),
+    repeating-radial-gradient(circle at 72% 64%,rgba(0,0,0,.16) 0 1px,transparent 1px 5px),
+    linear-gradient(155deg,#2A1A1E 0%,#3D1420 34%,#1B352A 72%,#12261E 100%)}
+.product-modal .modal-close{display:none}
+body[data-page="product"]{
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.14),transparent 55%),
+    linear-gradient(155deg,#2A1A1E 0%,#3D1420 34%,#1B352A 72%,#12261E 100%)}
+body[data-page="product"] .product-detail{max-width:none;padding:5.4rem clamp(.7rem,3vw,2.5rem) 1rem}
+.leather-page{position:relative;max-width:1320px;margin:0 auto;min-height:100%;
+  display:grid;grid-template-columns:minmax(340px,560px) 1fr;
+  gap:clamp(1.6rem,4vw,4rem);align-items:start;
+  padding:clamp(3.4rem,6vh,4.6rem) clamp(1.4rem,4vw,4rem) clamp(2.4rem,6vh,4rem)}
+/* double gold frame + gold stitching, like a bound leather cover */
+.leather-page::before{content:"";position:absolute;inset:14px;pointer-events:none;
+  border:2px solid rgba(212,175,55,.75);border-radius:10px;
+  outline:1px solid rgba(212,175,55,.4);outline-offset:5px}
+.leather-page::after{content:"";position:absolute;inset:27px;pointer-events:none;
+  border:2px dashed rgba(243,220,142,.55);border-radius:7px}
+.leather-back{position:absolute;top:2.5rem;left:clamp(1.6rem,4vw,4rem);z-index:3;
+  padding:.78rem 1.9rem;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(61,20,32,.92),rgba(27,53,42,.94));
+  border:1px solid #D4AF37;color:#F3DC8E;
+  font-family:var(--serif);font-size:1.12rem;font-weight:700;letter-spacing:.05em;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),0 12px 28px rgba(0,0,0,.55)}
+.leather-back:hover,.leather-back:focus-visible{background:var(--gold-grad);color:var(--emerald);outline:none}
+
+/* Promo gallery: 3 images */
+.promo-gallery{position:relative;z-index:1}
+.promo-frame{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;
+  border:1px solid rgba(212,175,55,.7);
+  outline:1px solid rgba(212,175,55,.35);outline-offset:5px;
+  box-shadow:0 34px 70px rgba(0,0,0,.65);background:#0D1F17}
+.promo-frame.zoomed{cursor:zoom-out}
+.promo-main{display:block;width:100%;height:min(64dvh,640px);object-fit:cover;
+  transition:transform .45s ease}
+.promo-main.promo-detail-shot{transform:scale(1.85);transform-origin:38% 30%}
+.promo-frame.zoomed .promo-main{transform:scale(1.7)}
+.promo-frame.zoomed .promo-main.promo-detail-shot{transform:scale(2.6)}
+.promo-zoom-hint{position:absolute;right:.8rem;bottom:.8rem;padding:.3rem .85rem;
+  border-radius:999px;background:rgba(18,38,30,.82);border:1px solid rgba(212,175,55,.6);
+  color:#F3DC8E;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.promo-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.05rem}
+.promo-thumb{padding:.45rem;border-radius:12px;cursor:pointer;text-align:center;
+  background:rgba(18,38,30,.72);border:1px solid rgba(217,185,91,.4);
+  box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.promo-thumb img{display:block;width:100%;height:92px;object-fit:cover;border-radius:8px}
+.promo-thumb img.promo-detail-shot{transform:scale(1.6);transform-origin:38% 30%}
+.promo-thumb{overflow:hidden}
+.promo-thumb-label{display:block;margin-top:.42rem;color:#E9D9AE;
+  font-family:var(--serif);font-size:1rem;font-weight:700;letter-spacing:.04em}
+.promo-thumb[aria-pressed="true"]{border-color:#F3DC8E;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.65),0 12px 26px rgba(0,0,0,.55)}
+.promo-thumb[aria-pressed="true"] .promo-thumb-label{color:#F3DC8E}
+
+/* Book information */
+.leather-info{position:relative;z-index:1;padding-top:.4rem}
+.leather-eyebrow{margin:0;color:#D4AF37;letter-spacing:.32em;text-transform:uppercase;
+  font-size:.8rem;font-weight:600}
+.leather-info .detail-title{font-family:var(--display);font-size:clamp(2.6rem,5vw,4.3rem);
+  line-height:1.08;margin:.55rem 0 .3rem;letter-spacing:.02em;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.6))}
+.leather-author{font-family:var(--serif);font-style:italic;font-size:1.35rem;
+  color:#E9D9AE;margin:0}
+.leather-info .stars{font-size:1.25rem;margin:.65rem 0 .2rem}
+.leather-meta{font-family:var(--serif);font-size:1.22rem;color:#F5EBD4;
+  letter-spacing:.03em;margin:.45rem 0 1rem;
+  padding:.7rem 0;border-top:1px solid rgba(212,175,55,.45);
+  border-bottom:1px solid rgba(212,175,55,.45)}
+.leather-info .detail-desc{font-family:var(--serif);font-size:1.42rem;line-height:1.65;
+  color:#F1E6C8;margin:0 0 1.1rem}
+.leather-info .detail-facts{font-size:1rem;line-height:2;color:#D8C9A3;margin:0 0 .6rem}
+.leather-info .detail-price{font-family:var(--display);font-size:clamp(2.4rem,4.5vw,3.6rem);
+  font-weight:700;margin:.7rem 0 1.3rem;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Big elegant buttons: pill plaques with double gold frame + diamonds */
+.leather-info .detail-actions{display:flex;flex-direction:column;gap:1rem;max-width:520px}
+.leather-buy,.leather-add{position:relative;width:100%;border-radius:999px;cursor:pointer;
+  font-family:var(--serif);font-weight:700;letter-spacing:.07em}
+.leather-buy{padding:1.25rem 2.5rem;font-size:1.65rem;border:1px solid #F3DC8E;
+  background:var(--gold-grad);color:var(--emerald);
+  box-shadow:inset 0 0 0 3px rgba(18,38,30,.5),inset 0 0 0 5px rgba(243,220,142,.8),
+    0 18px 38px rgba(0,0,0,.6)}
+.leather-add{padding:1.1rem 2.5rem;font-size:1.45rem;border:1px solid #D4AF37;
+  background:linear-gradient(180deg,#5E1C2C,#3D1420);color:#F3DC8E;
+  box-shadow:inset 0 0 0 3px rgba(212,175,55,.35),0 16px 34px rgba(0,0,0,.55)}
+.leather-buy::before,.leather-buy::after,.leather-add::before,.leather-add::after{
+  content:"◆";position:absolute;top:50%;transform:translateY(-50%);font-size:.72rem;opacity:.85}
+.leather-buy::before,.leather-add::before{left:1.5rem}
+.leather-buy::after,.leather-add::after{right:1.5rem}
+.leather-buy:hover,.leather-add:hover{filter:brightness(1.1)}
+.leather-note{margin:1.15rem 0 0;color:#D8C9A3;font-size:.92rem;letter-spacing:.02em}
+
+@media (max-width:820px){
+  .leather-page{grid-template-columns:1fr;gap:1.5rem;
+    padding:5.6rem 1.35rem 3rem}
+  .leather-page::before{inset:9px}
+  .leather-page::after{inset:19px}
+  .leather-back{top:1.7rem;left:1.35rem;padding:.72rem 1.6rem;font-size:1.05rem}
+  .promo-main{height:48dvh}
+  .promo-thumb img{height:74px}
+  .promo-thumb-label{font-size:.92rem}
+  .leather-info .detail-title{font-size:2.55rem}
+  .leather-info .detail-desc{font-size:1.3rem}
+  .leather-info .detail-actions{max-width:none}
+  .leather-buy{padding:1.2rem 2rem;font-size:1.55rem}
+  .leather-add{padding:1.05rem 2rem;font-size:1.35rem}
+  body[data-page="product"] .product-detail{padding:4.9rem .45rem 1rem}
+}
+/* v20 fixes from visual QA: no clipped text, back button clear of gallery */
+.leather-page{padding-top:clamp(5.6rem,9vh,6.8rem)}
+.promo-gallery,.leather-info{min-width:0}
+.leather-meta,.leather-info .detail-desc{overflow-wrap:break-word}
+.promo-thumb{display:flex;flex-direction:column}
+.promo-thumb img{flex:0 0 auto}
+.promo-thumb-label{flex:0 0 auto}
+@media (max-width:820px){
+  .leather-page{padding-top:5.6rem}
+  .leather-meta{font-size:1.12rem;line-height:1.5}
+}
+.leather-info .detail-actions .leather-buy{padding:1.25rem 2.5rem;font-size:1.65rem}
+.leather-info .detail-actions .leather-add{padding:1.1rem 2.5rem;font-size:1.45rem}
+@media (max-width:820px){
+  .leather-info .detail-actions .leather-buy{padding:1.2rem 2rem;font-size:1.55rem}
+  .leather-info .detail-actions .leather-add{padding:1.05rem 2rem;font-size:1.35rem}
+}
+.promo-thumb-imgwrap{display:block;height:92px;overflow:hidden;border-radius:8px;flex:0 0 auto}
+.promo-thumb-imgwrap img{height:100%}
+@media (max-width:820px){.promo-thumb-imgwrap{height:74px}}
