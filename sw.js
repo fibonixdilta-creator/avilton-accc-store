@@ -1,11 +1,12 @@
 "use strict";
-/* Avilton ACCC offline service worker.
-   Same-origin only. HTML/JSON: network-first, cache fallback (fresh prices
-   online, full store offline). Static assets: cache-first. */
-const CACHE = "avilton-v24";
+/* Avilton ACCC service worker v25.
+   On activation it deletes EVERY old cache, claims clients immediately,
+   and always fetches HTML/JS/CSS/JSON fresh from the network (cache only
+   as offline fallback) so updates reach phones instantly. */
+const CACHE = "avilton-v25";
 const ASSETS = [
   "./", "./index.html", "./books.html", "./product.html", "./about.html", "./404.html",
-  "./styles.css", "./app.js", "./config.js", "./register.js",
+  "./styles-v25.css", "./app-v25.js", "./config-v25.js", "./register-v25.js",
   "./products.json", "./hall-luxury-v15.webp",
   "./book-golden-codex.webp", "./book-nocturne-light.webp",
   "./book-verdant-principles.webp", "./book-modern-elegance.webp", "./manifest.webmanifest",
@@ -15,7 +16,9 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -34,7 +37,7 @@ self.addEventListener("fetch", (event) => {
   const fresh = event.request.mode === "navigate" || /\.(json|css|js|html)$/.test(url.pathname);
   if (fresh) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-store" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(event.request, copy));

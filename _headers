@@ -9,22 +9,25 @@
   Cross-Origin-Resource-Policy: same-origin
 
 /*.html
-  Cache-Control: no-cache
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+
+/
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
 /*.js
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache, must-revalidate
 
 /*.css
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache, must-revalidate
 
 /*.json
-  Cache-Control: no-cache
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
 /*.webp
   Cache-Control: public, max-age=604800, immutable
 
 /sw.js
-  Cache-Control: no-cache
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
   Service-Worker-Allowed: /
 
 /manifest.webmanifest
