@@ -2,7 +2,7 @@
 /* Avilton ACCC offline service worker.
    Same-origin only. HTML/JSON: network-first, cache fallback (fresh prices
    online, full store offline). Static assets: cache-first. */
-const CACHE = "avilton-v3";
+const CACHE = "avilton-v4";
 const ASSETS = [
   "./", "./index.html", "./books.html", "./product.html", "./about.html", "./404.html",
   "./styles.css", "./app.js", "./config.js", "./register.js",
@@ -28,7 +28,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  const fresh = event.request.mode === "navigate" || url.pathname.endsWith(".json");
+  const fresh = event.request.mode === "navigate" || /\.(json|css|js|html)$/.test(url.pathname);
   if (fresh) {
     event.respondWith(
       fetch(event.request)
