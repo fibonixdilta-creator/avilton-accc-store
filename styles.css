@@ -160,52 +160,61 @@ a{color:#F3DC8E}
   .nav-dot{font-size:.5rem}
   .cart-count{min-width:1rem;height:1rem;font-size:.6rem;margin-left:.12rem;padding:0 .22rem}
 
-  /* Home = exactly one screen, no page scroll, no giant empty bands.
-     Rows: title / carousel (flexes) / Shop Now. The cover image absorbs
-     whatever height remains, so Download + Shop Now are always visible. */
+  /* Home = exactly one screen, EVERYTHING in front of the customer:
+     header / title / ALL FOUR books in a big 2x2 grid / Shop Now.
+     No carousel, no hidden books, no scroll, no crowding: the grid
+     flexes to fill the screen and the covers absorb the height. */
   body[data-page="home"]{height:100dvh;overflow:hidden}
   body[data-page="home"] main{height:100%}
   .stage{height:100dvh;min-height:0;display:grid;
     grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;
-    gap:clamp(.75rem,2dvh,1.2rem);
-    padding:calc(3.9rem + env(safe-area-inset-top)) 0
-      max(1rem,env(safe-area-inset-bottom));
+    gap:clamp(.5rem,1.4dvh,.9rem);
+    padding:calc(3.55rem + env(safe-area-inset-top)) .65rem
+      max(.7rem,env(safe-area-inset-bottom));
     /* Portrait framing: cover-crop centred on the left library wing so
        shelves, arched window, indoor tree and emerald armchairs are
-       actually visible on a phone; lighter veil so the design shows. */
+       actually visible around the cards; lighter veil so design shows. */
     background:linear-gradient(rgba(18,38,30,.16),rgba(18,38,30,.34)),
       url("hall-luxury-v15.webp?v=15") 5% 42%/cover no-repeat}
-  .stage-title{padding:0 1rem}
-  .stage-title h1{font-size:clamp(1.35rem,min(7vw,4.6dvh),2.3rem);line-height:1.12}
-  .stage-sub{font-size:clamp(.92rem,min(4.3vw,2.8dvh),1.3rem);margin-top:.3rem}
-  .stage-tag{font-size:clamp(.82rem,min(3.8vw,2.5dvh),1.1rem);margin-top:.2rem}
+  .stage-title{padding:0 .5rem}
+  .stage-title h1{font-size:clamp(1.3rem,min(6.8vw,4dvh),2.15rem);line-height:1.1}
+  .stage-sub{font-size:clamp(.9rem,min(4.2vw,2.5dvh),1.25rem);margin-top:.22rem}
+  .stage-tag{font-size:clamp(.8rem,min(3.7vw,2.2dvh),1.05rem);margin-top:.12rem}
 
-  /* ONE centred card only: side margins centre it, and the wide gap pushes
-     the next card fully off-screen — no distracting peek at the edge. */
-  .stage-cards{display:flex;overflow-x:auto;overflow-y:hidden;
-    scroll-snap-type:x mandatory;align-items:center;
-    gap:18vw;padding:.4rem 9vw .6rem;width:100%;height:100%;min-height:0;
-    scrollbar-width:none}
-  .stage-cards::-webkit-scrollbar{display:none}
-  .stage-card{flex:0 0 min(82vw,330px);scroll-snap-align:center;
-    max-height:100%;display:grid;justify-items:center;
-    padding:clamp(.8rem,2dvh,1.1rem) 1rem clamp(.9rem,2.2dvh,1.2rem)}
-  /* Cover height is capped by the viewport so the whole card (cover +
-     title + meta + price + Download) always fits above Shop Now. */
+  /* ALL FOUR books, 2x2, filling the screen between title and Shop Now. */
+  .stage-cards{display:grid;grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;gap:clamp(.5rem,1.6vw,.75rem);
+    width:100%;height:100%;min-height:0}
+  .stage-card{min-height:0;min-width:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:clamp(.45rem,1.2dvh,.8rem) .45rem clamp(.5rem,1.3dvh,.85rem);
+    border-radius:16px}
+  /* Cover height scales with the viewport so cover + title + meta +
+     price + Download fit inside each half-screen card, big and clear. */
   .stage-card .cover-img{width:auto;max-width:100%;aspect-ratio:760/927;
-    height:min(calc((82vw - 2rem)*1.22),calc(100dvh - 25rem));
-    object-fit:cover;object-position:center;border-radius:10px}
-  .stage-card h3{font-size:clamp(1.12rem,min(5.4vw,3.2dvh),1.55rem);
-    margin:clamp(.55rem,1.5dvh,.85rem) 0 .2rem}
-  .stage-meta{font-size:clamp(.68rem,3vw,.8rem)}
-  .stage-price{font-size:clamp(.95rem,min(4.4vw,2.8dvh),1.15rem);
-    margin:.4rem 0 clamp(.6rem,1.6dvh,.85rem)}
-  .btn-download{padding:clamp(.55rem,1.6dvh,.8rem) 2.2rem;
-    font-size:clamp(.85rem,min(4vw,2.6dvh),1rem)}
-  .btn-shop{height:clamp(2.6rem,6.2dvh,3.2rem);padding:0 3rem;
-    font-size:clamp(.95rem,min(4.4vw,2.8dvh),1.08rem)}
+    height:clamp(54px,calc(50dvh - 15.1rem),176px);
+    object-fit:cover;object-position:center;border-radius:9px}
+  .stage-card h3{font-size:clamp(.88rem,min(4.6vw,2.6dvh),1.3rem);
+    line-height:1.08;margin:clamp(.3rem,.9dvh,.55rem) 0 .1rem}
+  .stage-meta{font-size:clamp(.6rem,min(3vw,1.7dvh),.78rem);line-height:1.25}
+  .stage-price{font-size:clamp(.88rem,min(4.3vw,2.4dvh),1.12rem);
+    margin:.2rem 0 clamp(.35rem,1dvh,.6rem)}
+  .btn-download{padding:clamp(.38rem,1.2dvh,.62rem) clamp(.9rem,4vw,1.7rem);
+    font-size:clamp(.78rem,min(3.8vw,2.2dvh),.98rem);white-space:nowrap}
+  .btn-shop{height:clamp(2.5rem,5.8dvh,3.1rem);padding:0 3rem;
+    font-size:clamp(.95rem,min(4.4vw,2.6dvh),1.08rem)}
 
   .detail{grid-template-columns:1fr}
   .product-modal{padding:1.4rem}
   .panel-close{top:4.2rem}
+}
+
+@media (max-width:760px) and (max-height:680px){
+  /* Short phones: slimmer title/shop rows so covers stay big, all 4 fit. */
+  .stage{gap:.45rem;padding-top:calc(3.2rem + env(safe-area-inset-top))}
+  .stage-title h1{font-size:clamp(1.12rem,5.6vw,1.45rem)}
+  .stage-sub{font-size:.88rem;margin-top:.12rem}
+  .stage-tag{font-size:.78rem;margin-top:.05rem}
+  .stage-card .cover-img{height:clamp(56px,calc(50dvh - 13.4rem),96px)}
+  .btn-shop{height:2.35rem}
 }
