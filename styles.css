@@ -218,3 +218,42 @@ a{color:#F3DC8E}
   .stage-card .cover-img{height:clamp(56px,calc(50dvh - 13.4rem),96px)}
   .btn-shop{height:2.35rem}
 }
+
+/* ===== PC-size stage (1600x900) scaled proportionally to any screen =====
+   Younes: phone must show the full PC composition like the desktop shot:
+   header, central title, 4 cards in ONE row, Shop Now, luxury background
+   visible around the cards. The fixed 1600x900 stage is scaled by JS
+   (--pc-scale) to fit the screen width/height: no crop, no h-scroll. */
+body[data-page="home"]{height:100dvh;overflow:hidden;
+  background:linear-gradient(rgba(18,38,30,.22),rgba(18,38,30,.38)),
+    url("hall-luxury-v15.webp?v=15") center/cover no-repeat var(--emerald)}
+.pc-frame{position:fixed;inset:0;overflow:hidden}
+.pc-stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+  transform:translate(-50%,-50%) scale(var(--pc-scale,1));
+  transform-origin:center center;flex:none}
+.pc-stage .topbar{position:absolute;inset:0 0 auto 0;padding:14px 56px;gap:24px;flex-wrap:nowrap}
+.pc-stage .brand-name{font-size:27px;letter-spacing:.04em}
+.pc-stage .main-nav{gap:14px;flex-wrap:nowrap}
+.pc-stage .main-nav button{font-size:16px;padding:6px 2px;letter-spacing:.03em;white-space:nowrap}
+.pc-stage .nav-dot{font-size:11px}
+.pc-stage .cart-count{min-width:22px;height:22px;font-size:12px;margin-left:6px;padding:0 6px}
+.pc-stage main{height:100%}
+.pc-stage .stage{height:900px;min-height:900px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px;padding:86px 56px 30px;
+  background:linear-gradient(rgba(18,38,30,.16),rgba(18,38,30,.30)),
+    url("hall-luxury-v15.webp?v=15") center/cover no-repeat}
+.pc-stage .stage-title{padding:0;text-align:center}
+.pc-stage .stage-title h1{font-size:66px;line-height:1.08}
+.pc-stage .stage-sub{font-size:29px;margin-top:6px}
+.pc-stage .stage-tag{font-size:23px;margin-top:4px}
+.pc-stage .stage-cards{display:grid;grid-template-columns:repeat(4,300px);
+  grid-template-rows:none;gap:28px;width:auto;height:auto;min-height:0}
+.pc-stage .stage-card{display:block;min-height:0;min-width:0;text-align:center;
+  padding:16px 16px 20px;border-radius:18px}
+.pc-stage .stage-card .cover-img{width:100%;height:auto;max-width:none;
+  aspect-ratio:760/927;object-fit:cover;border-radius:10px}
+.pc-stage .stage-card h3{font-size:27px;line-height:1.1;margin:14px 0 3px}
+.pc-stage .stage-meta{font-size:14px;line-height:1.3}
+.pc-stage .stage-price{font-size:20px;margin:7px 0 12px}
+.pc-stage .btn-download{padding:11px 30px;font-size:16px;white-space:nowrap}
+.pc-stage .btn-shop{height:auto;padding:16px 58px;font-size:19px}

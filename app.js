@@ -364,7 +364,20 @@ function bindChrome(){
   }catch{}
 }
 
+
+/* PC-size stage: 1600x900 composition scaled proportionally to fit any
+   screen (phone included) with no cropping and no horizontal scroll. */
+function fitPcStage(){
+  const stage=$("[data-pc-stage]");
+  if(!stage) return;
+  const scale=Math.min(window.innerWidth/1600, window.innerHeight/900);
+  stage.style.setProperty("--pc-scale", String(scale));
+}
+window.addEventListener("resize", fitPcStage);
+window.addEventListener("orientationchange", fitPcStage);
+
 async function start(){
+  fitPcStage();
   bindChrome();
   const status=$("[data-status]");
   try{ await loadCatalogue(); }
