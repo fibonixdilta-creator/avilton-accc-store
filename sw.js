@@ -2,12 +2,13 @@
 /* Avilton ACCC offline service worker.
    Same-origin only. HTML/JSON: network-first, cache fallback (fresh prices
    online, full store offline). Static assets: cache-first. */
-const CACHE = "avilton-v4";
+const CACHE = "avilton-v5";
 const ASSETS = [
   "./", "./index.html", "./books.html", "./product.html", "./about.html", "./404.html",
   "./styles.css", "./app.js", "./config.js", "./register.js",
   "./products.json", "./hero.webp", "./storefront.jpg", "./manifest.webmanifest",
-  "./icon-192.png", "./icon-512.png"
+  "./icon-192.png", "./icon-512.png",
+  "./admin.html", "./admin.css", "./admin.js", "./engine.js"
 ];
 
 self.addEventListener("install", (event) => {
