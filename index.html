@@ -7,9 +7,9 @@
 <meta name="description" content="Welcome to Avilton ACCC. Luxury digital books, instant download, read anywhere.">
 <meta name="theme-color" content="#0e2a1c">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script src="config.js" defer></script>
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
@@ -31,26 +31,14 @@
 </header>
 
 <main>
-  <!-- ===== Hero: full phone screen, coded Parisian library ===== -->
-  <section class="hero" id="home" aria-label="Welcome to Avilton ACCC">
-    <div class="room" aria-hidden="true">
-      <div class="shelf shelf-l"></div><div class="shelf shelf-r"></div>
-      <div class="arch arch-l"></div><div class="arch arch-r"></div>
-      <div class="panel panel-l"></div><div class="panel panel-r"></div>
-      <div class="lamp lamp-l"></div><div class="lamp lamp-r"></div>
-      <div class="floor"></div>
+  <!-- ===== Stage: hall photo as background only, real HTML on top ===== -->
+  <section class="stage" id="home" aria-label="Avilton ACCC — Luxury Digital Books">
+    <div class="stage-title">
+      <h1>Avilton ACCC</h1>
+      <p class="stage-sub">· Luxury Digital Books ·</p>
+      <p class="stage-tag">Instant Download, Read Anywhere</p>
     </div>
-    <div class="hero-inner">
-      <p class="hero-welcome">Welcome to</p>
-      <h1 class="hero-title">Avilton ACCC</h1>
-      <p class="hero-sub">· Luxury Digital Books ·</p>
-      <p class="hero-tag">Instant Download, Read Anywhere</p>
-      <p class="hero-desc">A Parisian reading salon in your pocket — rare, beautiful
-        digital books delivered to your email the moment you order.</p>
-      <button class="btn-gold btn-shop" type="button" data-nav="books">Shop Now</button>
-      <button class="btn-ghost" type="button" data-nav="categories">Browse Categories</button>
-      <p class="hero-scroll" aria-hidden="true">↓</p>
-    </div>
+    <div class="stage-cards" data-featured aria-label="Featured books"></div>
   </section>
 
   <!-- ===== Books ===== -->

@@ -2,11 +2,11 @@
 /* Avilton ACCC offline service worker.
    Same-origin only. HTML/JSON: network-first, cache fallback (fresh prices
    online, full store offline). Static assets: cache-first. */
-const CACHE = "avilton-v8";
+const CACHE = "avilton-v9";
 const ASSETS = [
   "./", "./index.html", "./books.html", "./product.html", "./about.html", "./404.html",
   "./styles.css", "./app.js", "./config.js", "./register.js",
-  "./products.json", "./manifest.webmanifest",
+  "./products.json", "./hall.webp", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png",
   "./admin.html", "./admin.css", "./admin.js", "./engine.js"
 ];

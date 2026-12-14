@@ -158,6 +158,46 @@ function renderBooks(){
       (activeCategory==="All"?"":" in "+activeCategory)
     : "";
 }
+
+/* ---------- featured stage cards (reference layout) ---------- */
+function stageCover(p){
+  const kind = p.id.includes("golden") ? "golden"
+    : p.id.includes("nocturne") ? "nocturne"
+    : p.id.includes("verdant") ? "verdant" : "modern";
+  const c = el("div","stage-cover cover-art-"+kind);
+  c.setAttribute("aria-hidden","true");
+  if(kind==="golden") c.append(el("span","art-title",p.title));
+  if(kind==="nocturne"){
+    for(const [x,y] of [[18,16],[72,12],[30,68],[80,60],[55,26],[12,45],[88,34]]){
+      const st=el("span","art-star"); st.style.left=x+"%"; st.style.top=y+"%"; c.append(st);
+    }
+  }
+  if(kind==="verdant"){
+    for(let i=0;i<7;i++){
+      const leaf=el("span","art-leaf");
+      leaf.style.left=(30+ (i%2? 22:-4))+"%";
+      leaf.style.top=(8+i*12)+"%";
+      leaf.style.transform="rotate("+(i%2?38:-38)+"deg)";
+      c.append(leaf);
+    }
+  }
+  return c;
+}
+function renderFeatured(){
+  const box=$("[data-featured]"); if(!box) return;
+  box.replaceChildren(...[...catalogue.values()].slice(0,4).map(p=>{
+    const card=el("article","stage-card");
+    card.append(stageCover(p));
+    card.append(el("h3","",p.title));
+    card.append(el("p","stage-meta",p.category+" • "+p.pages+" Pages"));
+    card.append(el("p","stage-price",money(p.price)));
+    const btn=el("button","btn-download","Download Now"); btn.type="button";
+    btn.setAttribute("aria-label","Download "+p.title);
+    btn.addEventListener("click",()=>openProduct(p.id));
+    card.append(btn);
+    return card;
+  }));
+}
 function renderChips(){
   const box = $("[data-category-chips]"); if(!box) return;
   const cats = ["All",...new Set([...catalogue.values()].map(p=>p.category))];
@@ -325,7 +365,7 @@ async function start(){
   catch{ if(status) status.textContent="The books could not be loaded. Please refresh the page."; return; }
   loadCart();
   if(document.body.dataset.page==="product") renderProductPage();
-  else { renderChips(); renderBooks(); }
+  else { renderFeatured(); renderChips(); renderBooks(); }
   renderCart();
 }
 start();

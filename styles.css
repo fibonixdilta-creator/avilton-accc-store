@@ -175,3 +175,54 @@ background:var(--cream);color:var(--ink);padding:.6rem 1rem}
 .product-detail{max-width:60rem;margin:0 auto;padding:1rem}
 .shop-related{padding-top:1rem}.related-title{text-align:center}
 @media(max-width:640px){.panel,.arch{display:none}.shelf{width:11%}.lamp-l{left:16%}.lamp-r{right:16%}}
+
+/* ===== Stage matching reference: wide frame, hall bg, real cards ===== */
+.topbar{position:sticky;padding:.35rem .8rem;flex-wrap:nowrap}
+.brand-name{font-size:1rem}.main-nav{flex-wrap:nowrap;overflow-x:auto}
+.main-nav button{padding:.35rem .45rem;min-height:36px;font-size:.92rem;white-space:nowrap}
+.stage{position:relative;width:100%;aspect-ratio:2.38/1;max-height:calc(100dvh - 52px);
+container-type:inline-size;overflow:hidden;background:#33523f url("hall.webp") center 38%/cover no-repeat;
+font-family:Georgia,"Times New Roman",serif}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,16,.08),transparent 35%,rgba(20,12,6,.18));pointer-events:none}
+.stage-title{position:absolute;z-index:2;top:5.5%;left:50%;transform:translateX(-50%);
+text-align:center;color:#f3dfae;text-shadow:0 1px 8px rgba(0,0,0,.55);width:60%}
+.stage-title h1{margin:0;font-size:3.1cqw;font-weight:600;letter-spacing:.02em;line-height:1.05}
+.stage-sub{margin:.35cqw 0 0;font-size:1.65cqw}
+.stage-tag{margin:.25cqw 0 0;font-size:1.25cqw}
+.stage-cards{position:absolute;z-index:3;left:2.2%;right:2.2%;bottom:0;height:62%;
+display:grid;grid-template-columns:repeat(4,1fr);gap:3.2%}
+.stage-card{display:flex;flex-direction:column;align-items:center;text-align:center;
+padding:4.5% 5% 5%;border-radius:1.2cqw 1.2cqw 0 0;color:#fff;
+background:linear-gradient(180deg,rgba(74,88,66,.72),rgba(58,44,30,.82));
+backdrop-filter:blur(3px);box-shadow:0 -4px 24px rgba(0,0,0,.25)}
+.stage-cover{position:relative;width:52%;aspect-ratio:.72;border-radius:.25cqw;overflow:hidden;
+box-shadow:6px 8px 18px rgba(0,0,0,.5),inset -6px 0 8px rgba(255,255,255,.18);flex:none}
+.stage-cover::after{content:"";position:absolute;top:0;right:0;bottom:0;width:7%;
+background:linear-gradient(90deg,transparent,#e8e2d2)}
+.cover-art-golden{background:radial-gradient(circle at 50% 35%,#2c5a40,#122e20 75%)}
+.cover-art-golden::before{content:"";position:absolute;inset:6%;border:1px solid #c9a44c;outline:1px solid rgba(201,164,76,.5);outline-offset:3px}
+.cover-art-nocturne{background:radial-gradient(circle at 50% 42%,#3d5a8a,#0d1b36 72%)}
+.cover-art-nocturne::before{content:"";position:absolute;left:50%;top:42%;width:62%;aspect-ratio:1;
+transform:translate(-50%,-50%);border:1px solid rgba(220,190,120,.85);border-radius:50%;
+box-shadow:0 0 0 6px transparent,0 0 18px rgba(240,210,140,.5),inset 0 0 0 10px rgba(13,27,54,.35),inset 0 0 0 11px rgba(220,190,120,.6)}
+.cover-art-verdant{background:linear-gradient(160deg,#1f5138,#0f2c1e)}
+.cover-art-modern{background:linear-gradient(160deg,#232323,#0c0c0c)}
+.cover-art-modern::before{content:"";position:absolute;inset:7%;border:1px solid #c9a44c;
+background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(201,164,76,.55) 9px 10px)}
+.art-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+padding:12%;color:#e9d193;font-size:1.05cqw;line-height:1.35;text-align:center}
+.art-leaf{position:absolute;width:16%;height:34%;background:linear-gradient(180deg,#e3c476,#a97f2c);
+border-radius:100% 0 100% 0;opacity:.92}
+.art-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#f5e3ae;
+box-shadow:0 0 6px #f5e3ae}
+.stage-card h3{margin:4.5% 0 0;font-size:1.55cqw;line-height:1.15;color:#f7e8bd;font-weight:600}
+.stage-meta{margin:1.5% 0 0;font-size:1.02cqw;color:#fff;white-space:nowrap}
+.stage-price{margin:2% 0 3%;font-size:1.45cqw;color:#f3dfae;font-weight:bold}
+.btn-download{margin-top:auto;border:0;cursor:pointer;border-radius:999px;
+padding:.55cqw 1.6cqw;font-family:inherit;font-size:1.05cqw;font-weight:bold;color:#3a2c08;
+background:linear-gradient(180deg,#f6dd8e,#d9ae45);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.btn-download:hover{filter:brightness(1.07)}
+@media(max-width:640px){.brand-mark{display:none}.brand-name{font-size:.9rem}
+.main-nav button{font-size:.82rem;padding:.3rem .32rem}}
+.brand{flex:none}.brand-name{white-space:nowrap}
+@media(max-width:640px){.brand-name{font-size:.82rem}.main-nav button{font-size:.78rem}}
