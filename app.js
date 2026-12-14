@@ -129,7 +129,7 @@ function onCheckout(event){
 /* ---------- rendering ---------- */
 function coverNode(p){
   const img=document.createElement("img");
-  img.className="cover-img"; img.src=p.cover||"hall.webp"; img.alt=p.title+" — 3D hardcover";
+  img.className="cover-img"; img.src=p.cover||"hall-luxury-v15.webp"; img.alt=p.title+" — 3D hardcover";
   img.loading="eager"; img.decoding="sync";
   return img;
 }
@@ -204,7 +204,7 @@ function renderCart(){
   if(!box) return;
   const rows=[...cart].map(([id,qty])=>{
     const p=catalogue.get(id); const row=el("div","cart-item");
-    const th=document.createElement("img"); th.className="cart-thumb"; th.src=p.cover||"hall.webp"; th.alt=""; row.append(th);
+    const th=document.createElement("img"); th.className="cart-thumb"; th.src=p.cover||"hall-luxury-v15.webp"; th.alt=""; row.append(th);
     const info=el("div");
     info.append(el("p","cart-item-title",p.title));
     info.append(el("p","cart-item-price",money(p.price)+" × "+qty+" = "+money(p.price*qty)));
