@@ -184,11 +184,14 @@ function onCheckout(event){
   toast("Opening PayPal — your book is emailed to you after payment");
 }
 
-/* ---------- PayPal Checkout SDK: PayPal login + Debit/Credit Card ----------
-   Activates when config.js carries the public paypalClientId. Amounts are
-   always read from the catalogue/cart at click time, in EUR. While the
-   Client ID is empty (or the SDK cannot load) the existing PayPal buttons
-   stay as the fallback, so checkout never breaks. */
+/* ---------- PayPal Checkout SDK: PayPal button + official CardFields ----------
+   The card number / expiry / CVV / name inputs are PayPal-hosted iframes
+   (components=card-fields): this store never sees or stores card details.
+   Both the PayPal button and CardFields create and capture the order
+   client-side through the official SDK (actions.order.create /
+   actions.order.capture) at catalogue prices in EUR — no Worker secrets.
+   Success is shown only after capture returns COMPLETED.
+   The PayPal button stays visible even if CardFields is not eligible. */
 const PAYPAL_CLIENT_ID = typeof CONFIG.paypalClientId==="string"
   && /^[A-Za-z0-9_-]{10,}$/.test(CONFIG.paypalClientId.trim())
   ? CONFIG.paypalClientId.trim() : "";
@@ -201,7 +204,7 @@ function loadPayPalSdk(){
     const s=document.createElement("script");
     s.src="https://www.paypal.com/sdk/js?client-id="+
       encodeURIComponent(PAYPAL_CLIENT_ID)+
-      "&currency=EUR&intent=capture&components=buttons&enable-funding=card";
+      "&currency=EUR&intent=capture&components=buttons,card-fields&enable-funding=card";
     s.async=true;
     s.onload=()=>resolve(window.paypal&&window.paypal.Buttons?window.paypal:null);
     s.onerror=()=>resolve(null);
@@ -218,64 +221,332 @@ function paymentConfirmed(details,deliveryEmail,clearTheCart){
     " — your book is being sent to "+email+". Please check your inbox and spam folder.";
   toast("Payment confirmed — your book is on its way to "+email);
 }
-/* Renders the two official buttons (PayPal + Debit or Credit Card) into
-   `box`. getOrder() must return {items:[titles], total, email} read live
-   from the catalogue/cart, or null (with its own message) to abort.
-   onRendered() runs only after both buttons really rendered, so the
-   fallback button can then be hidden. */
-async function renderPayPalButtons(box,getOrder,onRendered){
+/* Client-side order creation/capture through the official SDK only.
+   Amounts come from the live catalogue/cart order in EUR. */
+function clientOrderPayload(order){
+  return {intent:"CAPTURE",purchase_units:[{
+    description:("Avilton ACCC — "+order.items.join(", ")).slice(0,127),
+    custom_id:(order.email||"").slice(0,127),
+    amount:{currency_code:"EUR",value:order.total.toFixed(2)}}]};
+}
+async function createClientOrder(actions,order){
+  if(!order||!(order.total>0)) throw new Error("empty order");
+  if(!actions?.order?.create) throw new Error("PayPal order creation unavailable");
+  const id=await actions.order.create(clientOrderPayload(order));
+  if(!id) throw new Error("PayPal returned no order id");
+  return id;
+}
+async function captureClientOrder(actions){
+  if(!actions?.order?.capture) throw new Error("PayPal capture unavailable");
+  const details=await actions.order.capture();
+  if(details?.status!=="COMPLETED")
+    throw new Error("capture was not completed");
+  return details;
+}
+let cardFieldSeq=0;
+function cardFieldShell(labelText,hostClass){
+  const wrap=el("label","card-field");
+  wrap.append(el("span","card-field-label",labelText));
+  const host=el("div","card-field-host "+hostClass);
+  host.id="avilton-card-field-"+(++cardFieldSeq);
+  wrap.append(host);
+  return {wrap,host};
+}
+/* Renders PayPal button + official card fields into `box`.
+   mode "sheet" (book page): a Debit/Credit Card button opens a luxury
+   sheet with the fields, so the approved 1600x900 page is untouched.
+   mode "inline" (cart): the fields are visible directly in the drawer.
+   getOrder(options) reads the live catalogue/cart order or returns null. */
+async function renderPayPalCheckout(box,getOrder,onRendered,options={}){
   if(!box||!PAYPAL_CLIENT_ID) return;
-  const paypal=await loadPayPalSdk();
-  if(!paypal||!box.isConnected) return;
+  const mode=options.mode==="inline"?"inline":"sheet";
   box.replaceChildren();
-  const heading=el("p","paypal-heading","◆  Secure checkout  ◆");
-  box.append(heading);
-  let rendered=0;
-  for(const funding of [paypal.FUNDING.PAYPAL,paypal.FUNDING.CARD]){
-    const slot=el("div","paypal-slot");
-    box.append(slot);
+  box.append(el("p","paypal-heading","◆  Secure checkout  ◆"));
+  const paypalSlot=el("div","paypal-slot"); box.append(paypalSlot);
+
+  /* ----- card form (official PayPal-hosted fields) ----- */
+  const cardForm=el("div","card-form");
+  cardForm.setAttribute("data-card-form","");
+  let emailInput=null;
+  if(options.includeEmail){
+    const emailWrap=el("label","card-field");
+    emailWrap.append(el("span","card-field-label","Email for delivery"));
+    emailInput=document.createElement("input");
+    emailInput.type="email"; emailInput.className="card-email-input";
+    emailInput.placeholder="you@example.com"; emailInput.autocomplete="email";
+    emailInput.setAttribute("data-card-email","");
+    try{ emailInput.value=localStorage.getItem("avilton-checkout-email")||""; }catch{}
+    emailWrap.append(emailInput); cardForm.append(emailWrap);
+  }
+  const nameF=cardFieldShell("Name on card","card-name-host");
+  const numberF=cardFieldShell("Card number","card-number-host");
+  const expiryF=cardFieldShell("Expiry date","card-expiry-host");
+  const cvvF=cardFieldShell("CVV","card-cvv-host");
+  const expiryRow=el("div","card-field-row");
+  expiryRow.append(expiryF.wrap,cvvF.wrap);
+  const hosts={cardNameField:nameF,cardNumberField:numberF,
+    cardExpiryField:expiryF,cardCvvField:cvvF};
+  const payButton=el("button","card-pay-button","Pay by card");
+  payButton.type="button"; payButton.setAttribute("data-card-pay","");
+  const payTotal=el("span","card-pay-total","");
+  payTotal.setAttribute("data-card-pay-total","");
+  payButton.append(document.createTextNode(" "),payTotal);
+  const status=el("p","card-status",""); status.setAttribute("role","status");
+  status.setAttribute("aria-live","polite"); status.hidden=true;
+  const fallbackSlot=el("div","paypal-slot card-fallback-slot");
+  fallbackSlot.hidden=true;
+  cardForm.append(nameF.wrap,numberF.wrap,expiryRow,payButton,status,fallbackSlot);
+
+  const state={cardFields:null,rendering:null,ready:false,processing:false,
+    succeeded:false,currentOrder:null,stage:"idle"};
+  const setStatus=(msg,kind="")=>{
+    status.textContent=msg; status.hidden=!msg;
+    status.className="card-status"+(kind?" card-status-"+kind:"");
+  };
+  const refreshPayLabel=()=>{
+    const order=getOrder({forCard:false,emailInput,quiet:true});
+    payTotal.textContent=order&&order.total>0?money(order.total):"";
+  };
+  const markValidity=(fields)=>{
+    if(!fields) return;
+    for(const [key,shell] of Object.entries(hosts)){
+      const f=fields[key];
+      if(f) shell.wrap.classList.toggle("card-field-invalid",
+        !f.isEmpty&&!f.isValid);
+    }
+  };
+
+  let sheet=null;
+  if(mode==="sheet"){
+    document.querySelector("[data-card-sheet]")?.remove();
+    sheet=el("div","card-sheet"); sheet.hidden=true;
+    sheet.setAttribute("data-card-sheet","");
+    sheet.setAttribute("role","dialog"); sheet.setAttribute("aria-modal","true");
+    sheet.setAttribute("aria-label","Pay by debit or credit card");
+    const panel=el("div","card-sheet-panel");
+    const close=el("button","card-sheet-close","×"); close.type="button";
+    close.setAttribute("aria-label","Close card payment");
+    close.addEventListener("click",()=>{ sheet.hidden=true; });
+    panel.append(close,
+      el("p","card-sheet-eyebrow","◆  Avilton ACCC  ◆"),
+      el("h3","card-sheet-title","Pay by Card"),
+      el("p","card-sheet-sub",
+        "Enter your card details securely — hosted by PayPal, never stored by us."),
+      cardForm);
+    sheet.append(panel);
+    sheet.addEventListener("click",(e)=>{ if(e.target===sheet) sheet.hidden=true; });
+    sheet.addEventListener("keydown",(e)=>{
+      if(e.key==="Escape"){ e.stopPropagation(); sheet.hidden=true; }
+    });
+    document.body.append(sheet);
+    const toggle=el("button","card-toggle-button","Debit or Credit Card");
+    toggle.type="button"; toggle.setAttribute("data-card-toggle","");
+    toggle.addEventListener("click",()=>{
+      sheet.hidden=false; refreshPayLabel();
+      ensureCardFields();
+      (emailInput&&!EMAIL_PATTERN.test(emailInput.value.trim())
+        ? emailInput : close).focus({preventScroll:true});
+    });
+    box.append(toggle);
+  } else {
+    box.append(el("p","card-divider","— or pay by card —"),cardForm);
+  }
+
+  const paypal=await loadPayPalSdk();
+  if(!paypal||!box.isConnected){
+    setStatus("Card payment could not load. Please use the PayPal button above.","error");
+    box.hidden=false;
+    return;
+  }
+
+  /* ----- PayPal button (login with email) — always kept visible ----- */
+  let paypalRendered=false;
+  try{
+    const buttons=paypal.Buttons({
+      fundingSource:paypal.FUNDING.PAYPAL,
+      style:{layout:"vertical",shape:"pill",height:52,color:"gold",label:"paypal"},
+      onClick:(data,actions)=>{
+        const order=getOrder({forCard:false,emailInput});
+        return order&&order.total>0 ? actions.resolve() : actions.reject();
+      },
+      createOrder:(data,actions)=>
+        createClientOrder(actions,getOrder({forCard:false,emailInput})),
+      onApprove:async(data,actions)=>{
+        const order=getOrder({forCard:false,emailInput,quiet:true});
+        const details=await captureClientOrder(actions);
+        paymentConfirmed(details,order?.email,order?.fromCart===true);
+      },
+      onError:()=>toast("Payment could not be completed — please try again")
+    });
+    if(buttons.isEligible()){
+      await buttons.render(paypalSlot);
+      paypalRendered=true;
+    }
+  }catch{ /* fallback button stays */ }
+  if(paypalRendered){ box.hidden=false; onRendered?.(); }
+  refreshPayLabel();
+
+  /* ----- official CardFields ----- */
+  async function showCardUnavailable(){
+    state.ready=false;
+    payButton.disabled=true;
+    setStatus("Card fields are not available for this account or country yet. "+
+      "Please use the PayPal button above — it remains available.","error");
+    /* Real fallback: PayPal's own card checkout button, if eligible. */
     try{
-      const buttons=paypal.Buttons({
-        fundingSource:funding,
-        style:{layout:"vertical",shape:"pill",height:52,
-          color:funding===paypal.FUNDING.CARD?"black":"gold",
-          label:funding===paypal.FUNDING.CARD?"pay":"paypal"},
+      const fb=paypal.Buttons({
+        fundingSource:paypal.FUNDING.CARD,
+        style:{layout:"vertical",shape:"pill",height:52,color:"black",label:"pay"},
         onClick:(data,actions)=>{
-          const order=getOrder();
+          const order=getOrder({forCard:true,emailInput});
           return order&&order.total>0 ? actions.resolve() : actions.reject();
         },
-        createOrder:(data,actions)=>{
-          const order=getOrder();
-          if(!order||!(order.total>0)) throw new Error("empty order");
-          return actions.order.create({
-            purchase_units:[{
-              description:("Avilton ACCC — "+order.items.join(", ")).slice(0,127),
-              custom_id:(order.email||"").slice(0,127),
-              amount:{currency_code:"EUR",value:order.total.toFixed(2)}
-            }]
-          });
-        },
+        createOrder:(data,actions)=>
+          createClientOrder(actions,getOrder({forCard:true,emailInput})),
         onApprove:async(data,actions)=>{
-          const order=getOrder();
-          const details=await actions.order.capture();
+          const order=getOrder({forCard:true,emailInput,quiet:true});
+          const details=await captureClientOrder(actions);
           paymentConfirmed(details,order?.email,order?.fromCart===true);
+          setStatus("Payment confirmed — your book is being sent to "+
+            (order?.email||"your email")+".","success");
         },
-        onError:()=>toast("Payment could not be completed — please try again")
+        onError:()=>setStatus(
+          "Card payment could not be completed. Please try again or use PayPal.","error")
       });
-      if(buttons.isEligible()){
-        await buttons.render(slot);
-        rendered++;
-      } else slot.remove();
-    }catch{ slot.remove(); }
+      if(fb.isEligible()){ fallbackSlot.hidden=false; await fb.render(fallbackSlot); }
+    }catch{ /* honest error above already shown */ }
   }
-  if(rendered){ box.hidden=false; onRendered?.(); }
-  else box.hidden=true;
+  function ensureCardFields(){
+    if(state.cardFields||state.rendering) return state.rendering;
+    state.rendering=(async()=>{
+      if(typeof paypal.CardFields!=="function"){ await showCardUnavailable(); return; }
+      const fieldStyle={input:{"font-size":"16px","font-family":"Montserrat, sans-serif",
+        color:"#F5EBD4"},".invalid":{color:"#FFB4A2"},
+        "::placeholder":{color:"#B9A87F"}};
+      let cardFields;
+      try{
+        cardFields=paypal.CardFields({
+          style:fieldStyle,
+          inputEvents:{onChange:(data)=>markValidity(data?.fields)},
+          createOrder:async(data,actions)=>{
+            const order=state.currentOrder||
+              getOrder({forCard:true,emailInput});
+            if(!order||!(order.total>0)) throw new Error("empty order");
+            state.currentOrder=order; state.stage="create";
+            return createClientOrder(actions,order);
+          },
+          onApprove:async(data,actions)=>{
+            const order=state.currentOrder||
+              getOrder({forCard:true,emailInput,quiet:true});
+            state.stage="capture";
+            const details=await captureClientOrder(actions);
+            state.stage="done"; state.succeeded=true;
+            setStatus("Payment confirmed — your book is being sent to "+
+              (order?.email||"your email")+
+              ". Please check your inbox and spam folder.","success");
+            paymentConfirmed(details,order?.email,order?.fromCart===true);
+          },
+          onError:()=>{
+            if(!state.succeeded) setStatus(
+              "Card payment could not be completed. Check your card details "+
+              "and try again, or use the PayPal button above.","error");
+          }
+        });
+      }catch{ await showCardUnavailable(); return; }
+      if(!cardFields.isEligible()){ await showCardUnavailable(); return; }
+      state.cardFields=cardFields;
+      try{
+        await Promise.all([
+          cardFields.NameField({placeholder:"Name on card"})
+            .render("#"+nameF.host.id),
+          cardFields.NumberField({placeholder:"1234 5678 9012 3456"})
+            .render("#"+numberF.host.id),
+          cardFields.ExpiryField({placeholder:"MM / YY"})
+            .render("#"+expiryF.host.id),
+          cardFields.CVVField({placeholder:"CVV"})
+            .render("#"+cvvF.host.id),
+        ]);
+        state.ready=true;
+        payButton.disabled=state.succeeded;
+        setStatus("Secure card fields hosted by PayPal — "+
+          "we never see or store your card details.");
+      }catch{ await showCardUnavailable(); }
+    })();
+    return state.rendering;
+  }
+  payButton.addEventListener("click",async()=>{
+    if(state.processing||state.succeeded) return;
+    if(emailInput&&!EMAIL_PATTERN.test(emailInput.value.trim())){
+      setStatus("Please enter a valid email — your book is delivered there.","error");
+      emailInput.focus(); return;
+    }
+    const order=getOrder({forCard:true,emailInput});
+    if(!order||!(order.total>0)){
+      setStatus("Please enter a valid email for delivery, then try again.","error");
+      return;
+    }
+    state.currentOrder=order;
+    await ensureCardFields();
+    if(!state.ready||!state.cardFields) return;
+    /* Real validation by PayPal before any charge is attempted. */
+    try{
+      const formState=await state.cardFields.getState?.();
+      if(formState){
+        markValidity(formState.fields);
+        if(!formState.isFormValid){
+          setStatus("Please complete your card details correctly — "+
+            "name, card number, expiry date and CVV are all required.","error");
+          return;
+        }
+      }
+    }catch{ /* submit() below validates again */ }
+    state.processing=true; state.stage="submit";
+    payButton.disabled=true;
+    const label=payButton.firstChild;
+    const original=label.textContent; label.textContent="Processing…";
+    setStatus("Processing your card payment securely with PayPal…");
+    try{
+      await state.cardFields.submit();
+      if(!state.succeeded)
+        setStatus("Payment submitted — please wait for confirmation.","success");
+    }catch{
+      if(!state.succeeded) setStatus(state.stage==="capture"
+        ? "Your card was approved but confirmation failed. Please contact us "+
+          "before paying again so we can check your order."
+        : "Card payment could not be completed and no charge was confirmed. "+
+          "Check your card details and try again, or use the PayPal button above.",
+        "error");
+    }finally{
+      state.processing=false;
+      payButton.disabled=state.succeeded;
+      label.textContent=state.succeeded?"Payment confirmed":original;
+      refreshPayLabel();
+    }
+  });
+  box._resetCardPayment=()=>{
+    if(state.processing) return;
+    state.succeeded=false; state.currentOrder=null; state.stage="idle";
+    payButton.disabled=!state.ready;
+    payButton.firstChild.textContent="Pay by card";
+    if(state.ready) setStatus("Secure card fields hosted by PayPal — "+
+      "we never see or store your card details.");
+    refreshPayLabel();
+  };
+  if(mode==="inline") ensureCardFields();
 }
-function cartOrder(){
+function cartOrder(options={}){
   const email=$("[data-checkout-email]"), error=$("[data-checkout-error]");
   const showError=(m)=>{ if(error){error.textContent=m;error.hidden=!m;} };
-  if(!cart.size){ showError("Your cart is empty — add a book first."); return null; }
+  if(!cart.size){
+    if(!options.quiet) showError("Your cart is empty — add a book first.");
+    return null;
+  }
   if(!email||!EMAIL_PATTERN.test(email.value.trim())){
+    if(options.quiet) return {items:[...cart].map(([id,qty])=>{
+        const p=catalogue.get(id); return p?p.title+(qty>1?" x"+qty:""):"";
+      }).filter(Boolean),
+      lineItems:[...cart].map(([id,qty])=>({id,qty})),
+      total:cartTotal(),email:"",fromCart:true};
     showError("Please enter a valid email — your book is delivered there.");
     email?.focus(); return null;
   }
@@ -284,13 +555,19 @@ function cartOrder(){
   return {items:[...cart].map(([id,qty])=>{
       const p=catalogue.get(id); return p?p.title+(qty>1?" x"+qty:""):"";
     }).filter(Boolean),
+    lineItems:[...cart].map(([id,qty])=>({id,qty})),
     total:cartTotal(),email:email.value.trim(),fromCart:true};
 }
-function bookOrder(p){
+function bookOrder(p,options={}){
   let saved="";
   try{ saved=localStorage.getItem("avilton-checkout-email")||""; }catch{}
-  return {items:[p.title],total:p.price,
-    email:EMAIL_PATTERN.test(saved)?saved:"",fromCart:false};
+  const typed=options.emailInput?.value?.trim()||"";
+  const email=EMAIL_PATTERN.test(typed)?typed:
+    (EMAIL_PATTERN.test(saved)?saved:"");
+  if(options.forCard&&!EMAIL_PATTERN.test(email)) return null;
+  if(email) try{ localStorage.setItem("avilton-checkout-email",email); }catch{}
+  return {items:[p.title],lineItems:[{id:p.id,qty:1}],total:p.price,
+    email,fromCart:false};
 }
 
 /* ---------- rendering ---------- */
@@ -394,6 +671,10 @@ function renderCart(){
   box.replaceChildren(...rows);
   if(empty) empty.hidden = cart.size>0;
   if(total) total.textContent = money(cartTotal());
+  $$("[data-card-pay-total]").forEach(n=>{
+    if(n.closest("[data-checkout-form]"))
+      n.textContent=cart.size?money(cartTotal()):"";
+  });
   if(note && cart.size) note.textContent = paypalUrl()
     ? "You will finish payment securely on PayPal. Your book is emailed to you after payment."
     : "Add a book to check out with PayPal.";
@@ -471,14 +752,14 @@ function detailNode(p){
   buy.addEventListener("click",()=>buyNow(p));
   const add=el("button","btn btn-cart leather-add","Add to Cart"); add.type="button";
   add.addEventListener("click",()=>{ closeProduct(); addToCart(p.id); });
-  /* PayPal SDK buttons (PayPal login + Debit/Credit Card). They replace
-     Buy Now only once really rendered; until then Buy Now is the fallback. */
+  /* PayPal button + official card fields. They replace Buy Now only
+     once really rendered; until then Buy Now is the fallback. */
   const payBox=el("div","paypal-box"); payBox.hidden=true;
   actions.append(buy,payBox,add); info.append(actions);
-  renderPayPalButtons(payBox,()=>bookOrder(p),()=>{
+  renderPayPalCheckout(payBox,(opts)=>bookOrder(p,opts),()=>{
     buy.hidden=true;
     actions.classList.add("sdk-active");
-  });
+  },{mode:"sheet",includeEmail:true});
   info.append(el("p","leather-note",
     "Secure payment with PayPal · Delivered by email · PDF + ePub, read anywhere"));
   wrap.append(gallery,info); return wrap;
@@ -499,6 +780,7 @@ function openProduct(id){
   }
 }
 function closeProduct(){
+  document.querySelector("[data-card-sheet]")?.remove();
   const modal=$("[data-product-modal]"); if(modal) modal.hidden=true;
   const ov=$("[data-product-overlay]"); if(ov) ov.hidden=true;
   document.body.style.overflow="";
@@ -527,6 +809,7 @@ function openCart(){
   d.hidden=false;o.hidden=false;document.body.style.overflow="hidden";
   pushOverlay("cart");
   renderCartPayPal();
+  if(cart.size) $("[data-paypal-box]")?._resetCardPayment?.();
   $("[data-close-cart]")?.focus();
 }
 /* SDK buttons inside the cart drawer, rendered once; the order is read
@@ -543,9 +826,10 @@ function renderCartPayPal(){
     form.append(box);
   }
   cartPayPalRendered=true;
-  renderPayPalButtons(box,cartOrder,()=>{
+  renderPayPalCheckout(box,()=>cartOrder(),()=>{
     const submit=$("[data-checkout]"); if(submit) submit.hidden=true;
-  }).then(()=>{ if(box.hidden) cartPayPalRendered=false; });
+  },{mode:"inline",includeEmail:false})
+    .then(()=>{ if(box.hidden) cartPayPalRendered=false; });
 }
 function closeCart(){
   const d=$("[data-cart-drawer]"),o=$("[data-cart-overlay]");

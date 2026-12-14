@@ -1,5 +1,5 @@
 // Avilton ACCC — single place to configure checkout.
-// PayPal Checkout SDK (PayPal login + Debit/Credit Card buttons) activates
+// PayPal Checkout SDK (PayPal button + official card fields) activates
 // as soon as the public Client ID of the PayPal Live app "Avilton ACCC" is
 // pasted below. A Client ID is public, not a secret. While it is empty the
 // store keeps the fallback checkout to PayPal's official page for the
