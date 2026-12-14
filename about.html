@@ -7,9 +7,9 @@
 <meta name="description" content="About Avilton ACCC, a luxury digital bookshop. Instant download, read anywhere.">
 <meta name="theme-color" content="#1e4634">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e4634'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d4af37' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=8">
 <script src="config.js" defer></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=8" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
@@ -58,9 +58,16 @@
   <p class="cart-empty" data-cart-empty>Your cart is empty.</p>
   <div class="cart-foot">
     <p class="cart-total"><span>Total</span><strong data-cart-total>€0.00</strong></p>
-    <button class="btn btn-buy" type="button" data-checkout disabled>Pay with PayPal</button>
-    <p class="cart-note" data-checkout-note></p>
+    <form data-checkout-form novalidate>
+      <label class="field">Email for delivery
+        <input type="email" data-checkout-email placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <p class="form-error" data-checkout-error role="alert" hidden></p>
+      <button class="btn btn-buy btn-block" type="submit" data-checkout>Pay with PayPal</button>
+      <p class="cart-note" data-checkout-note></p>
+    </form>
   </div>
 </aside>
+<p class="toast" data-toast role="status" aria-live="polite" hidden></p>
 </body>
 </html>

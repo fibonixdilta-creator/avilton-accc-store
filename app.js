@@ -1,360 +1,331 @@
 "use strict";
-/* Avilton ACCC storefront.
-   Security rules kept here: no eval, no innerHTML, every catalogue field is
-   validated before use, all text reaches the page through textContent, cart
-   prices always come from the catalogue (never from storage), and the only
-   external destination allowed is a validated paypal.me handle. */
-
+/* Avilton ACCC — full working store. No eval/innerHTML; catalogue validated;
+   cart stores id+qty only, prices re-read from catalogue; only external
+   destination is a validated paypal.me handle from config.js. */
 const CONFIG = (typeof window !== "undefined" && window.AVILTON_CONFIG) || {};
-const CART_KEY = "avilton-cart-v1";
-const MAX_CART_ITEMS = 20;
-const THEMES = new Set(["gold", "bordeaux", "navy", "emerald", "sage"]);
+const CART_KEY = "avilton-cart-v2";
+const THEMES = new Set(["gold","bordeaux","navy","emerald","sage"]);
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const HANDLE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 let catalogue = new Map();
-let cart = []; // array of product ids, each at most once (digital books)
+let cart = new Map(); // id -> qty
+let activeCategory = "All";
+let searchTerm = "";
 
-const $ = (selector) => document.querySelector(selector);
-const money = (value) =>
-  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(value);
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const money = (v) => new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(v);
+function el(tag, cls, text){ const n=document.createElement(tag);
+  if(cls) n.className=cls; if(text!==undefined) n.textContent=text; return n; }
+let toastTimer = null;
+function toast(msg){ const t=$("[data-toast]"); if(!t) return;
+  t.textContent=msg; t.hidden=false; clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.hidden=true;},2600); }
 
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
+/* ---------- catalogue ---------- */
+function clean(v,max){ if(typeof v!=="string") return null;
+  const t=v.trim(); return t && t.length<=max ? t : null; }
+function validateProduct(raw){
+  if(!raw||typeof raw!=="object"||Array.isArray(raw)) return null;
+  const id=clean(raw.id,64), title=clean(raw.title,120), author=clean(raw.author,80),
+    description=clean(raw.description,600), format=clean(raw.format,40),
+    language=clean(raw.language,40), category=clean(raw.category,60)||"Digital Book";
+  if(!id||!ID_PATTERN.test(id)||!title||!author||!description||!format||!language) return null;
+  if(typeof raw.price!=="number"||!Number.isFinite(raw.price)||raw.price<=0||raw.price>10000) return null;
+  if(!Number.isInteger(raw.pages)||raw.pages<=0||raw.pages>100000) return null;
+  return Object.freeze({id,title,author,category,description,format,language,
+    theme:THEMES.has(raw.theme)?raw.theme:"emerald",pages:raw.pages,
+    price:Math.round(raw.price*100)/100,sample:raw.sample===true});
 }
-
-/* ---------- catalogue validation ---------- */
-function cleanText(value, maxLength) {
-  if (typeof value !== "string") return null;
-  const text = value.trim();
-  if (!text || text.length > maxLength) return null;
-  return text;
-}
-
-function validateProduct(raw) {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const id = cleanText(raw.id, 64);
-  const title = cleanText(raw.title, 120);
-  const author = cleanText(raw.author, 80);
-  const description = cleanText(raw.description, 600);
-  const format = cleanText(raw.format, 40);
-  const language = cleanText(raw.language, 40);
-  const category = cleanText(raw.category, 60) || "Digital Book";
-  const theme = THEMES.has(raw.theme) ? raw.theme : "emerald";
-  const price = raw.price;
-  const pages = raw.pages;
-  if (!id || !ID_PATTERN.test(id) || !title || !author || !description || !format || !language) return null;
-  if (typeof price !== "number" || !Number.isFinite(price) || price <= 0 || price > 10000) return null;
-  if (!Number.isInteger(pages) || pages <= 0 || pages > 100000) return null;
-  return Object.freeze({
-    id, title, author, category, description, format, language, theme, pages,
-    price: Math.round(price * 100) / 100,
-    sample: raw.sample === true,
-  });
-}
-
-async function loadCatalogue() {
-  const response = await fetch("products.json", { credentials: "same-origin" });
-  if (!response.ok) throw new Error("catalogue unavailable");
-  const data = await response.json();
-  if (!data || !Array.isArray(data.products)) throw new Error("catalogue malformed");
+async function loadCatalogue(){
+  const r = await fetch("products.json",{credentials:"same-origin"});
+  if(!r.ok) throw new Error("catalogue");
+  const data = await r.json();
+  if(!data||!Array.isArray(data.products)) throw new Error("catalogue");
   const map = new Map();
-  for (const raw of data.products.slice(0, 200)) {
-    const product = validateProduct(raw);
-    if (product && !map.has(product.id)) map.set(product.id, product);
+  for(const raw of data.products.slice(0,200)){
+    const p = validateProduct(raw);
+    if(p && !map.has(p.id)) map.set(p.id,p);
   }
-  if (map.size === 0) throw new Error("catalogue empty");
+  if(!map.size) throw new Error("catalogue");
   catalogue = map;
 }
 
-/* ---------- cart (ids only; prices re-read from catalogue) ---------- */
-function loadCart() {
-  try {
-    const raw = localStorage.getItem(CART_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(parsed)) return [];
-    const seen = new Set();
-    const ids = [];
-    for (const id of parsed) {
-      if (typeof id === "string" && ID_PATTERN.test(id) && catalogue.has(id) && !seen.has(id)) {
-        seen.add(id);
-        ids.push(id);
-        if (ids.length >= MAX_CART_ITEMS) break;
-      }
+/* ---------- cart ---------- */
+function loadCart(){
+  cart = new Map();
+  try{
+    const parsed = JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+    if(Array.isArray(parsed)) for(const [id,qty] of parsed){
+      if(typeof id==="string"&&ID_PATTERN.test(id)&&catalogue.has(id)
+        &&Number.isInteger(qty)&&qty>0&&qty<=99) cart.set(id,qty);
     }
-    return ids;
-  } catch {
-    return [];
-  }
+  }catch{ /* fresh cart */ }
 }
-
-function saveCart() {
-  try {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  } catch {
-    /* storage unavailable: cart still works for this visit */
-  }
+function saveCart(){ try{ localStorage.setItem(CART_KEY,JSON.stringify([...cart])); }catch{} }
+const cartCount = () => [...cart.values()].reduce((a,b)=>a+b,0);
+const cartTotal = () => [...cart].reduce((s,[id,q])=>s+(catalogue.get(id)?.price??0)*q,0);
+function setQty(id,qty){
+  if(!catalogue.has(id)) return;
+  if(qty<=0) cart.delete(id); else cart.set(id,Math.min(qty,99));
+  saveCart(); renderCart();
 }
-
-function cartTotal() {
-  return cart.reduce((sum, id) => sum + (catalogue.get(id)?.price ?? 0), 0);
-}
-
-function addToCart(id) {
-  if (!catalogue.has(id)) return;
-  if (!cart.includes(id) && cart.length < MAX_CART_ITEMS) {
-    cart.push(id);
-    saveCart();
-  }
-  renderCart();
-  openCart();
-}
-
-function removeFromCart(id) {
-  cart = cart.filter((item) => item !== id);
-  saveCart();
-  renderCart();
+function addToCart(id,open=true){
+  if(!catalogue.has(id)) return;
+  setQty(id,(cart.get(id)||0)+1);
+  toast(catalogue.get(id).title+" added to cart");
+  if(open) openCart();
 }
 
 /* ---------- checkout ---------- */
-function paypalUrl() {
-  const handle = typeof CONFIG.paypalMeHandle === "string" ? CONFIG.paypalMeHandle.trim() : "";
-  if (!HANDLE_PATTERN.test(handle)) return null;
-  const total = cartTotal();
-  if (!(total > 0)) return null;
-  const url = new URL("https://paypal.me/" + encodeURIComponent(handle) + "/" + total.toFixed(2) + "EUR");
-  if (url.protocol !== "https:" || url.hostname !== "paypal.me") return null;
-  return url.href;
+function paypalUrl(){
+  const handle = typeof CONFIG.paypalMeHandle==="string" ? CONFIG.paypalMeHandle.trim() : "";
+  if(!HANDLE_PATTERN.test(handle)) return null;
+  const total = cartTotal(); if(!(total>0)) return null;
+  const url = new URL("https://paypal.me/"+encodeURIComponent(handle)+"/"+total.toFixed(2)+"EUR");
+  return url.protocol==="https:"&&url.hostname==="paypal.me" ? url.href : null;
 }
-
-function checkout() {
+function onCheckout(event){
+  event.preventDefault();
+  const email = $("[data-checkout-email]"), error = $("[data-checkout-error]"),
+        note = $("[data-checkout-note]");
+  const showError = (m)=>{ if(error){error.textContent=m;error.hidden=!m;} };
+  if(!cart.size){ showError("Your cart is empty — add a book first."); return; }
+  if(!email || !EMAIL_PATTERN.test(email.value.trim())){
+    showError("Please enter a valid email — your book is delivered there.");
+    email?.focus(); return;
+  }
+  showError("");
   const url = paypalUrl();
-  if (!url) return;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-/* ---------- rendering (DOM + textContent only) ---------- */
-function coverNode(product) {
-  const cover = el("div", "cover cover-" + product.theme);
-  cover.append(
-    el("span", "cover-author", product.author),
-    el("span", "cover-title", product.title),
-    el("span", "cover-author", product.format)
-  );
-  return cover;
-}
-
-function productCard(product) {
-  const card = el("article", "card");
-
-  const link = el("a", "card-cover-link");
-  link.href = "product.html?id=" + encodeURIComponent(product.id);
-  link.setAttribute("aria-label", "View " + product.title);
-  link.append(coverNode(product));
-  card.append(link);
-
-  if (product.sample) card.append(el("span", "sample-badge", "Sample"));
-  card.append(el("h3", "card-title", product.title));
-  card.append(el("p", "card-meta", product.category + " · " + product.pages + " Pages"));
-  card.append(el("p", "card-desc", product.description));
-  card.append(el("p", "card-price", money(product.price)));
-
-  const actions = el("div", "card-actions");
-  const view = el("a", "btn btn-primary", "View Book");
-  view.href = "product.html?id=" + encodeURIComponent(product.id);
-  const add = el("button", "btn btn-cart", "Add to Cart");
-  add.type = "button";
-  add.addEventListener("click", () => addToCart(product.id));
-  actions.append(view, add);
-  card.append(actions);
-  return card;
-}
-
-function renderGrid(container, products) {
-  if (!container) return;
-  container.replaceChildren(...products.map(productCard));
-}
-
-function glassCard(product) {
-  const card = el("article", "glass-card");
-  const cover = el("a", "glass-cover cover-" + product.theme);
-  cover.href = "product.html?id=" + encodeURIComponent(product.id);
-  cover.setAttribute("aria-label", "View " + product.title);
-  cover.append(
-    el("span", "glass-cover-mark", "◆"),
-    el("span", "glass-cover-title", product.title),
-    el("span", "glass-cover-mark", "◆")
-  );
-  card.append(cover);
-  if (product.sample) card.append(el("span", "glass-sample", "Sample"));
-  card.append(el("h2", "", product.title));
-  card.append(el("p", "glass-meta", product.category + " • " + product.pages + " Pages"));
-  card.append(el("p", "glass-price", money(product.price)));
-  const download = el("a", "btn-gold", "Download Now");
-  download.href = "product.html?id=" + encodeURIComponent(product.id);
-  download.setAttribute("aria-label", "Download " + product.title + " now");
-  card.append(download);
-  return card;
-}
-
-function renderHome() {
-  const home = $("[data-home-cards]");
-  if (home) home.replaceChildren(...[...catalogue.values()].slice(0, 4).map(glassCard));
-  renderGrid($("[data-product-grid]"), [...catalogue.values()]);
-}
-
-function renderProduct() {
-  const status = $("[data-status]");
-  const detail = $("[data-product-detail]");
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get("id") || "";
-  const product = ID_PATTERN.test(id) ? catalogue.get(id) : undefined;
-
-  if (!product) {
-    if (status) status.textContent = "This book was not found. Please choose from the collection.";
-    renderGrid($("[data-related-grid]"), [...catalogue.values()]);
+  if(!url){
+    if(note) note.textContent =
+      "Payment is not connected yet — checkout opens as soon as PayPal is linked. " +
+      "Your cart and email are saved on this device.";
+    try{ localStorage.setItem("avilton-checkout-email", email.value.trim()); }catch{}
+    toast("Checkout opens soon — PayPal link pending");
     return;
   }
+  try{ localStorage.setItem("avilton-checkout-email", email.value.trim()); }catch{}
+  window.open(url,"_blank","noopener,noreferrer");
+  toast("Opening PayPal — your book is emailed after payment");
+}
 
-  document.title = product.title + " — Avilton ACCC";
-  if (status) status.textContent = "";
-  detail.hidden = false;
+/* ---------- rendering ---------- */
+function coverNode(p){
+  const c = el("div","cover cover-"+p.theme);
+  c.append(el("span","cover-author",p.author),
+           el("span","cover-title",p.title),
+           el("span","cover-format",p.format+" · "+p.pages+" pages"));
+  return c;
+}
+function productCard(p){
+  const card = el("article","card");
+  const coverBtn = el("button","card-cover-link");
+  coverBtn.type="button"; coverBtn.setAttribute("aria-label","View "+p.title);
+  coverBtn.append(coverNode(p));
+  coverBtn.addEventListener("click",()=>openProduct(p.id));
+  card.append(coverBtn);
+  if(p.sample) card.append(el("span","sample-badge","Sample"));
+  card.append(el("h3","card-title",p.title));
+  card.append(el("p","card-meta",p.category+" · "+p.pages+" Pages · "+p.format));
+  card.append(el("p","card-desc",p.description));
+  card.append(el("p","card-price",money(p.price)));
+  const actions = el("div","card-actions");
+  const download = el("button","btn btn-primary","Download Now"); download.type="button";
+  download.addEventListener("click",()=>openProduct(p.id));
+  const add = el("button","btn btn-cart","Add to Cart"); add.type="button";
+  add.addEventListener("click",()=>addToCart(p.id));
+  actions.append(download,add); card.append(actions);
+  return card;
+}
+function visibleProducts(){
+  const term = searchTerm.trim().toLowerCase();
+  return [...catalogue.values()].filter(p =>
+    (activeCategory==="All"||p.category===activeCategory) &&
+    (!term || (p.title+" "+p.category+" "+p.author+" "+p.description)
+      .toLowerCase().includes(term)));
+}
+function renderBooks(){
+  const grid = $("[data-product-grid]"); if(!grid) return;
+  const list = visibleProducts();
+  grid.replaceChildren(...list.map(productCard));
+  const none = $("[data-no-results]"); if(none) none.hidden = list.length>0;
+  const status = $("[data-status]");
+  if(status) status.textContent = list.length
+    ? list.length+" book"+(list.length===1?"":"s")+
+      (activeCategory==="All"?"":" in "+activeCategory)
+    : "";
+}
+function renderChips(){
+  const box = $("[data-category-chips]"); if(!box) return;
+  const cats = ["All",...new Set([...catalogue.values()].map(p=>p.category))];
+  box.replaceChildren(...cats.map(cat=>{
+    const chip = el("button","chip",cat); chip.type="button";
+    chip.setAttribute("aria-pressed",String(cat===activeCategory));
+    chip.addEventListener("click",()=>{ activeCategory=cat; renderChips(); renderBooks(); });
+    return chip;
+  }));
+}
+function renderCart(){
+  const count = $("[data-cart-count]"); if(count) count.textContent=String(cartCount());
+  const box=$("[data-cart-items]"), empty=$("[data-cart-empty]"),
+        total=$("[data-cart-total]"), note=$("[data-checkout-note]");
+  if(!box) return;
+  const rows=[...cart].map(([id,qty])=>{
+    const p=catalogue.get(id); const row=el("div","cart-item");
+    row.append(el("div","cart-thumb cover-"+p.theme));
+    const info=el("div");
+    info.append(el("p","cart-item-title",p.title));
+    info.append(el("p","cart-item-price",money(p.price)+" × "+qty+" = "+money(p.price*qty)));
+    const qtyBox=el("div","qty");
+    const minus=el("button","","−"); minus.type="button";
+    minus.setAttribute("aria-label","Decrease quantity of "+p.title);
+    minus.addEventListener("click",()=>setQty(id,qty-1));
+    const out=el("output","",String(qty));
+    const plus=el("button","","+"); plus.type="button";
+    plus.setAttribute("aria-label","Increase quantity of "+p.title);
+    plus.addEventListener("click",()=>setQty(id,qty+1));
+    qtyBox.append(minus,out,plus); info.append(qtyBox);
+    const remove=el("button","remove-button","Remove"); remove.type="button";
+    remove.setAttribute("aria-label","Remove "+p.title+" from cart");
+    remove.addEventListener("click",()=>{ setQty(id,0); toast(p.title+" removed"); });
+    row.append(info,remove); return row;
+  });
+  box.replaceChildren(...rows);
+  if(empty) empty.hidden = cart.size>0;
+  if(total) total.textContent = money(cartTotal());
+  if(note && cart.size) note.textContent = paypalUrl()
+    ? "You will finish payment securely on PayPal. Books are emailed after payment."
+    : "Payment link pending — PayPal connection is being set up.";
+  if(note && !cart.size) note.textContent="";
+}
 
-  const coverWrap = el("div");
-  coverWrap.append(coverNode(product));
-
-  const info = el("div");
-  if (product.sample) info.append(el("span", "sample-badge", "Sample — not yet for sale"));
-  info.append(el("h1", "detail-title", product.title));
-  info.append(el("p", "card-meta", "by " + product.author));
-  const stars = el("p", "stars", "★★★★★");
-  stars.setAttribute("aria-label", "Rated five stars");
+/* ---------- product modal / page ---------- */
+function detailNode(p){
+  const wrap=el("div","detail");
+  const left=el("div"); left.append(coverNode(p));
+  const info=el("div");
+  if(p.sample) info.append(el("span","sample-badge","Sample — real books coming"));
+  const h=el("h2","detail-title",p.title); h.id="modal-title"; info.append(h);
+  info.append(el("p","card-meta","by "+p.author));
+  const stars=el("p","stars","★★★★★"); stars.setAttribute("aria-label","Rated five stars");
   info.append(stars);
-  info.append(el("p", "detail-desc", product.description));
-
-  const facts = el("ul", "detail-facts");
-  for (const [label, value] of [
-    ["Category", product.category],
-    ["Format", product.format],
-    ["Pages", String(product.pages)],
-    ["Language", product.language],
-    ["Delivery", "By email after payment confirmation"],
-  ]) {
-    const item = el("li");
-    item.append(el("strong", "", label + ": "), document.createTextNode(value));
-    facts.append(item);
+  info.append(el("p","detail-desc",p.description));
+  const facts=el("ul","detail-facts");
+  for(const [k,v] of [["Category",p.category],["Format",p.format],
+      ["Pages",String(p.pages)],["Language",p.language],
+      ["Delivery","Instant download by email after payment"]]){
+    const li=el("li"); li.append(el("strong","",k+": "),document.createTextNode(v));
+    facts.append(li);
   }
   info.append(facts);
-  info.append(el("p", "detail-price", money(product.price)));
-
-  const actions = el("div", "detail-actions");
-  const add = el("button", "btn btn-cart", "Add to Cart");
-  add.type = "button";
-  add.addEventListener("click", () => addToCart(product.id));
-  const buy = el("button", "btn btn-buy", "Buy Now");
-  buy.type = "button";
-  buy.addEventListener("click", () => addToCart(product.id));
-  actions.append(add, buy);
-  info.append(actions);
-
-  detail.replaceChildren(coverWrap, info);
-  renderGrid(
-    $("[data-related-grid]"),
-    [...catalogue.values()].filter((item) => item.id !== product.id)
-  );
-}
-
-function renderCart() {
-  const count = $("[data-cart-count]");
-  if (count) count.textContent = String(cart.length);
-
-  const itemsBox = $("[data-cart-items]");
-  const empty = $("[data-cart-empty]");
-  const totalNode = $("[data-cart-total]");
-  const checkoutButton = $("[data-checkout]");
-  const note = $("[data-checkout-note]");
-  if (!itemsBox || !empty || !totalNode || !checkoutButton || !note) return;
-
-  const rows = cart.map((id) => {
-    const product = catalogue.get(id);
-    const row = el("div", "cart-item");
-    row.append(el("div", "cart-thumb cover-" + product.theme));
-    const info = el("div", "cart-item-info");
-    info.append(el("p", "cart-item-title", product.title));
-    info.append(el("p", "cart-item-price", money(product.price)));
-    const remove = el("button", "remove-button", "Remove");
-    remove.type = "button";
-    remove.setAttribute("aria-label", "Remove " + product.title + " from cart");
-    remove.addEventListener("click", () => removeFromCart(id));
-    row.append(info, remove);
-    return row;
+  info.append(el("p","detail-price",money(p.price)));
+  const actions=el("div","detail-actions");
+  const add=el("button","btn btn-cart","Add to Cart"); add.type="button";
+  add.addEventListener("click",()=>{ closeProduct(); addToCart(p.id); });
+  const buy=el("button","btn btn-buy","Buy Now"); buy.type="button";
+  buy.addEventListener("click",()=>{
+    if(!cart.has(p.id)) setQty(p.id,1);
+    closeProduct(); openCart();
+    $("[data-checkout-email]")?.focus();
   });
-  itemsBox.replaceChildren(...rows);
-  empty.hidden = cart.length > 0;
-  totalNode.textContent = money(cartTotal());
-
-  const url = paypalUrl();
-  checkoutButton.disabled = !url;
-  note.textContent = cart.length === 0
-    ? ""
-    : url
-      ? "You will finish payment securely on PayPal."
-      : "Checkout opens soon — sample catalogue, payment is not live yet.";
+  actions.append(add,buy); info.append(actions);
+  wrap.append(left,info); return wrap;
+}
+function openProduct(id){
+  const p=catalogue.get(id); if(!p) return;
+  const modal=$("[data-product-modal]"), detail=$("[data-product-detail]");
+  if(modal&&detail){
+    detail.replaceChildren(detailNode(p));
+    modal.hidden=false;
+    const ov=$("[data-product-overlay]"); if(ov) ov.hidden=false;
+    document.body.style.overflow="hidden";
+    $("[data-close-product]")?.focus();
+  } else {
+    window.location.href="product.html?id="+encodeURIComponent(id);
+  }
+}
+function closeProduct(){
+  const modal=$("[data-product-modal]"); if(modal) modal.hidden=true;
+  const ov=$("[data-product-overlay]"); if(ov) ov.hidden=true;
+  document.body.style.overflow="";
+}
+function renderProductPage(){
+  const detail=$("[data-product-detail]"); if(!detail) return;
+  const id=new URLSearchParams(window.location.search).get("id")||"";
+  const p=ID_PATTERN.test(id)?catalogue.get(id):undefined;
+  const status=$("[data-status]");
+  if(!p){ if(status) status.textContent="This book was not found. Please choose from the collection."; }
+  else{
+    document.title=p.title+" — Avilton ACCC";
+    if(status) status.textContent="";
+    detail.hidden=false; detail.replaceChildren(detailNode(p));
+  }
+  const related=$("[data-related-grid]");
+  if(related) related.replaceChildren(
+    ...[...catalogue.values()].filter(x=>!p||x.id!==p.id).map(productCard));
 }
 
-/* ---------- cart drawer ---------- */
-let lastFocused = null;
-function openCart() {
-  const drawer = $("[data-cart-drawer]");
-  const overlay = $("[data-cart-overlay]");
-  if (!drawer || !overlay) return;
-  lastFocused = document.activeElement;
-  drawer.hidden = false;
-  overlay.hidden = false;
+/* ---------- drawers & navigation ---------- */
+function openCart(){
+  const d=$("[data-cart-drawer]"),o=$("[data-cart-overlay]");
+  if(!d||!o) return;
+  d.hidden=false;o.hidden=false;document.body.style.overflow="hidden";
   $("[data-close-cart]")?.focus();
 }
-function closeCart() {
-  const drawer = $("[data-cart-drawer]");
-  const overlay = $("[data-cart-overlay]");
-  if (!drawer || !overlay) return;
-  drawer.hidden = true;
-  overlay.hidden = true;
-  if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+function closeCart(){
+  const d=$("[data-cart-drawer]"),o=$("[data-cart-overlay]");
+  if(d)d.hidden=true; if(o)o.hidden=true; document.body.style.overflow="";
 }
-
-function bindChrome() {
-  document.querySelectorAll("[data-open-cart]").forEach((button) =>
-    button.addEventListener("click", openCart)
-  );
-  $("[data-close-cart]")?.addEventListener("click", closeCart);
-  $("[data-cart-overlay]")?.addEventListener("click", closeCart);
-  $("[data-checkout]")?.addEventListener("click", checkout);
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeCart();
-  });
-}
-
-/* ---------- start ---------- */
-async function start() {
-  bindChrome();
-  const status = $("[data-status]");
-  try {
-    await loadCatalogue();
-  } catch {
-    if (status) status.textContent = "The books could not be loaded. Please refresh the page.";
+function goTo(name){
+  closeCart(); closeProduct();
+  if(name==="categories"){
+    document.getElementById("books")?.scrollIntoView({behavior:"smooth"});
+    $("[data-category-chips] .chip")?.focus({preventScroll:true});
+    toast("Choose a category to filter the books");
     return;
   }
-  cart = loadCart();
-  if (document.body.dataset.page === "product") {
-    renderProduct();
-  } else {
-    if (status) status.textContent = "";
-    renderHome();
-  }
-  renderCart();
+  const target=document.getElementById(name);
+  if(target) target.scrollIntoView({behavior:"smooth"});
+  else if(name==="home") window.scrollTo({top:0,behavior:"smooth"});
+}
+function bindChrome(){
+  $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.nav)));
+  $$("[data-open-cart]").forEach(b=>b.addEventListener("click",openCart));
+  $("[data-close-cart]")?.addEventListener("click",closeCart);
+  $("[data-cart-overlay]")?.addEventListener("click",closeCart);
+  $("[data-close-product]")?.addEventListener("click",closeProduct);
+  $("[data-product-overlay]")?.addEventListener("click",closeProduct);
+  $("[data-checkout-form]")?.addEventListener("submit",onCheckout);
+  $("[data-cart-shop]")?.addEventListener("click",()=>goTo("books"));
+  $("[data-clear-filter]")?.addEventListener("click",()=>{
+    activeCategory="All"; searchTerm="";
+    const s=$("[data-search]"); if(s)s.value="";
+    renderChips(); renderBooks();
+  });
+  $("[data-search]")?.addEventListener("input",(e)=>{
+    searchTerm=e.target.value; renderBooks();
+  });
+  document.addEventListener("keydown",(e)=>{
+    if(e.key==="Escape"){ closeCart(); closeProduct(); }
+  });
+  try{
+    const saved=localStorage.getItem("avilton-checkout-email");
+    const email=$("[data-checkout-email]");
+    if(saved&&email) email.value=saved;
+  }catch{}
 }
 
+async function start(){
+  bindChrome();
+  const status=$("[data-status]");
+  try{ await loadCatalogue(); }
+  catch{ if(status) status.textContent="The books could not be loaded. Please refresh the page."; return; }
+  loadCart();
+  if(document.body.dataset.page==="product") renderProductPage();
+  else { renderChips(); renderBooks(); }
+  renderCart();
+}
 start();
