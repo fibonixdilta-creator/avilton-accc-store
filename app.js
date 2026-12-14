@@ -178,7 +178,31 @@ function renderGrid(container, products) {
   container.replaceChildren(...products.map(productCard));
 }
 
+function glassCard(product) {
+  const card = el("article", "glass-card");
+  const cover = el("a", "glass-cover cover-" + product.theme);
+  cover.href = "product.html?id=" + encodeURIComponent(product.id);
+  cover.setAttribute("aria-label", "View " + product.title);
+  cover.append(
+    el("span", "glass-cover-mark", "◆"),
+    el("span", "glass-cover-title", product.title),
+    el("span", "glass-cover-mark", "◆")
+  );
+  card.append(cover);
+  if (product.sample) card.append(el("span", "glass-sample", "Sample"));
+  card.append(el("h2", "", product.title));
+  card.append(el("p", "glass-meta", product.category + " • " + product.pages + " Pages"));
+  card.append(el("p", "glass-price", money(product.price)));
+  const download = el("a", "btn-gold", "Download Now");
+  download.href = "product.html?id=" + encodeURIComponent(product.id);
+  download.setAttribute("aria-label", "Download " + product.title + " now");
+  card.append(download);
+  return card;
+}
+
 function renderHome() {
+  const home = $("[data-home-cards]");
+  if (home) home.replaceChildren(...[...catalogue.values()].slice(0, 4).map(glassCard));
   renderGrid($("[data-product-grid]"), [...catalogue.values()]);
 }
 

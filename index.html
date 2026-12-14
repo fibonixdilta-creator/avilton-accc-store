@@ -6,39 +6,60 @@
 <title>Avilton ACCC — Luxury Digital Books</title>
 <meta name="description" content="Welcome to Avilton ACCC. Luxury digital books, instant download, read anywhere.">
 <meta name="theme-color" content="#123524">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e4634'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d4af37' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="storefront.jpg" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css?v=7">
 <script src="config.js" defer></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=7" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
 </head>
-<body class="home wide-home" data-page="home">
-<main class="wide-stage" aria-label="Avilton ACCC — Luxury Digital Books. Instant Download, Read Anywhere.">
-  <div class="wide-frame">
-    <img class="wide-img" src="storefront.jpg" width="2048" height="865" fetchpriority="high"
-      alt="Avilton ACCC Parisian library storefront with four featured digital books: The Golden Codex, Nocturne and Light, Verdant Principles, and Modern Elegance.">
-    <nav class="wide-links" aria-label="Main">
-      <a class="hot hot-brand" href="index.html" aria-label="Avilton ACCC home"></a>
-      <a class="hot hot-home" href="index.html" aria-label="Home"></a>
-      <a class="hot hot-books" href="books.html" aria-label="Books"></a>
-      <a class="hot hot-categories" href="books.html#shop" aria-label="Categories"></a>
-      <a class="hot hot-about" href="about.html" aria-label="About"></a>
-      <button class="hot hot-cart" type="button" data-open-cart aria-haspopup="dialog" aria-label="Open cart"></button>
-    </nav>
-    <a class="hot card-1" href="product.html?id=the-golden-codex" aria-label="View The Golden Codex, Historical Mystery, 320 pages, 24.99 euros"></a>
-    <a class="hot card-2" href="product.html?id=nocturne-and-light" aria-label="View Nocturne and Light, Philosophy, 210 pages, 19.99 euros"></a>
-    <a class="hot card-3" href="product.html?id=verdant-principles" aria-label="View Verdant Principles, Science and Nature, 278 pages, 22.99 euros"></a>
-    <a class="hot card-4" href="product.html?id=modern-elegance" aria-label="View Modern Elegance, Design and Culture, 356 pages, 26.99 euros"></a>
-    <a class="hot dl-1" href="product.html?id=the-golden-codex" aria-label="Download The Golden Codex now"></a>
-    <a class="hot dl-2" href="product.html?id=nocturne-and-light" aria-label="Download Nocturne and Light now"></a>
-    <a class="hot dl-3" href="product.html?id=verdant-principles" aria-label="Download Verdant Principles now"></a>
-    <a class="hot dl-4" href="product.html?id=modern-elegance" aria-label="Download Modern Elegance now"></a>
-    <a class="hot hot-shop" href="books.html" aria-label="Shop now"></a>
+<body class="home" data-page="home">
+<!-- Real-code Parisian library: every wall, shelf, window, card and button
+     below is an HTML/CSS element. No template image is used. -->
+<main class="stage" aria-label="Avilton ACCC — Luxury Digital Books. Instant Download, Read Anywhere.">
+  <div class="frame" id="storefront-frame">
+    <div class="room" aria-hidden="true">
+      <div class="ceiling"></div>
+      <div class="wall-panel wall-left"></div>
+      <div class="wall-panel wall-right"></div>
+      <div class="shelf shelf-left"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="shelf shelf-right"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="window win-left"></div>
+      <div class="window win-right"></div>
+      <div class="sconce sconce-left"></div>
+      <div class="sconce sconce-right"></div>
+      <div class="centre-panel"></div>
+      <div class="chair chair-left"></div>
+      <div class="chair chair-right"></div>
+      <div class="floor"></div>
+      <div class="glow"></div>
+    </div>
+
+    <header class="home-header">
+      <a class="home-brand" href="index.html">Avilton ACCC</a>
+      <nav class="home-nav" aria-label="Main">
+        <a href="index.html">Home</a><span aria-hidden="true">•</span>
+        <a href="books.html">Books</a><span aria-hidden="true">•</span>
+        <a href="books.html#shop">Categories</a><span aria-hidden="true">•</span>
+        <a href="about.html">About</a><span aria-hidden="true">•</span>
+        <button class="home-cart" type="button" data-open-cart aria-haspopup="dialog">Cart<span class="cart-count" data-cart-count>0</span></button>
+      </nav>
+    </header>
+
+    <section class="home-main">
+      <div class="home-title">
+        <h1>Avilton ACCC</h1>
+        <p class="home-sub">· Luxury Digital Books ·</p>
+        <p class="home-tag">Instant Download, Read Anywhere</p>
+      </div>
+      <p class="status home-status" data-status role="status"></p>
+      <div class="home-cards" data-home-cards></div>
+      <div class="home-shop"><a class="btn-gold btn-shop" href="books.html">Shop Now</a></div>
+    </section>
   </div>
 </main>
+<noscript><p class="noscript">Avilton ACCC needs JavaScript to show the books. Please enable it.</p></noscript>
 
 <div class="cart-overlay" data-cart-overlay hidden></div>
 <aside class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>

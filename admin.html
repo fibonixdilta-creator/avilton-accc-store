@@ -7,84 +7,94 @@
 <meta name="theme-color" content="#123524">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 <script src="engine.js?v=1" defer></script>
-<script src="admin.js?v=1" defer></script>
+<script src="admin.js?v=2" defer></script>
 </head>
 <body>
 <header class="top">
-  <div>
-    <h1>Avilton ACCC</h1>
-    <p>لوحة التحكم · Admin Dashboard</p>
-  </div>
-  <nav>
-    <a href="index.html">المتجر Store</a>
-    <a href="books.html">الكتب Books</a>
-    <a href="about.html">حول About</a>
-  </nav>
+  <div><h1>Avilton ACCC</h1><p>لوحة التحكم · كل قسم معزول بوحدو · Admin — isolated sections</p></div>
+  <nav><a href="index.html">المتجر Store</a><a href="books.html">الكتب Books</a><a href="about.html">حول About</a></nav>
 </header>
 
 <div class="notice" role="note">
-  <strong>تنبيه صادق:</strong> الرفع الفعلي إلى الخادم (قاعدة البيانات والتخزين) ينتظر تفعيل الـWorker.
-  ما يعمل الآن: الفحص والتحليل والمعاينة كمسودة داخل متصفحك فقط — لا يُحفظ شيء على الخادم ولا يُنشر.
-  <span dir="ltr">Server upload awaits Worker activation. Analysis &amp; draft preview run locally in your browser only.</span>
+  <strong>تنبيه صادق:</strong> الحفظ على الخادم ينتظر ضبط الأسرار (PayPal + Supabase) في الـWorker.
+  ما يعمل الآن داخل متصفحك فقط: رفع، فحص، تحليل، معاينة، وتحويل الكود إلى صورة — لا يُحفظ ولا يُنشر شيء على الخادم.
+  <span dir="ltr">Server saving awaits Worker secrets. Everything here runs locally in your browser.</span>
 </div>
 
 <main>
-  <section class="grid" aria-label="خانات الرفع Upload slots">
-    <article class="card">
-      <h2>🖼️ صورة · Image</h2>
-      <p>غلاف أو تصميم — JPG/PNG/WebP، حتى 5MB.</p>
-      <label class="slot">اختر صورة<input type="file" id="file-image" accept="image/jpeg,image/png,image/webp"></label>
-      <div class="result" id="result-image" aria-live="polite"></div>
-    </article>
-
-    <article class="card">
-      <h2>🧩 قالب · Template</h2>
-      <p>HTML/CSS بمتغيرات <code dir="ltr">{{title}}</code> — يُحلَّل فورًا، لا يُنفَّذ أبدًا. حتى 200KB.</p>
-      <label class="slot">اختر قالبًا<input type="file" id="file-template" accept=".html,.htm,.css,.txt,text/html,text/css,text/plain"></label>
-      <div class="result" id="result-template" aria-live="polite"></div>
-    </article>
-
-    <article class="card">
-      <h2>📚 ملف كتاب · Book file</h2>
-      <p>PDF أو ePub — يُفحص النوع والحجم فقط هنا، حتى 50MB.</p>
-      <label class="slot">اختر ملف كتاب<input type="file" id="file-book" accept="application/pdf,application/epub+zip,.pdf,.epub"></label>
-      <div class="result" id="result-book" aria-live="polite"></div>
-    </article>
-
-    <article class="card">
-      <h2>✍️ منتج جديد · New product</h2>
-      <form id="product-form">
-        <label>العنوان Title<input name="title" required maxlength="120" autocomplete="off"></label>
-        <label>الصنف Category<input name="category" maxlength="60" autocomplete="off"></label>
-        <label>الثمن € Price<input name="price" type="number" min="0" max="9999" step="0.01" required></label>
-        <label>عدد الصفحات Pages<input name="pages" type="number" min="1" max="100000" step="1"></label>
-        <label>الوصف Description<textarea name="description" maxlength="600" rows="3"></textarea></label>
-        <button type="submit" class="btn">معاينة مسودة · Preview draft</button>
-      </form>
-      <div class="result" id="result-product" aria-live="polite"></div>
-    </article>
+  <!-- أ: قالب المتجر / التصميم -->
+  <section class="card section" id="sec-template" aria-labelledby="h-template">
+    <h2 id="h-template">أ · قالب المتجر والتصميم <span dir="ltr">Store Template / Design</span></h2>
+    <p>مكان مخصص لقالب المتجر وحده: ارفع صورة تصميم أو ملف قالب HTML/CSS. يُحلَّل الكود ولا يُنفَّذ أبدًا.</p>
+    <p class="state" data-state>الحالة: فارغ · Empty</p>
+    <label class="slot">ارفع تصميمًا أو قالبًا
+      <input type="file" id="file-store-template" accept="image/jpeg,image/png,image/webp,.html,.htm,.css,.txt"></label>
+    <div class="result" id="result-store-template" aria-live="polite"></div>
+    <div class="preview" id="preview-store-template"></div>
   </section>
 
-  <section class="card wide">
-    <h2>👁️ معاينة المسودة · Draft preview</h2>
-    <p class="muted">تظهر هنا نتيجة آخر تحليل/معاينة كنص آمن — الكود المرفوع لا يُنفَّذ.</p>
-    <div id="preview" class="preview"></div>
+  <!-- ب: قالب مواضع الكتب -->
+  <section class="card section" id="sec-layout" aria-labelledby="h-layout">
+    <h2 id="h-layout">ب · قالب مواضع الكتب <span dir="ltr">Book Layout Template</span></h2>
+    <p>مكان مخصص لمواضع عرض الكتب وحدها: قالب بمتغيرات <code dir="ltr">{{title}}</code> ومواضع <code dir="ltr">{{slot:books}}</code>. تحليل ومعاينة نص آمن.</p>
+    <p class="state" data-state>الحالة: فارغ · Empty</p>
+    <label class="slot">ارفع قالب المواضع
+      <input type="file" id="file-book-layout" accept=".html,.htm,.css,.txt"></label>
+    <div class="result" id="result-book-layout" aria-live="polite"></div>
+    <div class="preview" id="preview-book-layout"></div>
   </section>
 
-  <section class="grid">
-    <article class="card">
-      <h2>📦 المنتجات الحالية · Products</h2>
-      <ul id="products-list" class="list"></ul>
-    </article>
-    <article class="card">
-      <h2>🧩 القوالب · Templates</h2>
-      <ul id="templates-list" class="list"></ul>
-    </article>
+  <!-- ج: الكتب الرقمية -->
+  <section class="card section" id="sec-books" aria-labelledby="h-books">
+    <h2 id="h-books">ج · الكتب الرقمية <span dir="ltr">Digital Books</span></h2>
+    <p>مكان مخصص للكتب وحدها: ملف PDF/ePub + بيانات المنتج. فحص نوع وحجم ومعاينة بطاقة.</p>
+    <p class="state" data-state>الحالة: فارغ · Empty</p>
+    <label class="slot">ارفع ملف كتاب PDF / ePub
+      <input type="file" id="file-book" accept="application/pdf,application/epub+zip,.pdf,.epub"></label>
+    <div class="result" id="result-book" aria-live="polite"></div>
+    <form id="product-form">
+      <label>العنوان Title<input name="title" required maxlength="120" autocomplete="off"></label>
+      <label>الصنف Category<input name="category" maxlength="60" autocomplete="off"></label>
+      <label>الثمن € Price<input name="price" type="number" min="0" max="9999" step="0.01" required></label>
+      <label>عدد الصفحات Pages<input name="pages" type="number" min="1" max="100000" step="1"></label>
+      <label>الوصف Description<textarea name="description" maxlength="600" rows="3"></textarea></label>
+      <button type="submit" class="btn">معاينة مسودة الكتاب · Preview book draft</button>
+    </form>
+    <div class="result" id="result-product" aria-live="polite"></div>
+    <div class="preview" id="preview-books"></div>
+    <h3>الكتب الحالية · Current books</h3>
+    <ul id="products-list" class="list"></ul>
+  </section>
+
+  <!-- د: الدفع والربط -->
+  <section class="card section" id="sec-payment" aria-labelledby="h-payment">
+    <h2 id="h-payment">د · الدفع والربط <span dir="ltr">Payment &amp; Connections</span></h2>
+    <p>مكان مخصص للدفع وحده. الأسرار لا تُكتب هنا أبدًا ولا في الكود — تُضبط في الـWorker فقط.</p>
+    <p class="state" data-state>الحالة: ينتظر الأسرار · Awaiting secrets</p>
+    <ul class="list" id="payment-list">
+      <li>PayPal Business: الحساب موجود، مفاتيح API تنتظر الضبط في الـWorker</li>
+      <li>قاعدة البيانات D1: مفعّلة · التخزين Supabase الخاص: مفعّل</li>
+      <li>الخادم Worker: منشور، مسارات الدفع تنتظر الأسرار</li>
+    </ul>
+    <label class="slot">ارفع ملف إعدادات دفع (JSON بلا أسرار)
+      <input type="file" id="file-payment" accept=".json,application/json"></label>
+    <div class="result" id="result-payment" aria-live="polite"></div>
+    <div class="preview" id="preview-payment"></div>
+  </section>
+
+  <!-- هـ: المعاينة / التحويل كود إلى صورة -->
+  <section class="card section" id="sec-preview" aria-labelledby="h-preview">
+    <h2 id="h-preview">هـ · المعاينة والتحويل كود ← صورة <span dir="ltr">Preview / Code → Image</span></h2>
+    <p>يرسم واجهة المتجر من البيانات الحالية على Canvas محليًا ويحوّلها لصورة PNG قابلة للتنزيل — بلا خادم.</p>
+    <p class="state" data-state>الحالة: جاهز · Ready</p>
+    <button type="button" class="btn" id="btn-render">حوّل الكود إلى صورة · Render to image</button>
+    <a class="btn btn-link" id="btn-download-png" download="avilton-storefront.png" hidden>تنزيل الصورة PNG</a>
+    <div class="result" id="result-preview" aria-live="polite"></div>
+    <div class="preview"><canvas id="preview-canvas" width="1600" height="676"></canvas></div>
   </section>
 </main>
-
-<footer>Avilton ACCC — لوحة تحكم محلية حتى تفعيل الخادم · Local admin until server activation</footer>
+<footer>Avilton ACCC — أقسام معزولة، حفظ خادمي ينتظر الأسرار · Isolated sections, server saving awaits secrets</footer>
 </body>
 </html>

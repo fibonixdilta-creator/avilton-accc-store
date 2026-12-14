@@ -32,3 +32,11 @@ form input,form textarea{width:100%;margin-top:.25rem;padding:.55rem;border-radi
 code{color:var(--gold)}
 footer{text-align:center;padding:1rem;opacity:.75}
 @media (max-width:480px){.top{padding:.8rem}.notice,main{margin-inline:.5rem;padding-inline:.5rem}}
+.section{margin-bottom:1rem;border-inline-start:5px solid var(--gold)}
+.section h2{font-size:1.3rem}
+.section h3{color:var(--gold);margin:.9rem 0 .3rem}
+.state{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:.15rem .8rem;background:rgba(0,0,0,.3);font-size:.92rem}
+.preview{margin-top:.7rem}
+.preview:empty{display:none}
+#preview-canvas{width:100%;height:auto;border:1px solid var(--gold);border-radius:10px;background:#123524}
+.btn-link{display:inline-block;text-decoration:none;margin-inline-start:.5rem}

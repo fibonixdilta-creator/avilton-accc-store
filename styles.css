@@ -33,105 +33,6 @@ a{color:inherit}
 .cart-count{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;margin-left:.35rem;
   border-radius:50%;background:var(--gold);color:var(--green-deep);font-weight:700;font-size:.85rem}
 
-/* Home — owner's reference: dark green top bar, Parisian royal library,
-   luminous centre title, four big glass book cards, gold Shop Now.
-   One wide screen, everything in a single picture, never any scrolling. */
-html,body{height:100%}
-body.home{position:fixed;inset:0;min-height:100dvh;overflow:hidden;overscroll-behavior:none;
-  display:flex;flex-direction:column;color:var(--cream);background-color:var(--green-deep);
-  background-image:linear-gradient(rgba(10,32,22,.58),rgba(10,32,22,.66)),url("hero.webp");
-  background-size:cover,cover;background-position:center,center 38%;background-repeat:no-repeat}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.home-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:.55rem clamp(.9rem,4vw,2.6rem);
-  background:linear-gradient(180deg,rgba(30,70,52,.96),rgba(18,53,36,.94));
-  border-bottom:1px solid rgba(212,175,55,.55);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.home-brand{text-decoration:none;color:#fff3d6;font-size:clamp(1.15rem,3.2vw,1.9rem);letter-spacing:.04em;white-space:nowrap;
-  text-shadow:0 0 18px rgba(232,207,138,.55)}
-.home-nav{display:flex;align-items:center;gap:clamp(.35rem,1.6vw,1.1rem);color:var(--gold-soft);
-  font-size:clamp(.78rem,1.7vw,1.08rem);white-space:nowrap}
-.home-nav a{text-decoration:none;color:#ffe9b8}
-.home-nav a:hover{color:#fff3d6;text-decoration:underline}
-.home-cart{font-family:var(--serif);font-size:inherit;cursor:pointer;color:#ffe9b8;background:none;border:0;padding:0}
-.home-cart:hover{color:#fff3d6;text-decoration:underline}
-.home-cart .cart-count{min-width:1.25rem;height:1.25rem;font-size:.75rem}
-.home-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;
-  padding:clamp(.4rem,1.6dvh,1.1rem) clamp(.6rem,3vw,2.4rem) clamp(.55rem,2dvh,1.2rem)}
-.home-title{flex:none;text-align:center;color:#fff6dd;
-  text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 34px rgba(232,207,138,.45)}
-.home-title h1{font-size:clamp(1.35rem,4.2dvh,2.5rem);line-height:1.1;letter-spacing:.03em;font-weight:600}
-.home-sub{font-size:clamp(.95rem,2.9dvh,1.55rem);line-height:1.25;color:#ffe9b8}
-.home-tag{font-size:clamp(.82rem,2.4dvh,1.2rem);line-height:1.25}
-.home-cards{flex:1;min-height:0;width:100%;max-width:1500px;display:grid;
-  grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(.6rem,2vw,1.8rem);
-  padding:clamp(.5rem,2dvh,1.3rem) 0 clamp(.45rem,1.6dvh,1rem)}
-.glass-card{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding:clamp(.55rem,2dvh,1.2rem) clamp(.5rem,1.4vw,1.1rem);
-  background:linear-gradient(165deg,rgba(46,92,70,.72),rgba(18,53,36,.78));
-  border:1px solid rgba(232,207,138,.65);border-radius:20px;
-  box-shadow:0 22px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,243,214,.35);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.glass-sample{position:absolute;top:.55rem;right:.55rem;background:var(--bordeaux);color:#ffe9b8;
-  border:1px solid var(--gold);border-radius:999px;padding:.08rem .5rem;
-  font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
-.glass-cover{flex:none;min-height:0;aspect-ratio:2/3;width:min(68%,220px);display:flex;align-items:center;justify-content:center;
-  text-decoration:none;color:#fff6dd;margin-bottom:clamp(.4rem,1.4dvh,.9rem);
-  border:2px solid var(--gold);border-radius:4px 10px 10px 4px;
-  box-shadow:inset 0 0 0 5px rgba(0,0,0,.25),inset 0 0 0 7px rgba(212,175,55,.75),10px 14px 26px rgba(0,0,0,.5);
-  transition:transform .18s ease}
-.glass-cover:hover{transform:translateY(-4px)}
-.glass-cover-title{font-size:clamp(.85rem,2.6dvh,1.45rem);line-height:1.25;padding:.6rem;
-  text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.cover-stars{background:radial-gradient(circle at 50% 38%,rgba(232,207,138,.5),transparent 34%),
-  radial-gradient(circle at 22% 70%,rgba(255,255,255,.8) 1px,transparent 2px),
-  radial-gradient(circle at 78% 22%,rgba(255,255,255,.8) 1px,transparent 2px),
-  linear-gradient(160deg,#1d3557,#0a1730 75%)}
-.cover-leaves{background:repeating-linear-gradient(55deg,rgba(212,175,55,.16) 0 3px,transparent 3px 18px),
-  linear-gradient(160deg,#2e5c46,#123524 75%)}
-.cover-deco{background:repeating-linear-gradient(90deg,rgba(212,175,55,.28) 0 2px,transparent 2px 22px),
-  repeating-linear-gradient(0deg,rgba(212,175,55,.14) 0 2px,transparent 2px 22px),
-  linear-gradient(160deg,#232323,#0d0d0d 75%)}
-.glass-card h2{flex:none;margin-top:auto;font-size:clamp(.95rem,2.9dvh,1.5rem);line-height:1.15;color:#fff3d6;
-  text-shadow:0 2px 10px rgba(0,0,0,.65)}
-.glass-meta{flex:none;font-size:clamp(.72rem,2dvh,1rem);color:#f3e7c8;margin-top:.18rem}
-.glass-price{flex:none;font-size:clamp(1rem,3dvh,1.55rem);font-weight:700;color:#fff6dd;margin:.15rem 0 .45rem}
-.btn-gold{flex:none;display:inline-block;font-family:var(--serif);text-decoration:none;cursor:pointer;
-  color:#3a2c05;background:linear-gradient(180deg,#f6dd8f,#d4af37 55%,#b8912a);
-  border:1px solid #ffe9b8;border-radius:999px;padding:.5rem clamp(1.1rem,3vw,2.2rem);
-  font-size:clamp(.82rem,2.3dvh,1.05rem);font-weight:700;letter-spacing:.02em;
-  box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 #fff8dd;transition:filter .15s ease}
-.btn-gold:hover{filter:brightness(1.12)}
-.home-shop{flex:none;text-align:center}
-.btn-shop{font-size:clamp(1rem,3dvh,1.35rem);padding:.62rem clamp(3rem,12vw,6.5rem)}
-/* Phone portrait: 2 x 2 cards, everything still in one picture */
-@media(max-width:700px){
-  .home-header{padding:.45rem .7rem}
-  .home-brand{font-size:1.02rem}
-  .home-nav{gap:.3rem;font-size:.72rem}
-  .home-cards{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:.55rem}
-  .glass-cover{width:min(46%,104px)}
-  .glass-card{padding:.5rem .45rem}
-  .glass-card h2{font-size:1rem}
-  .glass-meta{font-size:.72rem}
-  .glass-price{font-size:1.05rem;margin:.1rem 0 .35rem}
-  .btn-gold{padding:.42rem 1rem;font-size:.82rem}
-  .home-title h1{font-size:1.55rem}
-  .home-sub{font-size:1.02rem}
-  .home-tag{font-size:.86rem}
-  .glass-cover-title{font-size:.92rem;padding:.3rem}
-  .glass-sample{font-size:.56rem;top:.4rem;right:.4rem}
-}
-/* Short landscape screens: shrink type, keep one row */
-@media(max-height:520px){
-  .home-title h1{font-size:1.25rem}
-  .home-sub{font-size:.92rem}
-  .home-tag{font-size:.8rem}
-  .glass-card h2{font-size:.95rem}
-  .glass-price{font-size:1rem;margin:.05rem 0 .3rem}
-  .btn-gold{padding:.34rem 1.2rem;font-size:.82rem}
-  .btn-shop{padding:.42rem 3.4rem;font-size:1rem}
-}
-
 /* Classic plaque buttons: pointed ends, double gold border, diamond */
 .btn{position:relative;display:inline-block;font-family:var(--serif);font-size:1.08rem;letter-spacing:.04em;
   text-decoration:none;cursor:pointer;text-align:center;padding:.85rem 2.4rem;border:2px solid var(--gold);
@@ -235,32 +136,117 @@ body.home{position:fixed;inset:0;min-height:100dvh;overflow:hidden;overscroll-be
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
-/* Wide storefront: owner's reference image as the full template.
-   Desktop-wide frame on every screen, phone included: the image spans
-   the full viewport width edge to edge at its natural wide ratio,
-   vertically centred on royal green. No narrow phone layout, no crop,
-   no scroll. Transparent hot links sit over the painted controls. */
-body.wide-home{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;
-  background:radial-gradient(120% 90% at 50% 42%,#1e4634 0%,#123524 55%,#0a2417 100%)}
-.wide-stage{height:100dvh;width:100vw;display:flex;align-items:center;justify-content:center}
-.wide-frame{position:relative;width:min(100vw,calc(100dvh * 2048 / 865));aspect-ratio:2048/865;flex:none;line-height:0;
-  box-shadow:0 0 0 1px rgba(212,175,55,.45),0 18px 60px rgba(0,0,0,.55)}
-.wide-img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;
-  -webkit-tap-highlight-color:transparent}
-.hot:focus-visible{outline:3px solid #ffe9b8;outline-offset:-3px;border-radius:999px}
-.hot-brand{left:5%;top:0;width:19%;height:9%}
-.hot-home{left:67.5%;top:1%;width:5%;height:7%}
-.hot-books{left:73.5%;top:1%;width:5%;height:7%}
-.hot-categories{left:79.5%;top:1%;width:8.5%;height:7%}
-.hot-about{left:88.8%;top:1%;width:5%;height:7%}
-.hot-cart{left:94.3%;top:1%;width:4.5%;height:7%}
-.card-1{left:11.5%;top:40.5%;width:16.1%;height:40%}
-.card-2{left:32.5%;top:40.5%;width:15.4%;height:40%}
-.card-3{left:51.8%;top:40.5%;width:15.3%;height:40%}
-.card-4{left:72%;top:40.5%;width:15.4%;height:40%}
-.dl-1{left:14.9%;top:81.5%;width:9.3%;height:5.2%}
-.dl-2{left:35.9%;top:81.5%;width:8.3%;height:5.2%}
-.dl-3{left:55.2%;top:81.5%;width:8.3%;height:5.2%}
-.dl-4{left:75.4%;top:81.5%;width:8.6%;height:5.2%}
-.hot-shop{left:41.5%;top:90.8%;width:16.8%;height:5.2%}
+
+/* ===== Home: real-code Parisian library, one wide PC frame on every
+   screen. The frame keeps the reference ratio (2048/865) and every size
+   inside is in container units (cqw), so phone and desktop show the
+   exact same extension, scaled — never stretched, never crowded. ===== */
+html,body{height:100%}
+body.home{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;color:var(--cream);
+  background:radial-gradient(120% 90% at 50% 42%,#1e4634 0%,#123524 55%,#081f13 100%)}
+.stage{height:100dvh;width:100vw;display:flex;align-items:center;justify-content:center}
+.frame{position:relative;flex:none;width:min(100vw,calc(100dvh * 2048 / 865));aspect-ratio:2048/865;
+  container-type:inline-size;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(212,175,55,.5),0 18px 60px rgba(0,0,0,.55);
+  background:linear-gradient(180deg,#2a5240 0%,#1e4634 34%,#173b2a 62%,#3a2417 100%)}
+/* Room built from gradients/elements only */
+.room{position:absolute;inset:0;pointer-events:none}
+.ceiling{position:absolute;left:0;right:0;top:8.5%;height:7%;
+  background:repeating-linear-gradient(90deg,rgba(212,175,55,.35) 0 .18cqw,transparent .18cqw 6cqw),
+  linear-gradient(180deg,#0f2c1e,#1e4634);border-bottom:.22cqw solid rgba(212,175,55,.65)}
+.wall-panel{position:absolute;top:15.5%;width:17%;height:58%;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(46,92,70,.55) 45%,rgba(0,0,0,.3));
+  border:.18cqw solid rgba(212,175,55,.5);box-shadow:inset 0 0 0 .5cqw rgba(18,53,36,.8),inset 0 0 0 .65cqw rgba(212,175,55,.45)}
+.wall-left{left:16.5%}.wall-right{right:16.5%}
+.centre-panel{position:absolute;left:50%;top:19%;width:24%;height:34%;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(46,92,70,.75),rgba(30,70,52,.85));
+  border:.22cqw solid rgba(212,175,55,.8);box-shadow:inset 0 0 0 .55cqw rgba(18,53,36,.9),inset 0 0 0 .72cqw rgba(110,20,35,.65),0 0 4cqw rgba(0,0,0,.35)}
+.shelf{position:absolute;top:12%;width:15.5%;height:66%;display:flex;flex-direction:column;justify-content:space-evenly;
+  padding:1cqw .7cqw;background:linear-gradient(90deg,#241407,#3d2410 50%,#241407);
+  border:.25cqw solid #170d03;box-shadow:inset 0 0 3cqw rgba(0,0,0,.8)}
+.shelf-left{left:0}.shelf-right{right:0}
+.shelf i{display:block;height:15.5%;
+  background:repeating-linear-gradient(90deg,#5c1220 0 .55cqw,#c9a437 .55cqw .63cqw,#1e4634 .63cqw 1.25cqw,#0f2c1e 1.25cqw 1.33cqw,#6e5316 1.33cqw 1.85cqw,#241a10 1.85cqw 1.93cqw,#33475e 1.93cqw 2.45cqw,#101010 2.45cqw 2.53cqw,#3f5a3a 2.53cqw 3.05cqw,#c9a437 3.05cqw 3.13cqw);
+  border-bottom:.45cqw solid #170d03;box-shadow:0 .4cqw .6cqw rgba(0,0,0,.6)}
+.window{position:absolute;top:16%;width:7.5%;height:44%;border-radius:50% 50% 0 0/22% 22% 0 0;
+  background:linear-gradient(180deg,rgba(247,240,221,.92),rgba(190,205,180,.75) 55%,rgba(90,110,90,.8));
+  border:.3cqw solid #2b1c0c;box-shadow:inset 0 0 0 .25cqw rgba(212,175,55,.6),0 0 3.5cqw rgba(255,243,214,.5)}
+.window::before,.window::after{content:"";position:absolute;background:#2b1c0c}
+.window::before{left:50%;top:0;width:.28cqw;height:100%}
+.window::after{left:0;top:38%;width:100%;height:.28cqw}
+.win-left{left:26%}.win-right{right:26%}
+.sconce{position:absolute;top:37%;width:1.1cqw;height:1.1cqw;border-radius:50%;
+  background:radial-gradient(circle,#fff8dd,#d4af37 60%,transparent 72%);
+  box-shadow:0 0 2.6cqw 1.1cqw rgba(255,220,140,.55)}
+.sconce-left{left:35.5%}.sconce-right{right:35.5%}
+.chair{position:absolute;bottom:16%;width:7%;height:15%;border-radius:45% 45% 12% 12%/60% 60% 12% 12%;
+  background:radial-gradient(ellipse at 50% 30%,#2e6b4c,#123524 75%);border:.18cqw solid rgba(212,175,55,.55);
+  box-shadow:0 1cqw 2cqw rgba(0,0,0,.5)}
+.chair-left{left:29%}.chair-right{right:29%}
+.floor{position:absolute;left:0;right:0;bottom:0;height:17%;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 .16cqw,transparent .16cqw 7cqw),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 .14cqw,transparent .14cqw 2.2cqw),
+  linear-gradient(180deg,#5a3a22,#33200f);transform:perspective(60cqw) rotateX(38deg);transform-origin:bottom}
+.glow{position:absolute;inset:0;background:radial-gradient(55% 42% at 50% 34%,rgba(255,233,184,.20),transparent 70%),
+  linear-gradient(180deg,transparent 55%,rgba(0,0,0,.38))}
+/* Header + title + cards sit above the room */
+.home-header{position:relative;z-index:3;flex:none;height:9.5%;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5.5cqw;background:linear-gradient(180deg,rgba(30,70,52,.97),rgba(18,53,36,.95));
+  border-bottom:.16cqw solid rgba(212,175,55,.6);box-shadow:0 1cqw 3cqw rgba(0,0,0,.4)}
+.home-brand{text-decoration:none;color:#fff3d6;font-size:2.55cqw;letter-spacing:.03em;white-space:nowrap;
+  text-shadow:0 0 1.6cqw rgba(232,207,138,.55)}
+.home-nav{display:flex;align-items:center;gap:1.15cqw;color:var(--gold-soft);font-size:1.32cqw;white-space:nowrap}
+.home-nav a{text-decoration:none;color:#ffe9b8}
+.home-nav a:hover{color:#fff3d6;text-decoration:underline}
+.home-cart{font-family:var(--serif);font-size:inherit;cursor:pointer;color:#ffe9b8;background:none;border:0;padding:0}
+.home-cart:hover{color:#fff3d6;text-decoration:underline}
+.home-cart .cart-count{min-width:1.7cqw;height:1.7cqw;margin-left:.4cqw;font-size:1cqw}
+.home-main{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;
+  padding:1.1cqw 4cqw 1.3cqw}
+.home-title{flex:none;text-align:center;color:#fff6dd;margin-top:2cqw;
+  text-shadow:0 .18cqw 1.2cqw rgba(0,0,0,.8),0 0 3cqw rgba(232,207,138,.45)}
+.home-title h1{font-size:2.2cqw;line-height:1.12;letter-spacing:.03em;font-weight:600}
+.home-sub{font-size:1.6cqw;line-height:1.25;color:#ffe9b8}
+.home-tag{font-size:1.2cqw;line-height:1.3}
+.home-status{position:absolute;top:10.5%;color:#ffe9b8;font-size:1.2cqw;min-height:0}
+.home-cards{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2.4cqw;padding:.9cqw 6.5cqw .7cqw}
+.glass-card{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:1cqw .9cqw .95cqw;border-radius:1.5cqw;
+  background:linear-gradient(165deg,rgba(46,92,70,.78),rgba(18,53,36,.84) 60%,rgba(61,36,16,.82));
+  border:.13cqw solid rgba(232,207,138,.7);
+  box-shadow:0 1.8cqw 3.6cqw rgba(0,0,0,.5),inset 0 .1cqw 0 rgba(255,243,214,.4);
+  backdrop-filter:blur(.7cqw);-webkit-backdrop-filter:blur(.7cqw)}
+.glass-sample{position:absolute;top:.55cqw;right:.55cqw;background:var(--bordeaux);color:#ffe9b8;
+  border:.1cqw solid var(--gold);border-radius:99cqw;padding:.1cqw .55cqw;font-size:.72cqw;letter-spacing:.12em;text-transform:uppercase}
+.glass-cover{flex:none;width:5.9cqw;height:8.85cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw;
+  text-decoration:none;color:#fff6dd;margin-bottom:.9cqw;padding:.8cqw;
+  border:.16cqw solid var(--gold);border-radius:.3cqw .8cqw .8cqw .3cqw;
+  box-shadow:inset 0 0 0 .4cqw rgba(0,0,0,.25),inset 0 0 0 .55cqw rgba(212,175,55,.75),.8cqw 1.1cqw 2cqw rgba(0,0,0,.5);
+  transition:transform .18s ease}
+.glass-cover:hover{transform:translateY(-.35cqw)}
+.glass-cover-title{font-size:1.32cqw;line-height:1.25;text-shadow:0 .16cqw .8cqw rgba(0,0,0,.6)}
+.glass-cover-mark{color:var(--gold);font-size:1.1cqw}
+.cover-emerald{background:linear-gradient(160deg,#2e5c46,#0f2c1e 75%)}
+.cover-navy{background:radial-gradient(circle at 50% 38%,rgba(232,207,138,.55),transparent 34%),
+  radial-gradient(circle at 22% 70%,rgba(255,255,255,.85) .12cqw,transparent .22cqw),
+  radial-gradient(circle at 78% 22%,rgba(255,255,255,.85) .12cqw,transparent .22cqw),
+  linear-gradient(160deg,#1d3557,#0a1730 75%)}
+.cover-sage{background:repeating-linear-gradient(55deg,rgba(212,175,55,.18) 0 .25cqw,transparent .25cqw 1.5cqw),
+  linear-gradient(160deg,#2e5c46,#123524 75%)}
+.cover-gold{background:repeating-linear-gradient(90deg,rgba(212,175,55,.3) 0 .16cqw,transparent .16cqw 1.8cqw),
+  repeating-linear-gradient(0deg,rgba(212,175,55,.16) 0 .16cqw,transparent .16cqw 1.8cqw),
+  linear-gradient(160deg,#232323,#0d0d0d 75%)}
+.cover-bordeaux{background:linear-gradient(160deg,#8a1c30,#4d0d18 75%)}
+.glass-card h2{flex:none;margin-top:auto;font-size:1.62cqw;line-height:1.15;color:#fff3d6;text-shadow:0 .16cqw .8cqw rgba(0,0,0,.65)}
+.glass-meta{flex:none;font-size:1.08cqw;color:#f3e7c8;margin-top:.25cqw}
+.glass-price{flex:none;font-size:1.6cqw;font-weight:700;color:#fff6dd;margin:.1cqw 0 .45cqw}
+.btn-gold{flex:none;display:inline-block;font-family:var(--serif);text-decoration:none;cursor:pointer;
+  color:#3a2c05;background:linear-gradient(180deg,#f6dd8f,#d4af37 55%,#b8912a);
+  border:.1cqw solid #ffe9b8;border-radius:99cqw;padding:.45cqw 2.1cqw;
+  font-size:1.18cqw;font-weight:700;letter-spacing:.02em;
+  box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.4),inset 0 .08cqw 0 #fff8dd;transition:filter .15s ease}
+.btn-gold:hover{filter:brightness(1.12)}
+.home-shop{flex:none;text-align:center}
+.btn-shop{font-size:1.5cqw;padding:.68cqw 6.2cqw}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
