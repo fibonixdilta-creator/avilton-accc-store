@@ -323,6 +323,7 @@ function detailNode(p){
   wrap.append(gallery,info); return wrap;
 }
 function openProduct(id){
+  fitPcStage();
   const p=catalogue.get(id); if(!p) return;
   const modal=$("[data-product-modal]"), detail=$("[data-product-detail]");
   if(modal&&detail){
@@ -341,6 +342,7 @@ function closeProduct(){
   document.body.style.overflow="";
 }
 function renderProductPage(){
+  fitPcStage();
   const detail=$("[data-product-detail]"); if(!detail) return;
   const id=new URLSearchParams(window.location.search).get("id")||"";
   const p=ID_PATTERN.test(id)?catalogue.get(id):undefined;
@@ -469,10 +471,10 @@ function bindChrome(){
 /* PC-size stage: 1600x900 composition scaled proportionally to fit any
    screen (phone included) with no cropping and no horizontal scroll. */
 function fitPcStage(){
-  const stage=$("[data-pc-stage]");
-  if(!stage) return;
   const scale=Math.min(window.innerWidth/1600, window.innerHeight/900);
-  stage.style.setProperty("--pc-scale", String(scale));
+  document.documentElement.style.setProperty("--pc-scale", String(scale));
+  const stage=$("[data-pc-stage]");
+  if(stage) stage.style.setProperty("--pc-scale", String(scale));
 }
 window.addEventListener("resize", fitPcStage);
 window.addEventListener("orientationchange", fitPcStage);
