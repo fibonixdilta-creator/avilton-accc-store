@@ -7,9 +7,9 @@
 <meta name="description" content="Welcome to Avilton ACCC. Luxury digital books, instant download, read anywhere.">
 <meta name="theme-color" content="#0e2a1c">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=11">
 <script src="config.js" defer></script>
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
@@ -31,7 +31,7 @@
 </header>
 
 <main>
-  <!-- ===== Stage: hall photo as background only, real HTML on top ===== -->
+  <!-- The design IS the whole store template: hall background, real HTML books -->
   <section class="stage" id="home" aria-label="Avilton ACCC — Luxury Digital Books">
     <div class="stage-title">
       <h1>Avilton ACCC</h1>
@@ -40,46 +40,39 @@
     </div>
     <div class="stage-cards" data-featured aria-label="Featured books"></div>
   </section>
-
-  <!-- ===== Books ===== -->
-  <section class="shop" id="books" aria-labelledby="books-title">
-    <p class="eyebrow">The Collection</p>
-    <h2 class="section-title" id="books-title">Digital Books</h2>
-    <div class="toolbar">
-      <label class="search-box">
-        <span class="sr-only">Search books</span>
-        <input type="search" data-search placeholder="Search title, category…" autocomplete="off">
-      </label>
-      <div class="chips" data-category-chips role="group" aria-label="Categories"></div>
-    </div>
-    <p class="status" data-status role="status" aria-live="polite">Loading books…</p>
-    <div class="product-grid" data-product-grid></div>
-    <p class="no-results" data-no-results hidden>No book matches your search.
-      <button type="button" class="link-button" data-clear-filter>Show all books</button></p>
-  </section>
-
-  <!-- ===== About ===== -->
-  <section class="about" id="about" aria-labelledby="about-title">
-    <p class="eyebrow">Our Salon</p>
-    <h2 class="section-title" id="about-title">About Avilton ACCC</h2>
-    <p>Avilton ACCC is a luxury digital bookshop inspired by the great Parisian
-      reading salons: deep green walls, gold light, and books chosen with care.</p>
-    <p>Every book is delivered digitally by email after payment confirmation —
-      PDF + ePub, readable on phone, tablet and computer, anywhere in the world.</p>
-    <button class="btn-gold" type="button" data-nav="books">Explore the Books</button>
-  </section>
 </main>
 
-<footer class="site-footer">
-  <p class="footer-brand">Avilton ACCC</p>
-  <p class="footer-small">Luxury Digital Books — Instant Download, Read Anywhere</p>
-  <nav class="footer-nav" aria-label="Footer">
-    <button type="button" data-nav="home">Home</button>
-    <button type="button" data-nav="books">Books</button>
-    <button type="button" data-nav="about">About</button>
-    <button type="button" data-open-cart>Cart</button>
-  </nav>
-</footer>
+<!-- ===== Books / Categories panel over the design ===== -->
+<section class="panel-sheet" data-books-panel role="dialog" aria-modal="true"
+  aria-labelledby="books-title" hidden>
+  <button class="icon-button panel-close" type="button" data-close-panel aria-label="Close books">×</button>
+  <p class="eyebrow">The Collection</p>
+  <h2 class="section-title" id="books-title">Digital Books</h2>
+  <div class="toolbar">
+    <label class="search-box">
+      <span class="sr-only">Search books</span>
+      <input type="search" data-search placeholder="Search title, category…" autocomplete="off">
+    </label>
+    <div class="chips" data-category-chips role="group" aria-label="Categories"></div>
+  </div>
+  <p class="status" data-status role="status" aria-live="polite">Loading books…</p>
+  <div class="product-grid" data-product-grid></div>
+  <p class="no-results" data-no-results hidden>No book matches your search.
+    <button type="button" class="link-button" data-clear-filter>Show all books</button></p>
+</section>
+
+<!-- ===== About panel over the design ===== -->
+<section class="panel-sheet panel-about" data-about-panel role="dialog" aria-modal="true"
+  aria-labelledby="about-title" hidden>
+  <button class="icon-button panel-close" type="button" data-close-panel aria-label="Close about">×</button>
+  <p class="eyebrow">Our Salon</p>
+  <h2 class="section-title" id="about-title">About Avilton ACCC</h2>
+  <p>Avilton ACCC is a luxury digital bookshop inspired by the great Parisian
+    reading salons: deep green walls, gold light, and books chosen with care.</p>
+  <p>Every book is delivered digitally by email after payment confirmation —
+    PDF + ePub, readable on phone, tablet and computer, anywhere in the world.</p>
+  <button class="btn-gold" type="button" data-nav="books">Explore the Books</button>
+</section>
 
 <!-- ===== Product modal ===== -->
 <div class="overlay" data-product-overlay hidden></div>

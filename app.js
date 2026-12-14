@@ -332,17 +332,34 @@ function closeCart(){
   const d=$("[data-cart-drawer]"),o=$("[data-cart-overlay]");
   if(d)d.hidden=true; if(o)o.hidden=true; document.body.style.overflow="";
 }
+function closePanels(){
+  for(const s of ["[data-books-panel]","[data-about-panel]"]){
+    const p=$(s); if(p) p.hidden=true;
+  }
+}
+function openPanel(selector){
+  closePanels();
+  const p=$(selector); if(!p) return false;
+  p.hidden=false; p.scrollTop=0;
+  p.querySelector("[data-close-panel]")?.focus({preventScroll:true});
+  return true;
+}
 function goTo(name){
   closeCart(); closeProduct();
-  if(name==="categories"){
-    document.getElementById("books")?.scrollIntoView({behavior:"smooth"});
-    $("[data-category-chips] .chip")?.focus({preventScroll:true});
-    toast("Choose a category to filter the books");
-    return;
+  if(name==="home"){ closePanels(); window.scrollTo({top:0}); return; }
+  if(name==="books"||name==="categories"){
+    if(openPanel("[data-books-panel]")){
+      if(name==="categories"){
+        $("[data-category-chips] .chip")?.focus({preventScroll:true});
+        toast("Choose a category to filter the books");
+      }
+      return;
+    }
   }
+  if(name==="about" && openPanel("[data-about-panel]")) return;
   const target=document.getElementById(name);
   if(target) target.scrollIntoView({behavior:"smooth"});
-  else if(name==="home") window.scrollTo({top:0,behavior:"smooth"});
+  else window.location.href="index.html";
 }
 function bindChrome(){
   $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.nav)));
@@ -361,8 +378,9 @@ function bindChrome(){
   $("[data-search]")?.addEventListener("input",(e)=>{
     searchTerm=e.target.value; renderBooks();
   });
+  $$("[data-close-panel]").forEach(b=>b.addEventListener("click",closePanels));
   document.addEventListener("keydown",(e)=>{
-    if(e.key==="Escape"){ closeCart(); closeProduct(); }
+    if(e.key==="Escape"){ closeCart(); closeProduct(); closePanels(); }
   });
   try{
     const saved=localStorage.getItem("avilton-checkout-email");
