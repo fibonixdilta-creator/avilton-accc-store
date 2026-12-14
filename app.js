@@ -81,15 +81,11 @@ function addToCart(id,open=true){
 }
 
 /* ---------- checkout ---------- */
-function paypalUrl(deliveryEmail){
+function buildPaypalUrl(items,total,deliveryEmail){
   const business = typeof CONFIG.paypalBusinessEmail==="string"
     ? CONFIG.paypalBusinessEmail.trim() : "";
   if(!EMAIL_PATTERN.test(business)) return null;
-  const total = cartTotal(); if(!(total>0) || !cart.size) return null;
-  const items = [...cart].map(([id,qty])=>{
-    const p = catalogue.get(id); return p ? p.title+(qty>1?" x"+qty:"") : null;
-  }).filter(Boolean);
-  if(!items.length) return null;
+  if(!(total>0) || !items.length) return null;
   const url = new URL("https://www.paypal.com/cgi-bin/webscr");
   url.searchParams.set("cmd","_xclick");
   url.searchParams.set("business",business);
@@ -100,6 +96,23 @@ function paypalUrl(deliveryEmail){
   if(deliveryEmail && EMAIL_PATTERN.test(deliveryEmail))
     url.searchParams.set("custom",deliveryEmail.slice(0,256));
   return url.protocol==="https:"&&url.hostname==="www.paypal.com" ? url.href : null;
+}
+function paypalUrl(deliveryEmail){
+  const items = [...cart].map(([id,qty])=>{
+    const p = catalogue.get(id); return p ? p.title+(qty>1?" x"+qty:"") : null;
+  }).filter(Boolean);
+  return buildPaypalUrl(items,cartTotal(),deliveryEmail);
+}
+/* Buy Now: straight to PayPal for this one book at its catalogue price,
+   without touching the customer's cart. */
+function buyNow(p){
+  let saved = "";
+  try{ saved = localStorage.getItem("avilton-checkout-email")||""; }catch{}
+  const url = buildPaypalUrl([p.title],p.price,
+    EMAIL_PATTERN.test(saved) ? saved : "");
+  if(!url){ toast("Payment could not open — please try again"); return; }
+  window.open(url,"_blank","noopener,noreferrer");
+  toast("Opening PayPal — your book is emailed to you after payment");
 }
 function onCheckout(event){
   event.preventDefault();
@@ -254,11 +267,8 @@ function detailNode(p){
   const add=el("button","btn btn-cart","Add to Cart"); add.type="button";
   add.addEventListener("click",()=>{ closeProduct(); addToCart(p.id); });
   const buy=el("button","btn btn-buy","Buy Now"); buy.type="button";
-  buy.addEventListener("click",()=>{
-    if(!cart.has(p.id)) setQty(p.id,1);
-    closeProduct(); openCart();
-    $("[data-checkout-email]")?.focus();
-  });
+  buy.setAttribute("aria-label","Buy "+p.title+" now with PayPal");
+  buy.addEventListener("click",()=>buyNow(p));
   actions.append(add,buy); info.append(actions);
   wrap.append(left,info); return wrap;
 }
@@ -308,9 +318,49 @@ function closeCart(){
   if(d)d.hidden=true; if(o)o.hidden=true; document.body.style.overflow="";
 }
 function closePanels(){
-  for(const s of ["[data-books-panel]","[data-about-panel]"]){
+  for(const s of ["[data-books-panel]","[data-about-panel]","[data-info-panel]"]){
     const p=$(s); if(p) p.hidden=true;
   }
+}
+/* ---------- customer info: Contact / FAQ / Refund / Privacy / Terms ---------- */
+const INFO = {
+  contact:{eyebrow:"We Reply Personally",title:"Contact",mail:true,body:[
+    "Questions about a book, your order, or delivery? Write to us — a real person from Avilton ACCC will answer.",
+    "We reply within 24 hours on working days. Please include the email you used at checkout so we can find your order quickly."]},
+  faq:{eyebrow:"Good To Know",title:"FAQ",body:[
+    "How do I receive my book? After your PayPal payment is confirmed, your book is sent to your email — instant download, read anywhere.",
+    "Which formats? Every book comes as PDF + ePub, readable on phone, tablet, computer and e-readers.",
+    "How do I pay? Securely with PayPal, in euros (€). You never share card details with us.",
+    "I paid but nothing arrived — check your spam folder first, then contact us and we will resend your book right away."]},
+  refund:{eyebrow:"Clear And Fair",title:"Refund Policy",body:[
+    "If your book was not delivered, or the file is faulty and we cannot fix or replace it, you receive a full refund.",
+    "Contact us within 14 days of purchase with your checkout email and we will put it right — replacement first, refund if that fails.",
+    "Because these are digital books delivered instantly, change-of-mind refunds are not available once the book has been delivered and accessed, except where the law requires otherwise."]},
+  privacy:{eyebrow:"Your Data, Respected",title:"Privacy",body:[
+    "We only use your email and order details to deliver your books and answer your messages. Nothing more.",
+    "Payments are processed by PayPal; we never see or store your card details. We never sell your personal data.",
+    "Want your details deleted? Email us and we will remove them, keeping only what tax law obliges us to retain."]},
+  terms:{eyebrow:"The Fine Print, Briefly",title:"Terms",body:[
+    "Avilton ACCC sells digital books (PDF + ePub) delivered by email after PayPal payment confirmation. Prices are shown in euros (€).",
+    "Each purchase is a personal licence for your own reading. Please do not copy, share, resell or redistribute the files.",
+    "By completing checkout you agree to these terms and to instant digital delivery. If anything goes wrong with delivery, our Refund Policy applies."]}
+};
+function openInfo(name){
+  const info = INFO[name]; if(!info) return;
+  const panel=$("[data-info-panel]"); if(!panel) return;
+  closeCart(); closeProduct();
+  $("[data-info-eyebrow]").textContent = info.eyebrow;
+  $("[data-info-title]").textContent = info.title;
+  const body=$("[data-info-body]");
+  const nodes = info.body.map(t=>el("p","",t));
+  if(info.mail){
+    const a=el("a","info-mail","fibonixdilta@gmail.com");
+    a.href="mailto:fibonixdilta@gmail.com?subject="+
+      encodeURIComponent("Avilton ACCC — customer question");
+    nodes.splice(1,0,a);
+  }
+  body.replaceChildren(...nodes);
+  openPanel("[data-info-panel]");
 }
 function openPanel(selector){
   closePanels();
@@ -338,6 +388,7 @@ function goTo(name){
 }
 function bindChrome(){
   $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.nav)));
+  $$("[data-info]").forEach(b=>b.addEventListener("click",()=>openInfo(b.dataset.info)));
   $$("[data-open-cart]").forEach(b=>b.addEventListener("click",openCart));
   $("[data-close-cart]")?.addEventListener("click",closeCart);
   $("[data-cart-overlay]")?.addEventListener("click",closeCart);

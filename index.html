@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hall-luxury-v15.webp?v=15">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 <script src="config.js" defer></script>
-<script src="app.js?v=18" defer></script>
+<script src="app.js?v=19" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
@@ -51,6 +51,28 @@
 </div>
 </div>
 
+<!-- ===== Customer buttons: fixed bar OUTSIDE the approved PC stage ===== -->
+<nav class="customer-bar" aria-label="Customer help and policies">
+  <button type="button" data-info="contact">Contact</button>
+  <span class="customer-dot" aria-hidden="true">◆</span>
+  <button type="button" data-info="faq">FAQ</button>
+  <span class="customer-dot" aria-hidden="true">◆</span>
+  <button type="button" data-info="refund">Refund Policy</button>
+  <span class="customer-dot" aria-hidden="true">◆</span>
+  <button type="button" data-info="privacy">Privacy</button>
+  <span class="customer-dot" aria-hidden="true">◆</span>
+  <button type="button" data-info="terms">Terms</button>
+</nav>
+
+<!-- ===== Customer info panel (Contact / FAQ / Refund / Privacy / Terms) ===== -->
+<section class="panel-sheet panel-info" data-info-panel role="dialog" aria-modal="true"
+  aria-labelledby="info-title" hidden>
+  <button class="icon-button panel-close" type="button" data-close-panel aria-label="Close">×</button>
+  <p class="eyebrow" data-info-eyebrow>Avilton ACCC</p>
+  <h2 class="section-title" id="info-title" data-info-title>Contact</h2>
+  <div class="info-body" data-info-body></div>
+</section>
+
 <!-- ===== Books / Categories panel over the design ===== -->
 <section class="panel-sheet" data-books-panel role="dialog" aria-modal="true"
   aria-labelledby="books-title" hidden>
@@ -81,6 +103,13 @@
   <p>Every book is delivered digitally by email after payment confirmation —
     PDF + ePub, readable on phone, tablet and computer, anywhere in the world.</p>
   <button class="btn-gold" type="button" data-nav="books">Explore the Books</button>
+  <div class="about-links" aria-label="Customer help and policies">
+    <button type="button" data-info="contact">Contact</button>
+    <button type="button" data-info="faq">FAQ</button>
+    <button type="button" data-info="refund">Refund Policy</button>
+    <button type="button" data-info="privacy">Privacy</button>
+    <button type="button" data-info="terms">Terms</button>
+  </div>
 </section>
 
 <!-- ===== Product modal ===== -->
