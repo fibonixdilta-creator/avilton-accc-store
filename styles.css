@@ -525,3 +525,34 @@ body[data-page="product"] .product-detail{position:fixed;inset:0;padding:0;max-w
 .leather-page .leather-info .detail-price{margin:7px 0 14px}
 .leather-page .leather-info .detail-actions{gap:12px}
 .leather-page .leather-note{margin-top:11px}
+
+/* ===== v22: bigger promo images, PayPal SDK buttons (PayPal + card) =====
+   Approved 1600x900 composition unchanged; promo thumbnails clearly
+   larger (88px -> 138px tall) and still inside the gold frame. */
+.leather-page .promo-thumbs{gap:16px;margin-top:18px}
+.leather-page .promo-thumb{padding:9px}
+.leather-page .promo-thumb-imgwrap{height:138px}
+.leather-page .promo-thumb-label{margin-top:8px;font-size:19px}
+
+/* Luxury frame around the official PayPal buttons */
+.paypal-box{position:relative;padding:14px 16px 8px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(61,20,32,.92),rgba(18,38,30,.94));
+  border:1px solid #D4AF37;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),0 16px 34px rgba(0,0,0,.55)}
+.paypal-heading{margin:0 0 10px;text-align:center;color:#F3DC8E;
+  font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase}
+.paypal-slot{min-height:52px;margin-bottom:8px}
+.paypal-slot iframe{border-radius:999px}
+/* Book page with SDK active: tighten only enough to keep everything
+   inside the approved 900px frame (design/colours/buttons unchanged) */
+.leather-info:has(.sdk-active) .detail-title{font-size:56px}
+.leather-info:has(.sdk-active) .leather-meta{padding:6px 0}
+.leather-info:has(.sdk-active) .detail-desc{font-size:19px;line-height:1.45}
+.leather-info:has(.sdk-active) .detail-facts{line-height:1.35}
+.leather-info:has(.sdk-active) .detail-price{font-size:44px;margin:5px 0 11px}
+.leather-info .detail-actions.sdk-active{gap:10px}
+.leather-info .detail-actions.sdk-active .leather-add{padding:12px 40px;font-size:21px}
+.leather-info:has(.sdk-active) .leather-note{margin-top:8px}
+.cart-foot .paypal-box{margin-top:14px}
+.cart-foot .paypal-heading{font-size:15px}

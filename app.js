@@ -24,6 +24,51 @@ function toast(msg){ const t=$("[data-toast]"); if(!t) return;
   t.textContent=msg; t.hidden=false; clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>{t.hidden=true;},2600); }
 
+/* ---------- history: phone/browser Back returns home first ----------
+   Opening the book page, a panel or the cart pushes one history state.
+   Back (popstate) closes the overlay and shows the home page; only a
+   second Back from home leaves the site. Closing with a button goes
+   through history.back() too, so the stack never desynchronises. */
+let overlayPushed = false;
+function pushOverlay(kind){
+  if(overlayPushed) return;
+  try{ history.pushState({aviltonOverlay:kind},""); overlayPushed=true; }catch{}
+}
+function closeAllOverlays(){
+  closeCart(); closeProduct(); closePanels();
+}
+function requestCloseOverlays(){
+  if(overlayPushed) history.back();
+  else closeAllOverlays();
+}
+window.addEventListener("popstate",(event)=>{
+  if(overlayPushed){
+    overlayPushed=false;
+    closeAllOverlays();
+    window.scrollTo({top:0});
+    return;
+  }
+  /* Standalone product.html: the trapped first Back lands on our home
+     entry, so show the home page instead of leaving the site. */
+  if(event.state && event.state.aviltonHome){
+    window.location.replace("index.html");
+  }
+});
+function initHistory(){
+  if(document.body.dataset.page==="product"){
+    /* Trap one Back: home entry underneath, product entry on top. */
+    if(!(history.state && history.state.aviltonProduct)){
+      try{
+        history.replaceState({aviltonHome:true},"");
+        history.pushState({aviltonProduct:true},"");
+      }catch{}
+    }
+  } else if(history.state && history.state.aviltonOverlay){
+    /* Reloaded while an overlay state was on top: start clean at home. */
+    try{ history.replaceState({aviltonHome:true},""); }catch{}
+  }
+}
+
 /* ---------- catalogue ---------- */
 function clean(v,max){ if(typeof v!=="string") return null;
   const t=v.trim(); return t && t.length<=max ? t : null; }
@@ -137,6 +182,115 @@ function onCheckout(event){
   try{ localStorage.setItem("avilton-checkout-email", email.value.trim()); }catch{}
   window.open(url,"_blank","noopener,noreferrer");
   toast("Opening PayPal — your book is emailed to you after payment");
+}
+
+/* ---------- PayPal Checkout SDK: PayPal login + Debit/Credit Card ----------
+   Activates when config.js carries the public paypalClientId. Amounts are
+   always read from the catalogue/cart at click time, in EUR. While the
+   Client ID is empty (or the SDK cannot load) the existing PayPal buttons
+   stay as the fallback, so checkout never breaks. */
+const PAYPAL_CLIENT_ID = typeof CONFIG.paypalClientId==="string"
+  && /^[A-Za-z0-9_-]{10,}$/.test(CONFIG.paypalClientId.trim())
+  ? CONFIG.paypalClientId.trim() : "";
+let paypalSdkPromise = null;
+function loadPayPalSdk(){
+  if(!PAYPAL_CLIENT_ID) return Promise.resolve(null);
+  if(window.paypal && window.paypal.Buttons) return Promise.resolve(window.paypal);
+  if(paypalSdkPromise) return paypalSdkPromise;
+  paypalSdkPromise = new Promise((resolve)=>{
+    const s=document.createElement("script");
+    s.src="https://www.paypal.com/sdk/js?client-id="+
+      encodeURIComponent(PAYPAL_CLIENT_ID)+
+      "&currency=EUR&intent=capture&components=buttons&enable-funding=card";
+    s.async=true;
+    s.onload=()=>resolve(window.paypal&&window.paypal.Buttons?window.paypal:null);
+    s.onerror=()=>resolve(null);
+    document.head.append(s);
+  });
+  return paypalSdkPromise;
+}
+function paymentConfirmed(details,deliveryEmail,clearTheCart){
+  const name=details?.payer?.name?.given_name||"";
+  const email=deliveryEmail||details?.payer?.email_address||"your email";
+  if(clearTheCart){ cart.clear(); saveCart(); renderCart(); }
+  const note=$("[data-checkout-note]");
+  if(note) note.textContent="Payment confirmed"+(name?", "+name:"")+
+    " — your book is being sent to "+email+". Please check your inbox and spam folder.";
+  toast("Payment confirmed — your book is on its way to "+email);
+}
+/* Renders the two official buttons (PayPal + Debit or Credit Card) into
+   `box`. getOrder() must return {items:[titles], total, email} read live
+   from the catalogue/cart, or null (with its own message) to abort.
+   onRendered() runs only after both buttons really rendered, so the
+   fallback button can then be hidden. */
+async function renderPayPalButtons(box,getOrder,onRendered){
+  if(!box||!PAYPAL_CLIENT_ID) return;
+  const paypal=await loadPayPalSdk();
+  if(!paypal||!box.isConnected) return;
+  box.replaceChildren();
+  const heading=el("p","paypal-heading","◆  Secure checkout  ◆");
+  box.append(heading);
+  let rendered=0;
+  for(const funding of [paypal.FUNDING.PAYPAL,paypal.FUNDING.CARD]){
+    const slot=el("div","paypal-slot");
+    box.append(slot);
+    try{
+      const buttons=paypal.Buttons({
+        fundingSource:funding,
+        style:{layout:"vertical",shape:"pill",height:52,
+          color:funding===paypal.FUNDING.CARD?"black":"gold",
+          label:funding===paypal.FUNDING.CARD?"pay":"paypal"},
+        onClick:(data,actions)=>{
+          const order=getOrder();
+          return order&&order.total>0 ? actions.resolve() : actions.reject();
+        },
+        createOrder:(data,actions)=>{
+          const order=getOrder();
+          if(!order||!(order.total>0)) throw new Error("empty order");
+          return actions.order.create({
+            purchase_units:[{
+              description:("Avilton ACCC — "+order.items.join(", ")).slice(0,127),
+              custom_id:(order.email||"").slice(0,127),
+              amount:{currency_code:"EUR",value:order.total.toFixed(2)}
+            }]
+          });
+        },
+        onApprove:async(data,actions)=>{
+          const order=getOrder();
+          const details=await actions.order.capture();
+          paymentConfirmed(details,order?.email,order?.fromCart===true);
+        },
+        onError:()=>toast("Payment could not be completed — please try again")
+      });
+      if(buttons.isEligible()){
+        await buttons.render(slot);
+        rendered++;
+      } else slot.remove();
+    }catch{ slot.remove(); }
+  }
+  if(rendered){ box.hidden=false; onRendered?.(); }
+  else box.hidden=true;
+}
+function cartOrder(){
+  const email=$("[data-checkout-email]"), error=$("[data-checkout-error]");
+  const showError=(m)=>{ if(error){error.textContent=m;error.hidden=!m;} };
+  if(!cart.size){ showError("Your cart is empty — add a book first."); return null; }
+  if(!email||!EMAIL_PATTERN.test(email.value.trim())){
+    showError("Please enter a valid email — your book is delivered there.");
+    email?.focus(); return null;
+  }
+  showError("");
+  try{ localStorage.setItem("avilton-checkout-email",email.value.trim()); }catch{}
+  return {items:[...cart].map(([id,qty])=>{
+      const p=catalogue.get(id); return p?p.title+(qty>1?" x"+qty:""):"";
+    }).filter(Boolean),
+    total:cartTotal(),email:email.value.trim(),fromCart:true};
+}
+function bookOrder(p){
+  let saved="";
+  try{ saved=localStorage.getItem("avilton-checkout-email")||""; }catch{}
+  return {items:[p.title],total:p.price,
+    email:EMAIL_PATTERN.test(saved)?saved:"",fromCart:false};
 }
 
 /* ---------- rendering ---------- */
@@ -253,8 +407,8 @@ function detailNode(p){
   const back=el("button","leather-back","←  Back to the Salon"); back.type="button";
   back.setAttribute("aria-label","Back to the salon");
   back.addEventListener("click",()=>{
-    if($("[data-product-modal]")) closeProduct();
-    else window.location.href="index.html";
+    if($("[data-product-modal]")) requestCloseOverlays();
+    else history.back(); /* trapped Back lands on the home page */
   });
   wrap.append(back);
 
@@ -317,7 +471,14 @@ function detailNode(p){
   buy.addEventListener("click",()=>buyNow(p));
   const add=el("button","btn btn-cart leather-add","Add to Cart"); add.type="button";
   add.addEventListener("click",()=>{ closeProduct(); addToCart(p.id); });
-  actions.append(buy,add); info.append(actions);
+  /* PayPal SDK buttons (PayPal login + Debit/Credit Card). They replace
+     Buy Now only once really rendered; until then Buy Now is the fallback. */
+  const payBox=el("div","paypal-box"); payBox.hidden=true;
+  actions.append(buy,payBox,add); info.append(actions);
+  renderPayPalButtons(payBox,()=>bookOrder(p),()=>{
+    buy.hidden=true;
+    actions.classList.add("sdk-active");
+  });
   info.append(el("p","leather-note",
     "Secure payment with PayPal · Delivered by email · PDF + ePub, read anywhere"));
   wrap.append(gallery,info); return wrap;
@@ -329,6 +490,7 @@ function openProduct(id){
   if(modal&&detail){
     detail.replaceChildren(detailNode(p));
     modal.hidden=false;
+    pushOverlay("book");
     const ov=$("[data-product-overlay]"); if(ov) ov.hidden=false;
     document.body.style.overflow="hidden";
     detail.querySelector(".leather-back")?.focus({preventScroll:true});
@@ -363,7 +525,27 @@ function openCart(){
   const d=$("[data-cart-drawer]"),o=$("[data-cart-overlay]");
   if(!d||!o) return;
   d.hidden=false;o.hidden=false;document.body.style.overflow="hidden";
+  pushOverlay("cart");
+  renderCartPayPal();
   $("[data-close-cart]")?.focus();
+}
+/* SDK buttons inside the cart drawer, rendered once; the order is read
+   live from the cart at click time. Fallback submit hides only after
+   the official buttons really rendered. */
+let cartPayPalRendered=false;
+function renderCartPayPal(){
+  if(cartPayPalRendered||!PAYPAL_CLIENT_ID) return;
+  const form=$("[data-checkout-form]"); if(!form) return;
+  let box=form.querySelector("[data-paypal-box]");
+  if(!box){
+    box=el("div","paypal-box"); box.hidden=true;
+    box.setAttribute("data-paypal-box","");
+    form.append(box);
+  }
+  cartPayPalRendered=true;
+  renderPayPalButtons(box,cartOrder,()=>{
+    const submit=$("[data-checkout]"); if(submit) submit.hidden=true;
+  }).then(()=>{ if(box.hidden) cartPayPalRendered=false; });
 }
 function closeCart(){
   const d=$("[data-cart-drawer]"),o=$("[data-cart-overlay]");
@@ -418,12 +600,13 @@ function openPanel(selector){
   closePanels();
   const p=$(selector); if(!p) return false;
   p.hidden=false; p.scrollTop=0;
+  pushOverlay("panel");
   p.querySelector("[data-close-panel]")?.focus({preventScroll:true});
   return true;
 }
 function goTo(name){
+  if(name==="home"){ requestCloseOverlays(); window.scrollTo({top:0}); return; }
   closeCart(); closeProduct();
-  if(name==="home"){ closePanels(); window.scrollTo({top:0}); return; }
   if(name==="books"||name==="categories"){
     if(openPanel("[data-books-panel]")){
       if(name==="categories"){
@@ -442,10 +625,10 @@ function bindChrome(){
   $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.nav)));
   $$("[data-info]").forEach(b=>b.addEventListener("click",()=>openInfo(b.dataset.info)));
   $$("[data-open-cart]").forEach(b=>b.addEventListener("click",openCart));
-  $("[data-close-cart]")?.addEventListener("click",closeCart);
-  $("[data-cart-overlay]")?.addEventListener("click",closeCart);
-  $("[data-close-product]")?.addEventListener("click",closeProduct);
-  $("[data-product-overlay]")?.addEventListener("click",closeProduct);
+  $("[data-close-cart]")?.addEventListener("click",requestCloseOverlays);
+  $("[data-cart-overlay]")?.addEventListener("click",requestCloseOverlays);
+  $("[data-close-product]")?.addEventListener("click",requestCloseOverlays);
+  $("[data-product-overlay]")?.addEventListener("click",requestCloseOverlays);
   $("[data-checkout-form]")?.addEventListener("submit",onCheckout);
   $("[data-cart-shop]")?.addEventListener("click",()=>goTo("books"));
   $("[data-clear-filter]")?.addEventListener("click",()=>{
@@ -456,9 +639,9 @@ function bindChrome(){
   $("[data-search]")?.addEventListener("input",(e)=>{
     searchTerm=e.target.value; renderBooks();
   });
-  $$("[data-close-panel]").forEach(b=>b.addEventListener("click",closePanels));
+  $$("[data-close-panel]").forEach(b=>b.addEventListener("click",requestCloseOverlays));
   document.addEventListener("keydown",(e)=>{
-    if(e.key==="Escape"){ closeCart(); closeProduct(); closePanels(); }
+    if(e.key==="Escape") requestCloseOverlays();
   });
   try{
     const saved=localStorage.getItem("avilton-checkout-email");
@@ -481,6 +664,7 @@ window.addEventListener("orientationchange", fitPcStage);
 
 async function start(){
   fitPcStage();
+  initHistory();
   bindChrome();
   const status=$("[data-status]");
   try{ await loadCatalogue(); }
