@@ -1,0 +1,629 @@
+/* Avilton ACCC — Luxury Classical Emerald & Gold (strict reference spec) */
+:root{
+  --emerald:#12261E; --emerald-2:#1B352A; --cream:#F5EBD4;
+  --gold-grad:linear-gradient(90deg,#C9A74E,#F3DC8E,#D4AF37);
+  --glass:rgba(28,42,34,.68); --glass-border:rgba(217,185,91,.35);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --display:"Cinzel","Cormorant Garamond",Georgia,serif;
+  --sans:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--emerald);color:var(--cream);font-family:var(--sans);min-height:100dvh}
+button{font-family:inherit;cursor:pointer}
+a{color:#F3DC8E}
+.sr-only,.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+.topbar,.site-header{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;
+  justify-content:space-between;gap:1rem;padding:.65rem clamp(1rem,4vw,3rem);
+  background:rgba(18,38,30,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass-border)}
+.brand{background:none;border:0;padding:0;text-decoration:none}
+.brand-mark{display:none}
+.brand-name{font-family:var(--display);font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:700;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.04em;white-space:nowrap}
+.main-nav,.site-nav{display:flex;align-items:center;gap:.55rem}
+.main-nav button,.site-nav a,.cart-button{background:none;border:0;color:var(--cream);
+  font-size:.92rem;font-weight:500;padding:.35rem .15rem;letter-spacing:.03em;text-decoration:none}
+.main-nav button:hover,.site-nav a:hover{color:#F3DC8E}
+.nav-dot{color:#D4AF37;font-size:.7rem}
+.cart-count{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;
+  margin-left:.3rem;padding:0 .3rem;border-radius:999px;background:var(--gold-grad);
+  color:var(--emerald);font-size:.72rem;font-weight:700;vertical-align:middle}
+.stage{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:clamp(.8rem,2.2vh,1.6rem);
+  padding:5.2rem clamp(1rem,4vw,3.5rem) 2rem;
+  background:linear-gradient(rgba(18,38,30,.40),rgba(18,38,30,.58)),url("hall-luxury-v15.webp?v=15") center/cover no-repeat}
+.stage-title{text-align:center}
+.stage-title h1{font-family:var(--display);margin:0;font-size:clamp(2.2rem,5.5vw,4.2rem);
+  font-weight:700;letter-spacing:.05em;background:var(--gold-grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+.stage-sub{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.7rem);margin:.15rem 0 0;color:var(--cream)}
+.stage-tag{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2vw,1.35rem);
+  margin:.1rem 0 0;color:#E9D9AE}
+.stage-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,1.8vw,1.6rem);
+  width:min(1280px,100%)}
+.stage-card{background:var(--glass);backdrop-filter:blur(14px);
+  border:1px solid var(--glass-border);border-radius:18px;text-align:center;
+  padding:1rem .9rem 1.15rem;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cover-img{display:block;width:100%;aspect-ratio:760/927;object-fit:cover;border-radius:10px;
+  box-shadow:0 14px 28px rgba(0,0,0,.55)}
+.stage-card h3{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--cream);
+  margin:.8rem 0 .15rem;line-height:1.1}
+.stage-meta{margin:0;font-size:.8rem;color:#D8C9A3;letter-spacing:.02em}
+.stage-price{margin:.35rem 0 .7rem;font-size:1.15rem;font-weight:700;color:#E8C96A}
+.btn-download,.btn-shop,.btn-primary,.btn-buy,.btn-gold{border:0;border-radius:999px;
+  background:var(--gold-grad);color:var(--emerald);font-weight:700;letter-spacing:.03em;
+  box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.btn-download{padding:.65rem 1.6rem;font-size:.92rem}
+.btn-shop{padding:.95rem 3.2rem;font-size:1.08rem}
+.btn-download:hover,.btn-shop:hover{filter:brightness(1.07)}
+.panel-sheet{position:fixed;inset:0;z-index:50;overflow-y:auto;
+  padding:5.5rem clamp(1rem,5vw,4rem) 3rem;
+  background:linear-gradient(rgba(18,38,30,.93),rgba(27,53,42,.95)),url("hall-luxury-v15.webp") center/cover}
+.eyebrow{text-align:center;letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;color:#D4AF37;margin:0}
+.section-title,.shop-title{font-family:var(--display);text-align:center;
+  font-size:clamp(1.9rem,4vw,3rem);margin:.3rem 0 1.4rem;color:var(--cream)}
+.panel-about p,.about p{max-width:640px;margin:0 auto 1rem;text-align:center;line-height:1.7;font-size:1.02rem}
+.panel-about .btn-gold{display:block;margin:1.4rem auto 0;padding:.8rem 2.4rem}
+.icon-button{background:var(--glass);border:1px solid var(--glass-border);color:var(--cream);
+  width:2.6rem;height:2.6rem;border-radius:50%;font-size:1.3rem;line-height:1}
+.panel-close{position:fixed;top:4.6rem;right:1.1rem;z-index:55}
+.toolbar{max-width:820px;margin:0 auto 1.2rem;text-align:center}
+.search-box{display:block;max-width:520px;margin:0 auto .9rem}
+.search-box input{width:100%;padding:.62rem 1.1rem;border-radius:999px;
+  background:rgba(18,38,30,.72);border:1px solid var(--glass-border);
+  color:var(--cream);font-family:var(--sans);font-size:.92rem;outline:none}
+.search-box input::placeholder{color:#B9A87F}
+.search-box input:focus{border-color:#D4AF37}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.chip{padding:.38rem .95rem;border-radius:999px;font-size:.8rem;font-weight:600;
+  background:rgba(28,42,34,.68);border:1px solid var(--glass-border);color:var(--cream)}
+.chip[aria-pressed="true"]{background:var(--gold-grad);color:var(--emerald);border-color:transparent}
+.status,.shop-note{text-align:center;color:#D8C9A3;font-size:.88rem}
+.no-results{text-align:center}
+.link-button{background:none;border:0;color:#F3DC8E;text-decoration:underline;font-size:inherit}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.4rem;max-width:1180px;margin:0 auto}
+.card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-border);
+  border-radius:18px;padding:1rem;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card-cover-link{background:none;border:0;padding:0;width:100%}
+.card-title{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin:.8rem 0 .15rem;color:var(--cream)}
+.card-meta{margin:0;font-size:.8rem;color:#D8C9A3}
+.card-desc{font-size:.88rem;line-height:1.55;color:#E7DCC0}
+.card-price{font-size:1.2rem;font-weight:700;color:#E8C96A;margin:.4rem 0 .8rem}
+.card-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.btn{border-radius:999px;padding:.62rem 1.35rem;font-size:.88rem;font-weight:700}
+.btn-cart{background:var(--emerald-2);border:1px solid #D4AF37;color:#F3DC8E}
+.btn-cart:hover{background:#24463a}
+.overlay,.cart-overlay{position:fixed;inset:0;background:rgba(8,18,13,.72);z-index:58}
+.product-modal{position:fixed;z-index:60;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  width:min(860px,94vw);max-height:92dvh;overflow-y:auto;border-radius:20px;
+  background:linear-gradient(160deg,var(--emerald-2),var(--emerald));
+  border:1px solid var(--glass-border);padding:2rem;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.modal-close{position:absolute;top:1rem;right:1rem}
+.detail{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:2rem;align-items:start}
+.detail-title{font-family:var(--serif);font-size:2.2rem;margin:0 0 .2rem;color:var(--cream)}
+.stars{color:#D4AF37;letter-spacing:.2em;margin:.4rem 0}
+.detail-desc{line-height:1.65;color:#E7DCC0}
+.detail-facts{list-style:none;padding:0;line-height:1.9;font-size:.92rem;color:#D8C9A3}
+.detail-facts strong{color:var(--cream)}
+.detail-price{font-size:1.6rem;font-weight:700;color:#E8C96A}
+.detail-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.detail-actions .btn{padding:.8rem 1.9rem}
+.cart-drawer{position:fixed;z-index:60;top:0;right:0;height:100dvh;width:min(420px,94vw);
+  overflow-y:auto;padding:1.4rem;background:linear-gradient(180deg,var(--emerald-2),var(--emerald));
+  border-left:1px solid var(--glass-border);box-shadow:-20px 0 50px rgba(0,0,0,.5)}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-head h2{font-family:var(--serif);font-size:1.8rem;margin:0}
+.cart-item{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid rgba(217,185,91,.2)}
+.cart-thumb{width:56px;height:68px;object-fit:cover;border-radius:6px}
+.cart-item-title{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin:0}
+.cart-item-price{color:#E8C96A;font-size:.88rem;margin:.2rem 0}
+.qty{display:flex;align-items:center;gap:.6rem}
+.qty button{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--glass);
+  border:1px solid var(--glass-border);color:var(--cream);font-size:1rem}
+.remove-button{background:none;border:0;color:#D8C9A3;text-decoration:underline;align-self:flex-start}
+.cart-empty{text-align:center;color:#D8C9A3}
+.cart-total{display:flex;justify-content:space-between;font-size:1.15rem}
+.cart-total strong{color:#E8C96A}
+.field{display:block;font-size:.88rem;margin-bottom:.8rem}
+.field input{width:100%;margin-top:.35rem;padding:.65rem 1rem;border-radius:999px;
+  background:rgba(18,38,30,.72);border:1px solid var(--glass-border);color:var(--cream);
+  font-family:var(--sans);outline:none}
+.form-error{color:#F3DC8E;font-size:.88rem}
+.btn-block{width:100%;padding:.9rem;font-size:1rem}
+.cart-note{font-size:.82rem;color:#D8C9A3;text-align:center;line-height:1.5}
+.toast{position:fixed;z-index:80;left:50%;bottom:1.4rem;transform:translateX(-50%);
+  background:rgba(18,38,30,.94);border:1px solid var(--glass-border);color:var(--cream);
+  padding:.7rem 1.4rem;border-radius:999px;font-size:.9rem;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.noscript{text-align:center;padding:6rem 1rem}
+.shop,.about,.product-detail,.shop-related{max-width:1180px;margin:0 auto;
+  padding:6rem clamp(1rem,5vw,3rem) 3rem}
+.about-points{max-width:640px;margin:1rem auto;line-height:2}
+.breadcrumb{color:#D8C9A3;font-size:.88rem}
+.related-title{font-family:var(--serif);font-size:1.8rem;text-align:center}
+.hero-cta{text-align:center}
+.site-footer{text-align:center;padding:2rem 1rem;color:#B9A87F;font-size:.85rem;
+  border-top:1px solid rgba(217,185,91,.2)}
+.footer-brand{font-family:var(--display);color:var(--cream)}
+@media (max-width:760px){
+  /* Header: brand + every link + cart count on ONE line, scaled by vw so
+     nothing is ever pushed off-screen (320px included). */
+  .topbar,.site-header{padding:.72rem .85rem;gap:.5rem;flex-wrap:nowrap}
+  .brand{flex:0 1 auto;min-width:0}
+  .brand-name{font-size:clamp(.66rem,3.3vw,.95rem);letter-spacing:.01em}
+  .main-nav,.site-nav{gap:clamp(.16rem,.9vw,.34rem);flex:0 0 auto;flex-wrap:nowrap}
+  .main-nav button,.site-nav a,.cart-button{
+    font-size:clamp(.55rem,2.68vw,.8rem);padding:.3rem 0;letter-spacing:0;white-space:nowrap}
+  .nav-dot{font-size:.5rem}
+  .cart-count{min-width:1rem;height:1rem;font-size:.6rem;margin-left:.12rem;padding:0 .22rem}
+
+  /* Home = exactly one screen, EVERYTHING in front of the customer:
+     header / title / ALL FOUR books in a big 2x2 grid / Shop Now.
+     No carousel, no hidden books, no scroll, no crowding: the grid
+     flexes to fill the screen and the covers absorb the height. */
+  body[data-page="home"]{height:100dvh;overflow:hidden}
+  body[data-page="home"] main{height:100%}
+  .stage{height:100dvh;min-height:0;display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;
+    gap:clamp(.5rem,1.4dvh,.9rem);
+    padding:calc(3.55rem + env(safe-area-inset-top)) .65rem
+      max(.7rem,env(safe-area-inset-bottom));
+    /* Portrait framing: cover-crop centred on the left library wing so
+       shelves, arched window, indoor tree and emerald armchairs are
+       actually visible around the cards; lighter veil so design shows. */
+    background:linear-gradient(rgba(18,38,30,.16),rgba(18,38,30,.34)),
+      url("hall-luxury-v15.webp?v=15") 5% 42%/cover no-repeat}
+  .stage-title{padding:0 .5rem}
+  .stage-title h1{font-size:clamp(1.3rem,min(6.8vw,4dvh),2.15rem);line-height:1.1}
+  .stage-sub{font-size:clamp(.9rem,min(4.2vw,2.5dvh),1.25rem);margin-top:.22rem}
+  .stage-tag{font-size:clamp(.8rem,min(3.7vw,2.2dvh),1.05rem);margin-top:.12rem}
+
+  /* ALL FOUR books, 2x2, filling the screen between title and Shop Now. */
+  .stage-cards{display:grid;grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;gap:clamp(.5rem,1.6vw,.75rem);
+    width:100%;height:100%;min-height:0}
+  .stage-card{min-height:0;min-width:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:clamp(.45rem,1.2dvh,.8rem) .45rem clamp(.5rem,1.3dvh,.85rem);
+    border-radius:16px}
+  /* Cover height scales with the viewport so cover + title + meta +
+     price + Download fit inside each half-screen card, big and clear. */
+  .stage-card .cover-img{width:auto;max-width:100%;aspect-ratio:760/927;
+    height:clamp(54px,calc(50dvh - 15.1rem),176px);
+    object-fit:cover;object-position:center;border-radius:9px}
+  .stage-card h3{font-size:clamp(.88rem,min(4.6vw,2.6dvh),1.3rem);
+    line-height:1.08;margin:clamp(.3rem,.9dvh,.55rem) 0 .1rem}
+  .stage-meta{font-size:clamp(.6rem,min(3vw,1.7dvh),.78rem);line-height:1.25}
+  .stage-price{font-size:clamp(.88rem,min(4.3vw,2.4dvh),1.12rem);
+    margin:.2rem 0 clamp(.35rem,1dvh,.6rem)}
+  .btn-download{padding:clamp(.38rem,1.2dvh,.62rem) clamp(.9rem,4vw,1.7rem);
+    font-size:clamp(.78rem,min(3.8vw,2.2dvh),.98rem);white-space:nowrap}
+  .btn-shop{height:clamp(2.5rem,5.8dvh,3.1rem);padding:0 3rem;
+    font-size:clamp(.95rem,min(4.4vw,2.6dvh),1.08rem)}
+
+  .detail{grid-template-columns:1fr}
+  .product-modal{padding:1.4rem}
+  .panel-close{top:4.2rem}
+}
+
+@media (max-width:760px) and (max-height:680px){
+  /* Short phones: slimmer title/shop rows so covers stay big, all 4 fit. */
+  .stage{gap:.45rem;padding-top:calc(3.2rem + env(safe-area-inset-top))}
+  .stage-title h1{font-size:clamp(1.12rem,5.6vw,1.45rem)}
+  .stage-sub{font-size:.88rem;margin-top:.12rem}
+  .stage-tag{font-size:.78rem;margin-top:.05rem}
+  .stage-card .cover-img{height:clamp(56px,calc(50dvh - 13.4rem),96px)}
+  .btn-shop{height:2.35rem}
+}
+
+/* ===== PC-size stage (1600x900) scaled proportionally to any screen =====
+   Younes: phone must show the full PC composition like the desktop shot:
+   header, central title, 4 cards in ONE row, Shop Now, luxury background
+   visible around the cards. The fixed 1600x900 stage is scaled by JS
+   (--pc-scale) to fit the screen width/height: no crop, no h-scroll. */
+body[data-page="home"]{height:100dvh;overflow:hidden;
+  background:linear-gradient(rgba(18,38,30,.22),rgba(18,38,30,.38)),
+    url("hall-luxury-v15.webp?v=15") center/cover no-repeat var(--emerald)}
+.pc-frame{position:fixed;inset:0;overflow:hidden}
+.pc-stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+  transform:translate(-50%,-50%) scale(var(--pc-scale,1));
+  transform-origin:center center;flex:none}
+.pc-stage .topbar{position:absolute;inset:0 0 auto 0;padding:14px 56px;gap:24px;flex-wrap:nowrap}
+.pc-stage .brand-name{font-size:27px;letter-spacing:.04em}
+.pc-stage .main-nav{gap:14px;flex-wrap:nowrap}
+.pc-stage .main-nav button{font-size:16px;padding:6px 2px;letter-spacing:.03em;white-space:nowrap}
+.pc-stage .nav-dot{font-size:11px}
+.pc-stage .cart-count{min-width:22px;height:22px;font-size:12px;margin-left:6px;padding:0 6px}
+.pc-stage main{height:100%}
+.pc-stage .stage{height:900px;min-height:900px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px;padding:86px 56px 30px;
+  background:linear-gradient(rgba(18,38,30,.16),rgba(18,38,30,.30)),
+    url("hall-luxury-v15.webp?v=15") center/cover no-repeat}
+.pc-stage .stage-title{padding:0;text-align:center}
+.pc-stage .stage-title h1{font-size:66px;line-height:1.08}
+.pc-stage .stage-sub{font-size:29px;margin-top:6px}
+.pc-stage .stage-tag{font-size:23px;margin-top:4px}
+.pc-stage .stage-cards{display:grid;grid-template-columns:repeat(4,300px);
+  grid-template-rows:none;gap:28px;width:auto;height:auto;min-height:0}
+.pc-stage .stage-card{display:block;min-height:0;min-width:0;text-align:center;
+  padding:16px 16px 20px;border-radius:18px}
+.pc-stage .stage-card .cover-img{width:100%;height:auto;max-width:none;
+  aspect-ratio:760/927;object-fit:cover;border-radius:10px}
+.pc-stage .stage-card h3{font-size:27px;line-height:1.1;margin:14px 0 3px}
+.pc-stage .stage-meta{font-size:14px;line-height:1.3}
+.pc-stage .stage-price{font-size:20px;margin:7px 0 12px}
+.pc-stage .btn-download{padding:11px 30px;font-size:16px;white-space:nowrap}
+.pc-stage .btn-shop{height:auto;padding:16px 58px;font-size:19px}
+
+/* ===== Customer buttons (outside the approved PC stage; stage untouched) ===== */
+.customer-bar{position:fixed;z-index:45;left:50%;transform:translateX(-50%);
+  bottom:max(.85rem,env(safe-area-inset-bottom));display:flex;align-items:center;
+  justify-content:center;gap:.35rem;flex-wrap:wrap;max-width:96vw;
+  padding:.55rem 1.1rem;border-radius:999px;
+  background:linear-gradient(180deg,rgba(27,53,42,.94),rgba(18,38,30,.96));
+  border:1px solid #D4AF37;outline:1px solid rgba(217,185,91,.45);outline-offset:3px;
+  backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.customer-bar button{background:none;border:0;color:var(--cream);
+  font-family:var(--serif);font-size:1.08rem;font-weight:700;letter-spacing:.05em;
+  padding:.42rem .85rem;border-radius:999px;white-space:nowrap;
+  text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.customer-bar button:hover,.customer-bar button:focus-visible{
+  background:var(--gold-grad);color:var(--emerald);text-shadow:none;outline:none}
+.customer-dot{color:#D4AF37;font-size:.5rem}
+.about-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;
+  max-width:680px;margin:1.6rem auto 0}
+.about-links button{padding:.62rem 1.35rem;border-radius:999px;
+  background:rgba(28,42,34,.72);border:1px solid #D4AF37;color:#F3DC8E;
+  font-family:var(--serif);font-size:1.05rem;font-weight:700;letter-spacing:.04em;
+  box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.about-links button:hover,.about-links button:focus-visible{
+  background:var(--gold-grad);color:var(--emerald);outline:none}
+.panel-info .info-body{max-width:680px;margin:0 auto;text-align:center}
+.panel-info .info-body p{line-height:1.75;font-size:1.04rem;color:#EFE3C4;margin:0 auto 1rem}
+.panel-info .info-body strong{color:#F3DC8E}
+.info-mail{display:inline-block;margin:.4rem auto 1.1rem;padding:.85rem 2.2rem;
+  border-radius:999px;background:var(--gold-grad);color:var(--emerald);
+  font-family:var(--serif);font-size:1.15rem;font-weight:700;letter-spacing:.03em;
+  text-decoration:none;border:1px solid #F3DC8E;
+  box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.info-mail:hover{filter:brightness(1.07)}
+/* Buy Now: unmistakable luxury gold, distinct from Add to Cart */
+.detail-actions .btn-buy{font-family:var(--serif);font-size:1.18rem;letter-spacing:.06em;
+  padding:.85rem 2.5rem;border:1px solid #F3DC8E;
+  box-shadow:inset 0 0 0 2px rgba(18,38,30,.55),0 12px 28px rgba(0,0,0,.55)}
+.detail-actions .btn-buy:hover{filter:brightness(1.08)}
+@media (max-width:760px){
+  .customer-bar{gap:.1rem;padding:.42rem .55rem;bottom:max(.6rem,env(safe-area-inset-bottom))}
+  .customer-bar button{font-size:.86rem;padding:.4rem .5rem;letter-spacing:.02em}
+  .customer-dot{font-size:.42rem}
+}
+/* Customer bar placement: never covers Shop Now or the stage composition */
+@media (min-width:761px){
+  .customer-bar{left:1.1rem;transform:none;bottom:1rem;padding:.45rem .8rem;gap:.15rem}
+  .customer-bar button{font-size:1rem;padding:.38rem .65rem}
+}
+@media (max-width:760px){
+  .customer-bar{flex-wrap:nowrap;gap:0;padding:.4rem .5rem;max-width:97vw}
+  .customer-bar button{font-size:clamp(.72rem,3.55vw,.86rem);padding:.42rem .4rem}
+  /* Product modal on phone: cover capped so price + Buy Now + Add to Cart
+     are visible without scrolling inside the modal */
+  .product-modal{padding:1.15rem 1.15rem 1.3rem}
+  .detail{gap:1rem}
+  .detail .cover-img{width:auto;height:min(30dvh,250px);margin:0 auto}
+  .detail-title{font-size:1.75rem}
+  .detail-desc{margin:.45rem 0}
+  .detail-facts{line-height:1.65;margin:.4rem 0}
+  .detail-price{margin:.45rem 0 .7rem}
+}
+
+/* ===== v20: Shop Now removed; full-screen Italian-leather book page =====
+   Stage composition/metrics preserved exactly: an invisible spacer keeps
+   the approved 1600x900 layout where the Shop Now button used to sit. */
+.pc-stage .stage-shop-spacer{height:55px;flex:none}
+.stage-card{cursor:pointer}
+
+/* Full-screen book page (not a small modal): Italian leather, gold stitching,
+   double gold frame, emerald / bordeaux / gold / cream, classical serif. */
+.product-modal{inset:0;transform:none;width:100%;height:100dvh;max-height:none;
+  border-radius:0;border:0;padding:0;overflow-y:auto;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.14),transparent 55%),
+    radial-gradient(90% 70% at 85% 100%,rgba(94,28,44,.55),transparent 60%),
+    radial-gradient(90% 70% at 8% 100%,rgba(27,53,42,.8),transparent 60%),
+    repeating-radial-gradient(circle at 18% 22%,rgba(255,240,200,.028) 0 1px,transparent 1px 4px),
+    repeating-radial-gradient(circle at 72% 64%,rgba(0,0,0,.16) 0 1px,transparent 1px 5px),
+    linear-gradient(155deg,#2A1A1E 0%,#3D1420 34%,#1B352A 72%,#12261E 100%)}
+.product-modal .modal-close{display:none}
+body[data-page="product"]{
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.14),transparent 55%),
+    linear-gradient(155deg,#2A1A1E 0%,#3D1420 34%,#1B352A 72%,#12261E 100%)}
+body[data-page="product"] .product-detail{max-width:none;padding:5.4rem clamp(.7rem,3vw,2.5rem) 1rem}
+.leather-page{position:relative;max-width:1320px;margin:0 auto;min-height:100%;
+  display:grid;grid-template-columns:minmax(340px,560px) 1fr;
+  gap:clamp(1.6rem,4vw,4rem);align-items:start;
+  padding:clamp(3.4rem,6vh,4.6rem) clamp(1.4rem,4vw,4rem) clamp(2.4rem,6vh,4rem)}
+/* double gold frame + gold stitching, like a bound leather cover */
+.leather-page::before{content:"";position:absolute;inset:14px;pointer-events:none;
+  border:2px solid rgba(212,175,55,.75);border-radius:10px;
+  outline:1px solid rgba(212,175,55,.4);outline-offset:5px}
+.leather-page::after{content:"";position:absolute;inset:27px;pointer-events:none;
+  border:2px dashed rgba(243,220,142,.55);border-radius:7px}
+.leather-back{position:absolute;top:2.5rem;left:clamp(1.6rem,4vw,4rem);z-index:3;
+  padding:.78rem 1.9rem;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(61,20,32,.92),rgba(27,53,42,.94));
+  border:1px solid #D4AF37;color:#F3DC8E;
+  font-family:var(--serif);font-size:1.12rem;font-weight:700;letter-spacing:.05em;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),0 12px 28px rgba(0,0,0,.55)}
+.leather-back:hover,.leather-back:focus-visible{background:var(--gold-grad);color:var(--emerald);outline:none}
+
+/* Promo gallery: 3 images */
+.promo-gallery{position:relative;z-index:1}
+.promo-frame{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;
+  border:1px solid rgba(212,175,55,.7);
+  outline:1px solid rgba(212,175,55,.35);outline-offset:5px;
+  box-shadow:0 34px 70px rgba(0,0,0,.65);background:#0D1F17}
+.promo-frame.zoomed{cursor:zoom-out}
+.promo-main{display:block;width:100%;height:min(64dvh,640px);object-fit:cover;
+  transition:transform .45s ease}
+.promo-main.promo-detail-shot{transform:scale(1.85);transform-origin:38% 30%}
+.promo-frame.zoomed .promo-main{transform:scale(1.7)}
+.promo-frame.zoomed .promo-main.promo-detail-shot{transform:scale(2.6)}
+.promo-zoom-hint{position:absolute;right:.8rem;bottom:.8rem;padding:.3rem .85rem;
+  border-radius:999px;background:rgba(18,38,30,.82);border:1px solid rgba(212,175,55,.6);
+  color:#F3DC8E;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.promo-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.05rem}
+.promo-thumb{padding:.45rem;border-radius:12px;cursor:pointer;text-align:center;
+  background:rgba(18,38,30,.72);border:1px solid rgba(217,185,91,.4);
+  box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.promo-thumb img{display:block;width:100%;height:92px;object-fit:cover;border-radius:8px}
+.promo-thumb img.promo-detail-shot{transform:scale(1.6);transform-origin:38% 30%}
+.promo-thumb{overflow:hidden}
+.promo-thumb-label{display:block;margin-top:.42rem;color:#E9D9AE;
+  font-family:var(--serif);font-size:1rem;font-weight:700;letter-spacing:.04em}
+.promo-thumb[aria-pressed="true"]{border-color:#F3DC8E;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.65),0 12px 26px rgba(0,0,0,.55)}
+.promo-thumb[aria-pressed="true"] .promo-thumb-label{color:#F3DC8E}
+
+/* Book information */
+.leather-info{position:relative;z-index:1;padding-top:.4rem}
+.leather-eyebrow{margin:0;color:#D4AF37;letter-spacing:.32em;text-transform:uppercase;
+  font-size:.8rem;font-weight:600}
+.leather-info .detail-title{font-family:var(--display);font-size:clamp(2.6rem,5vw,4.3rem);
+  line-height:1.08;margin:.55rem 0 .3rem;letter-spacing:.02em;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.6))}
+.leather-author{font-family:var(--serif);font-style:italic;font-size:1.35rem;
+  color:#E9D9AE;margin:0}
+.leather-info .stars{font-size:1.25rem;margin:.65rem 0 .2rem}
+.leather-meta{font-family:var(--serif);font-size:1.22rem;color:#F5EBD4;
+  letter-spacing:.03em;margin:.45rem 0 1rem;
+  padding:.7rem 0;border-top:1px solid rgba(212,175,55,.45);
+  border-bottom:1px solid rgba(212,175,55,.45)}
+.leather-info .detail-desc{font-family:var(--serif);font-size:1.42rem;line-height:1.65;
+  color:#F1E6C8;margin:0 0 1.1rem}
+.leather-info .detail-facts{font-size:1rem;line-height:2;color:#D8C9A3;margin:0 0 .6rem}
+.leather-info .detail-price{font-family:var(--display);font-size:clamp(2.4rem,4.5vw,3.6rem);
+  font-weight:700;margin:.7rem 0 1.3rem;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Big elegant buttons: pill plaques with double gold frame + diamonds */
+.leather-info .detail-actions{display:flex;flex-direction:column;gap:1rem;max-width:520px}
+.leather-buy,.leather-add{position:relative;width:100%;border-radius:999px;cursor:pointer;
+  font-family:var(--serif);font-weight:700;letter-spacing:.07em}
+.leather-buy{padding:1.25rem 2.5rem;font-size:1.65rem;border:1px solid #F3DC8E;
+  background:var(--gold-grad);color:var(--emerald);
+  box-shadow:inset 0 0 0 3px rgba(18,38,30,.5),inset 0 0 0 5px rgba(243,220,142,.8),
+    0 18px 38px rgba(0,0,0,.6)}
+.leather-add{padding:1.1rem 2.5rem;font-size:1.45rem;border:1px solid #D4AF37;
+  background:linear-gradient(180deg,#5E1C2C,#3D1420);color:#F3DC8E;
+  box-shadow:inset 0 0 0 3px rgba(212,175,55,.35),0 16px 34px rgba(0,0,0,.55)}
+.leather-buy::before,.leather-buy::after,.leather-add::before,.leather-add::after{
+  content:"◆";position:absolute;top:50%;transform:translateY(-50%);font-size:.72rem;opacity:.85}
+.leather-buy::before,.leather-add::before{left:1.5rem}
+.leather-buy::after,.leather-add::after{right:1.5rem}
+.leather-buy:hover,.leather-add:hover{filter:brightness(1.1)}
+.leather-note{margin:1.15rem 0 0;color:#D8C9A3;font-size:.92rem;letter-spacing:.02em}
+
+@media (max-width:820px){
+  .leather-page{grid-template-columns:1fr;gap:1.5rem;
+    padding:5.6rem 1.35rem 3rem}
+  .leather-page::before{inset:9px}
+  .leather-page::after{inset:19px}
+  .leather-back{top:1.7rem;left:1.35rem;padding:.72rem 1.6rem;font-size:1.05rem}
+  .promo-main{height:48dvh}
+  .promo-thumb img{height:74px}
+  .promo-thumb-label{font-size:.92rem}
+  .leather-info .detail-title{font-size:2.55rem}
+  .leather-info .detail-desc{font-size:1.3rem}
+  .leather-info .detail-actions{max-width:none}
+  .leather-buy{padding:1.2rem 2rem;font-size:1.55rem}
+  .leather-add{padding:1.05rem 2rem;font-size:1.35rem}
+  body[data-page="product"] .product-detail{padding:4.9rem .45rem 1rem}
+}
+/* v20 fixes from visual QA: no clipped text, back button clear of gallery */
+.leather-page{padding-top:clamp(5.6rem,9vh,6.8rem)}
+.promo-gallery,.leather-info{min-width:0}
+.leather-meta,.leather-info .detail-desc{overflow-wrap:break-word}
+.promo-thumb{display:flex;flex-direction:column}
+.promo-thumb img{flex:0 0 auto}
+.promo-thumb-label{flex:0 0 auto}
+@media (max-width:820px){
+  .leather-page{padding-top:5.6rem}
+  .leather-meta{font-size:1.12rem;line-height:1.5}
+}
+.leather-info .detail-actions .leather-buy{padding:1.25rem 2.5rem;font-size:1.65rem}
+.leather-info .detail-actions .leather-add{padding:1.1rem 2.5rem;font-size:1.45rem}
+@media (max-width:820px){
+  .leather-info .detail-actions .leather-buy{padding:1.2rem 2rem;font-size:1.55rem}
+  .leather-info .detail-actions .leather-add{padding:1.05rem 2rem;font-size:1.35rem}
+}
+.promo-thumb-imgwrap{display:block;height:92px;overflow:hidden;border-radius:8px;flex:0 0 auto}
+.promo-thumb-imgwrap img{height:100%}
+@media (max-width:820px){.promo-thumb-imgwrap{height:74px}}
+
+/* ===== v21: book page at full PC size (1600x900) on every screen =====
+   Younes: the approved leather book page must keep the computer size, not
+   the phone size, scaled proportionally so the customer sees everything
+   in one screen with no scrolling. Design/colours/buttons unchanged. */
+.product-modal{overflow:hidden;padding:0}
+.product-modal [data-product-detail]{position:absolute;inset:0}
+body[data-page="product"]{height:100dvh;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.14),transparent 55%),
+    radial-gradient(90% 70% at 85% 100%,rgba(94,28,44,.55),transparent 60%),
+    radial-gradient(90% 70% at 8% 100%,rgba(27,53,42,.8),transparent 60%),
+    repeating-radial-gradient(circle at 18% 22%,rgba(255,240,200,.028) 0 1px,transparent 1px 4px),
+    repeating-radial-gradient(circle at 72% 64%,rgba(0,0,0,.16) 0 1px,transparent 1px 5px),
+    linear-gradient(155deg,#2A1A1E 0%,#3D1420 34%,#1B352A 72%,#12261E 100%)}
+body[data-page="product"] .site-header,
+body[data-page="product"] .breadcrumb,
+body[data-page="product"] .shop-related,
+body[data-page="product"] .site-footer{display:none}
+body[data-page="product"] .product-detail{position:fixed;inset:0;padding:0;max-width:none}
+.leather-page{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+  max-width:none;min-height:0;margin:0;flex:none;
+  transform:translate(-50%,-50%) scale(var(--pc-scale,1));
+  transform-origin:center center;
+  grid-template-columns:560px 1fr;gap:64px;align-items:start;
+  padding:92px 205px 34px}
+.leather-page::before{inset:18px 140px}
+.leather-page::after{inset:31px 153px}
+.leather-page .leather-back{top:38px;left:205px;padding:12px 30px;font-size:18px}
+.leather-page .promo-main{height:498px}
+.leather-page .promo-thumbs{gap:13px;margin-top:16px}
+.leather-page .promo-thumb{padding:7px}
+.leather-page .promo-thumb-imgwrap{height:88px}
+.leather-page .promo-thumb-label{margin-top:7px;font-size:16px}
+.leather-page .leather-info{padding-top:2px}
+.leather-page .leather-eyebrow{font-size:13px}
+.leather-page .leather-info .detail-title{font-size:62px;margin:8px 0 4px}
+.leather-page .leather-author{font-size:22px}
+.leather-page .leather-info .stars{font-size:20px;margin:8px 0 2px}
+.leather-page .leather-meta{font-size:19px;margin:6px 0 14px;padding:9px 0}
+.leather-page .leather-info .detail-desc{font-size:21px;line-height:1.5;margin:0 0 14px}
+.leather-page .leather-info .detail-facts{font-size:16px;line-height:1.65;margin:0 0 8px}
+.leather-page .leather-info .detail-price{font-size:52px;margin:9px 0 17px}
+.leather-page .leather-info .detail-actions{gap:14px;max-width:520px}
+.leather-page .leather-info .detail-actions .leather-buy{padding:18px 40px;font-size:26px}
+.leather-page .leather-info .detail-actions .leather-add{padding:16px 40px;font-size:23px}
+.leather-page .leather-note{margin-top:14px;font-size:15px}
+/* v21 QA: title wraps on two lines like the approved desktop shot;
+   back button keeps its dark leather look when auto-focused on open */
+.leather-page{padding-top:84px}
+.leather-page .leather-back{top:34px}
+.leather-page .promo-main{height:490px}
+.leather-page .leather-info .detail-title{font-size:68px;max-width:540px}
+.leather-back:focus-visible{background:linear-gradient(180deg,rgba(61,20,32,.92),rgba(27,53,42,.94));
+  color:#F3DC8E;outline:2px solid #F3DC8E;outline-offset:3px}
+/* v21 QA: keep the delivery note inside the gold frame */
+.leather-page .leather-meta{margin-bottom:10px}
+.leather-page .leather-info .detail-desc{margin-bottom:10px}
+.leather-page .leather-info .detail-facts{line-height:1.55}
+.leather-page .leather-info .detail-price{margin:7px 0 14px}
+.leather-page .leather-info .detail-actions{gap:12px}
+.leather-page .leather-note{margin-top:11px}
+
+/* ===== v22: bigger promo images, PayPal SDK buttons (PayPal + card) =====
+   Approved 1600x900 composition unchanged; promo thumbnails clearly
+   larger (88px -> 138px tall) and still inside the gold frame. */
+.leather-page .promo-thumbs{gap:16px;margin-top:18px}
+.leather-page .promo-thumb{padding:9px}
+.leather-page .promo-thumb-imgwrap{height:138px}
+.leather-page .promo-thumb-label{margin-top:8px;font-size:19px}
+
+/* Luxury frame around the official PayPal buttons */
+.paypal-box{position:relative;padding:14px 16px 8px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(61,20,32,.92),rgba(18,38,30,.94));
+  border:1px solid #D4AF37;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),0 16px 34px rgba(0,0,0,.55)}
+.paypal-heading{margin:0 0 10px;text-align:center;color:#F3DC8E;
+  font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase}
+.paypal-slot{min-height:52px;margin-bottom:8px}
+.paypal-slot iframe{border-radius:999px}
+/* Book page with SDK active: tighten only enough to keep everything
+   inside the approved 900px frame (design/colours/buttons unchanged) */
+.leather-info:has(.sdk-active) .detail-title{font-size:56px}
+.leather-info:has(.sdk-active) .leather-meta{padding:6px 0}
+.leather-info:has(.sdk-active) .detail-desc{font-size:19px;line-height:1.45}
+.leather-info:has(.sdk-active) .detail-facts{line-height:1.35}
+.leather-info:has(.sdk-active) .detail-price{font-size:44px;margin:5px 0 11px}
+.leather-info .detail-actions.sdk-active{gap:10px}
+.leather-info .detail-actions.sdk-active .leather-add{padding:12px 40px;font-size:21px}
+.leather-info:has(.sdk-active) .leather-note{margin-top:8px}
+.cart-foot .paypal-box{margin-top:14px}
+.cart-foot .paypal-heading{font-size:15px}
+
+/* ===== v23: official PayPal card fields inside the store =====
+   Book page: luxury sheet over the approved page (page itself unchanged).
+   Cart: fields inline in the drawer. Emerald / bordeaux / gold / cream. */
+.card-toggle-button{width:100%;min-height:52px;margin-bottom:8px;border-radius:999px;
+  cursor:pointer;border:1px solid #D4AF37;color:#F5EBD4;
+  background:linear-gradient(180deg,#2B2B2B,#111);
+  font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),0 12px 26px rgba(0,0,0,.5)}
+.card-toggle-button:hover{filter:brightness(1.25)}
+.card-divider{margin:12px 0 4px;text-align:center;color:#D8C9A3;
+  font-family:var(--serif);font-size:15px;letter-spacing:.08em}
+.card-form{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.card-field{display:flex;flex-direction:column;gap:6px;text-align:left}
+.card-field-label{color:#F3DC8E;font-family:var(--serif);font-size:15px;
+  font-weight:700;letter-spacing:.06em}
+.card-field-host{height:52px;padding:0 16px;border-radius:14px;overflow:hidden;
+  background:rgba(10,24,18,.88);border:1px solid rgba(212,175,55,.55);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.18)}
+.card-field-host iframe{width:100%;height:100%;border:0}
+.card-field-invalid .card-field-host{border-color:#FFB4A2;
+  box-shadow:inset 0 0 0 1px rgba(255,180,162,.55)}
+.card-field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-email-input{height:52px;padding:0 16px;border-radius:14px;outline:none;
+  background:rgba(10,24,18,.88);border:1px solid rgba(212,175,55,.55);
+  color:#F5EBD4;font-family:var(--sans);font-size:16px}
+.card-email-input:focus{border-color:#F3DC8E}
+.card-pay-button{width:100%;min-height:56px;border-radius:999px;cursor:pointer;
+  border:1px solid #F3DC8E;background:var(--gold-grad);color:var(--emerald);
+  font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.05em;
+  box-shadow:inset 0 0 0 3px rgba(18,38,30,.45),
+    inset 0 0 0 5px rgba(243,220,142,.8),0 16px 34px rgba(0,0,0,.55)}
+.card-pay-button:hover:not(:disabled){filter:brightness(1.08)}
+.card-pay-button:disabled{opacity:.55;cursor:not-allowed}
+.card-status{margin:0;text-align:center;color:#E9D9AE;font-size:14px;line-height:1.55}
+.card-status-error{color:#FFC9B8}
+.card-status-success{color:#BFE8C8;font-weight:700}
+.card-fallback-slot{margin-top:4px}
+/* Luxury sheet with the fields, over the approved book page */
+.card-sheet{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
+  padding:18px;background:rgba(5,12,9,.78);backdrop-filter:blur(6px)}
+.card-sheet[hidden]{display:none}
+.card-sheet-panel{position:relative;width:min(560px,96vw);max-height:94dvh;
+  overflow-y:auto;padding:34px 34px 28px;border-radius:22px;color:#F5EBD4;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(212,175,55,.16),transparent 55%),
+    linear-gradient(160deg,#3D1420 0%,#1B352A 62%,#12261E 100%);
+  border:1px solid #D4AF37;
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.35),0 34px 80px rgba(0,0,0,.75)}
+.card-sheet-panel::before{content:"";position:absolute;inset:10px;pointer-events:none;
+  border:1px dashed rgba(243,220,142,.5);border-radius:16px}
+.card-sheet-close{position:absolute;top:14px;right:16px;z-index:2;width:42px;height:42px;
+  border-radius:50%;cursor:pointer;border:1px solid #D4AF37;
+  background:rgba(18,38,30,.9);color:#F3DC8E;font-size:24px;line-height:1}
+.card-sheet-eyebrow{margin:0;text-align:center;color:#D4AF37;font-size:12px;
+  font-weight:700;letter-spacing:.32em;text-transform:uppercase}
+.card-sheet-title{margin:8px 0 4px;text-align:center;font-family:var(--display);
+  font-size:38px;line-height:1.1;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-sheet-sub{margin:0 0 8px;text-align:center;color:#E9D9AE;
+  font-family:var(--serif);font-size:17px;line-height:1.45}
+@media (max-width:560px){
+  .card-sheet{padding:10px}
+  .card-sheet-panel{padding:28px 20px 22px}
+  .card-sheet-title{font-size:32px}
+  .card-field-row{grid-template-columns:1fr 1fr;gap:10px}
+}
+
+/* v26: card option always visible; guest-card fallback in Morocco */
+.card-form[hidden]{display:none!important}
+.paypal-fallback-button{background:linear-gradient(90deg,#C9A74E,#F3DC8E,#D4AF37);color:#12261E;border-color:rgba(217,185,91,.7);font-weight:700}
