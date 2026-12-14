@@ -33,7 +33,7 @@ a{color:#F3DC8E}
 .stage{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:clamp(.8rem,2.2vh,1.6rem);
   padding:5.2rem clamp(1rem,4vw,3.5rem) 2rem;
-  background:linear-gradient(rgba(18,38,30,.55),rgba(18,38,30,.72)),url("hall.webp") center/cover no-repeat}
+  background:linear-gradient(rgba(18,38,30,.40),rgba(18,38,30,.58)),url("hall.webp?v=14") center/cover no-repeat}
 .stage-title{text-align:center}
 .stage-title h1{font-family:var(--display);margin:0;font-size:clamp(2.2rem,5.5vw,4.2rem);
   font-weight:700;letter-spacing:.05em;background:var(--gold-grad);
@@ -149,21 +149,55 @@ a{color:#F3DC8E}
   border-top:1px solid rgba(217,185,91,.2)}
 .footer-brand{font-family:var(--display);color:var(--cream)}
 @media (max-width:760px){
-  .topbar,.site-header{padding:.55rem .8rem;gap:.4rem}
-  .brand-name{font-size:.88rem}
-  .main-nav,.site-nav{gap:.22rem}
-  .main-nav button,.site-nav a,.cart-button{font-size:.7rem;padding:.3rem 0}
-  .nav-dot{font-size:.55rem}
-  .cart-count{min-width:1.05rem;height:1.05rem;font-size:.62rem;margin-left:.15rem}
-  .stage{padding:4.6rem 0 1.6rem;justify-content:flex-start}
-  .stage-title{padding:0 1rem}
-  .stage-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-    gap:1rem;padding:.4rem 11vw 1rem;width:100%;scrollbar-width:none}
+  /* Header: brand + every link + cart count on ONE line, scaled by vw so
+     nothing is ever pushed off-screen (320px included). */
+  .topbar,.site-header{padding:.5rem .55rem;gap:.3rem;flex-wrap:nowrap}
+  .brand{flex:0 1 auto;min-width:0}
+  .brand-name{font-size:clamp(.66rem,3.35vw,.95rem);letter-spacing:.01em}
+  .main-nav,.site-nav{gap:clamp(.14rem,.8vw,.3rem);flex:0 0 auto;flex-wrap:nowrap}
+  .main-nav button,.site-nav a,.cart-button{
+    font-size:clamp(.55rem,2.72vw,.8rem);padding:.28rem 0;letter-spacing:0;white-space:nowrap}
+  .nav-dot{font-size:.5rem}
+  .cart-count{min-width:1rem;height:1rem;font-size:.6rem;margin-left:.12rem;padding:0 .22rem}
+
+  /* Home = exactly one screen, no page scroll, no giant empty bands.
+     Rows: title / carousel (flexes) / Shop Now. The cover image absorbs
+     whatever height remains, so Download + Shop Now are always visible. */
+  body[data-page="home"]{height:100dvh;overflow:hidden}
+  body[data-page="home"] main{height:100%}
+  .stage{height:100dvh;min-height:0;display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;
+    gap:clamp(.4rem,1.3dvh,.85rem);
+    padding:calc(2.6rem + env(safe-area-inset-top)) 0
+      max(.6rem,env(safe-area-inset-bottom))}
+  .stage-title{padding:0 .8rem}
+  .stage-title h1{font-size:clamp(1.4rem,min(7.4vw,5dvh),2.4rem);line-height:1.08}
+  .stage-sub{font-size:clamp(.95rem,min(4.5vw,3dvh),1.35rem);margin-top:.05rem}
+  .stage-tag{font-size:clamp(.85rem,min(4vw,2.7dvh),1.15rem);margin-top:0}
+
+  .stage-cards{display:flex;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;align-items:center;
+    gap:1rem;padding:.15rem 11vw .35rem;width:100%;height:100%;min-height:0;
+    scrollbar-width:none}
   .stage-cards::-webkit-scrollbar{display:none}
-  .stage-card{flex:0 0 78vw;scroll-snap-align:center;padding:1rem 1rem 1.25rem}
-  .stage-card h3{font-size:1.6rem}
-  .btn-download{padding:.8rem 2.2rem;font-size:1rem}
-  .btn-shop{padding:.9rem 3rem}
+  .stage-card{flex:0 0 min(78vw,340px);scroll-snap-align:center;
+    max-height:100%;display:grid;justify-items:center;
+    padding:clamp(.5rem,1.5dvh,.9rem) .8rem clamp(.6rem,1.7dvh,1rem)}
+  /* Cover height is capped by the viewport so the whole card (cover +
+     title + meta + price + Download) always fits above Shop Now. */
+  .stage-card .cover-img{width:auto;max-width:100%;aspect-ratio:760/927;
+    height:min(calc((78vw - 1.6rem)*1.22),calc(100dvh - 21.5rem));
+    object-fit:cover;object-position:center;border-radius:10px}
+  .stage-card h3{font-size:clamp(1.15rem,min(5.6vw,3.4dvh),1.6rem);
+    margin:clamp(.35rem,1dvh,.7rem) 0 .1rem}
+  .stage-meta{font-size:clamp(.68rem,3vw,.8rem)}
+  .stage-price{font-size:clamp(.95rem,min(4.4vw,2.8dvh),1.15rem);
+    margin:.25rem 0 clamp(.4rem,1.1dvh,.65rem)}
+  .btn-download{padding:clamp(.5rem,1.5dvh,.75rem) 2rem;
+    font-size:clamp(.85rem,min(4vw,2.6dvh),1rem)}
+  .btn-shop{height:clamp(2.5rem,6dvh,3.2rem);padding:0 2.8rem;
+    font-size:clamp(.95rem,min(4.4vw,2.8dvh),1.08rem)}
+
   .detail{grid-template-columns:1fr}
   .product-modal{padding:1.4rem}
   .panel-close{top:4.2rem}

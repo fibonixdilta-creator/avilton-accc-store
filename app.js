@@ -130,7 +130,7 @@ function onCheckout(event){
 function coverNode(p){
   const img=document.createElement("img");
   img.className="cover-img"; img.src=p.cover||"hall.webp"; img.alt=p.title+" — 3D hardcover";
-  img.loading="lazy"; img.decoding="async";
+  img.loading="eager"; img.decoding="sync";
   return img;
 }
 function productCard(p){
