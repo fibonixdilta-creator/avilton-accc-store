@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="admin.css?v=2">
 <script src="engine.js?v=1" defer></script>
-<script src="admin.js?v=2" defer></script>
+<script src="admin.js?v=3" defer></script>
 </head>
 <body>
 <header class="top">
@@ -18,7 +18,7 @@
 </header>
 
 <div class="notice" role="note">
-  <strong>تنبيه صادق:</strong> الحفظ على الخادم ينتظر ضبط الأسرار (PayPal + Supabase) في الـWorker.
+  <strong>تنبيه صادق:</strong> الدفع خدام عبر صفحة PayPal الرسمية بلا أسرار؛ الحفظ الخادمي ينتظر سر Supabase في الـWorker.
   ما يعمل الآن داخل متصفحك فقط: رفع، فحص، تحليل، معاينة، وتحويل الكود إلى صورة — لا يُحفظ ولا يُنشر شيء على الخادم.
   <span dir="ltr">Server saving awaits Worker secrets. Everything here runs locally in your browser.</span>
 </div>
@@ -72,9 +72,9 @@
   <section class="card section" id="sec-payment" aria-labelledby="h-payment">
     <h2 id="h-payment">د · الدفع والربط <span dir="ltr">Payment &amp; Connections</span></h2>
     <p>مكان مخصص للدفع وحده. الأسرار لا تُكتب هنا أبدًا ولا في الكود — تُضبط في الـWorker فقط.</p>
-    <p class="state" data-state>الحالة: ينتظر الأسرار · Awaiting secrets</p>
+    <p class="state" data-state>الحالة: الدفع جاهز · Payment ready</p>
     <ul class="list" id="payment-list">
-      <li>PayPal Business: الحساب موجود، مفاتيح API تنتظر الضبط في الـWorker</li>
+      <li>PayPal Business: الدفع خدام عبر صفحة PayPal الرسمية (webscr) ببريد العمل، بلا أسرار</li>
       <li>قاعدة البيانات D1: مفعّلة · التخزين Supabase الخاص: مفعّل</li>
       <li>الخادم Worker: منشور، مسارات الدفع تنتظر الأسرار</li>
     </ul>
@@ -82,6 +82,16 @@
       <input type="file" id="file-payment" accept=".json,application/json"></label>
     <div class="result" id="result-payment" aria-live="polite"></div>
     <div class="preview" id="preview-payment"></div>
+  </section>
+
+  <!-- و: صحة السيرفر -->
+  <section class="card section" id="sec-health" aria-labelledby="h-health">
+    <h2 id="h-health">و · صحة السيرفر <span dir="ltr">Server Health</span></h2>
+    <p>يفحص خادم Worker الحي ويعرض حالة الأقسام المعزولة.</p>
+    <p class="state" data-state>الحالة: لم يُفحص بعد · Not checked yet</p>
+    <button type="button" class="btn" id="btn-health">افحص صحة السيرفر · Check server health</button>
+    <div class="result" id="result-health" aria-live="polite"></div>
+    <ul class="list" id="health-sections"></ul>
   </section>
 
   <!-- هـ: المعاينة / التحويل كود إلى صورة -->

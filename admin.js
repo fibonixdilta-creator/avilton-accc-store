@@ -11,8 +11,8 @@
 const LIMITS = { image: 5 * 1024 * 1024, template: 200 * 1024, book: 50 * 1024 * 1024, json: 64 * 1024 };
 const sections = {
   template: { state: "empty" }, layout: { state: "empty" },
-  books: { state: "empty" }, payment: { state: "awaiting-secrets" },
-  preview: { state: "ready" },
+  books: { state: "empty" }, payment: { state: "ready" },
+  preview: { state: "ready" }, health: { state: "unchecked" },
 };
 
 function el(tag, text, cls) {
@@ -281,3 +281,33 @@ byId("btn-render").addEventListener("click", async () => {
   setState("sec-preview", "preview", "صورة جاهزة للتنزيل · Image ready");
 });
 byId("btn-render").click();
+
+/* ---------- server health ---------- */
+const WORKER_URL = "https://avilton-accc-api.fibonixdilta.workers.dev";
+byId("btn-health").addEventListener("click", async () => {
+  const box = byId("result-health"), list = byId("health-sections");
+  list.textContent = "";
+  box.textContent = "جارٍ الفحص… · Checking…";
+  let status = null, detail = "";
+  for (const path of ["/api/health", "/"]) {
+    try {
+      const r = await fetch(WORKER_URL + path, { credentials: "omit" });
+      status = r.status;
+      detail = (await r.text()).slice(0, 300);
+      if (r.ok || path === "/") break;
+    } catch (e) { detail = String(e && e.message || e); }
+  }
+  const alive = status !== null;
+  box.textContent = alive
+    ? "السيرفر يرد · Server responding (HTTP " + status + ") " + detail
+    : "السيرفر لا يرد · Server unreachable: " + detail;
+  setState("sec-health", "health",
+    alive ? "السيرفر حي · Server alive" : "السيرفر لا يرد · Unreachable");
+  for (const sec of document.querySelectorAll("main .section")) {
+    const li = document.createElement("li");
+    const title = sec.querySelector("h2")?.textContent.trim() || sec.id;
+    const state = sec.querySelector("[data-state]")?.textContent.trim() || "";
+    li.textContent = title + " — " + state;
+    list.append(li);
+  }
+});

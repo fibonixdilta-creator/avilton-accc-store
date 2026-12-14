@@ -1,12 +1,12 @@
 "use strict";
 /* Avilton ACCC — full working store. No eval/innerHTML; catalogue validated;
-   cart stores id+qty only, prices re-read from catalogue; only external
-   destination is a validated paypal.me handle from config.js. */
+   cart stores id+qty only, prices re-read from catalogue; checkout goes to
+   PayPal's official webscr page for the business email in config.js. */
 const CONFIG = (typeof window !== "undefined" && window.AVILTON_CONFIG) || {};
 const CART_KEY = "avilton-cart-v2";
 const THEMES = new Set(["gold","bordeaux","navy","emerald","sage"]);
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const HANDLE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 let catalogue = new Map();
@@ -80,12 +80,25 @@ function addToCart(id,open=true){
 }
 
 /* ---------- checkout ---------- */
-function paypalUrl(){
-  const handle = typeof CONFIG.paypalMeHandle==="string" ? CONFIG.paypalMeHandle.trim() : "";
-  if(!HANDLE_PATTERN.test(handle)) return null;
-  const total = cartTotal(); if(!(total>0)) return null;
-  const url = new URL("https://paypal.me/"+encodeURIComponent(handle)+"/"+total.toFixed(2)+"EUR");
-  return url.protocol==="https:"&&url.hostname==="paypal.me" ? url.href : null;
+function paypalUrl(deliveryEmail){
+  const business = typeof CONFIG.paypalBusinessEmail==="string"
+    ? CONFIG.paypalBusinessEmail.trim() : "";
+  if(!EMAIL_PATTERN.test(business)) return null;
+  const total = cartTotal(); if(!(total>0) || !cart.size) return null;
+  const items = [...cart].map(([id,qty])=>{
+    const p = catalogue.get(id); return p ? p.title+(qty>1?" x"+qty:"") : null;
+  }).filter(Boolean);
+  if(!items.length) return null;
+  const url = new URL("https://www.paypal.com/cgi-bin/webscr");
+  url.searchParams.set("cmd","_xclick");
+  url.searchParams.set("business",business);
+  url.searchParams.set("item_name",("Avilton ACCC — "+items.join(", ")).slice(0,127));
+  url.searchParams.set("amount",total.toFixed(2));
+  url.searchParams.set("currency_code","EUR");
+  url.searchParams.set("no_shipping","1");
+  if(deliveryEmail && EMAIL_PATTERN.test(deliveryEmail))
+    url.searchParams.set("custom",deliveryEmail.slice(0,256));
+  return url.protocol==="https:"&&url.hostname==="www.paypal.com" ? url.href : null;
 }
 function onCheckout(event){
   event.preventDefault();
@@ -98,18 +111,18 @@ function onCheckout(event){
     email?.focus(); return;
   }
   showError("");
-  const url = paypalUrl();
+  const url = paypalUrl(email.value.trim());
   if(!url){
     if(note) note.textContent =
-      "Payment is not connected yet — checkout opens as soon as PayPal is linked. " +
+      "Payment could not open — please try again. " +
       "Your cart and email are saved on this device.";
     try{ localStorage.setItem("avilton-checkout-email", email.value.trim()); }catch{}
-    toast("Checkout opens soon — PayPal link pending");
+    toast("Payment could not open — please try again");
     return;
   }
   try{ localStorage.setItem("avilton-checkout-email", email.value.trim()); }catch{}
   window.open(url,"_blank","noopener,noreferrer");
-  toast("Opening PayPal — your book is emailed after payment");
+  toast("Opening PayPal — your book is emailed to you after payment");
 }
 
 /* ---------- rendering ---------- */
@@ -237,8 +250,8 @@ function renderCart(){
   if(empty) empty.hidden = cart.size>0;
   if(total) total.textContent = money(cartTotal());
   if(note && cart.size) note.textContent = paypalUrl()
-    ? "You will finish payment securely on PayPal. Books are emailed after payment."
-    : "Payment link pending — PayPal connection is being set up.";
+    ? "You will finish payment securely on PayPal. Your book is emailed to you after payment."
+    : "Add a book to check out with PayPal.";
   if(note && !cart.size) note.textContent="";
 }
 
