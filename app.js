@@ -37,7 +37,8 @@ function validateProduct(raw){
   if(!Number.isInteger(raw.pages)||raw.pages<=0||raw.pages>100000) return null;
   return Object.freeze({id,title,author,category,description,format,language,
     theme:THEMES.has(raw.theme)?raw.theme:"emerald",pages:raw.pages,
-    price:Math.round(raw.price*100)/100,sample:raw.sample===true});
+    price:Math.round(raw.price*100)/100,sample:raw.sample===true,
+    cover:/^book-[a-z0-9-]+\.webp$/.test(raw.cover||"")?raw.cover:null});
 }
 async function loadCatalogue(){
   const r = await fetch("products.json",{credentials:"same-origin"});
@@ -127,11 +128,10 @@ function onCheckout(event){
 
 /* ---------- rendering ---------- */
 function coverNode(p){
-  const c = el("div","cover cover-"+p.theme);
-  c.append(el("span","cover-author",p.author),
-           el("span","cover-title",p.title),
-           el("span","cover-format",p.format+" · "+p.pages+" pages"));
-  return c;
+  const img=document.createElement("img");
+  img.className="cover-img"; img.src=p.cover||"hall.webp"; img.alt=p.title+" — 3D hardcover";
+  img.loading="lazy"; img.decoding="async";
+  return img;
 }
 function productCard(p){
   const card = el("article","card");
@@ -140,7 +140,6 @@ function productCard(p){
   coverBtn.append(coverNode(p));
   coverBtn.addEventListener("click",()=>openProduct(p.id));
   card.append(coverBtn);
-  if(p.sample) card.append(el("span","sample-badge","Sample"));
   card.append(el("h3","card-title",p.title));
   card.append(el("p","card-meta",p.category+" · "+p.pages+" Pages · "+p.format));
   card.append(el("p","card-desc",p.description));
@@ -173,34 +172,11 @@ function renderBooks(){
 }
 
 /* ---------- featured stage cards (reference layout) ---------- */
-function stageCover(p){
-  const kind = p.id.includes("golden") ? "golden"
-    : p.id.includes("nocturne") ? "nocturne"
-    : p.id.includes("verdant") ? "verdant" : "modern";
-  const c = el("div","stage-cover cover-art-"+kind);
-  c.setAttribute("aria-hidden","true");
-  if(kind==="golden") c.append(el("span","art-title",p.title));
-  if(kind==="nocturne"){
-    for(const [x,y] of [[18,16],[72,12],[30,68],[80,60],[55,26],[12,45],[88,34]]){
-      const st=el("span","art-star"); st.style.left=x+"%"; st.style.top=y+"%"; c.append(st);
-    }
-  }
-  if(kind==="verdant"){
-    for(let i=0;i<7;i++){
-      const leaf=el("span","art-leaf");
-      leaf.style.left=(30+ (i%2? 22:-4))+"%";
-      leaf.style.top=(8+i*12)+"%";
-      leaf.style.transform="rotate("+(i%2?38:-38)+"deg)";
-      c.append(leaf);
-    }
-  }
-  return c;
-}
 function renderFeatured(){
   const box=$("[data-featured]"); if(!box) return;
   box.replaceChildren(...[...catalogue.values()].slice(0,4).map(p=>{
     const card=el("article","stage-card");
-    card.append(stageCover(p));
+    card.append(coverNode(p));
     card.append(el("h3","",p.title));
     card.append(el("p","stage-meta",p.category+" • "+p.pages+" Pages"));
     card.append(el("p","stage-price",money(p.price)));
@@ -228,7 +204,7 @@ function renderCart(){
   if(!box) return;
   const rows=[...cart].map(([id,qty])=>{
     const p=catalogue.get(id); const row=el("div","cart-item");
-    row.append(el("div","cart-thumb cover-"+p.theme));
+    const th=document.createElement("img"); th.className="cart-thumb"; th.src=p.cover||"hall.webp"; th.alt=""; row.append(th);
     const info=el("div");
     info.append(el("p","cart-item-title",p.title));
     info.append(el("p","cart-item-price",money(p.price)+" × "+qty+" = "+money(p.price*qty)));
@@ -260,7 +236,6 @@ function detailNode(p){
   const wrap=el("div","detail");
   const left=el("div"); left.append(coverNode(p));
   const info=el("div");
-  if(p.sample) info.append(el("span","sample-badge","Sample — real books coming"));
   const h=el("h2","detail-title",p.title); h.id="modal-title"; info.append(h);
   info.append(el("p","card-meta","by "+p.author));
   const stars=el("p","stars","★★★★★"); stars.setAttribute("aria-label","Rated five stars");

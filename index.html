@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avilton ACCC — Luxury Digital Books</title>
 <meta name="description" content="Welcome to Avilton ACCC. Luxury digital books, instant download, read anywhere.">
-<meta name="theme-color" content="#0e2a1c">
+<meta name="theme-color" content="#12261E">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=12">
 <script src="config.js" defer></script>
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
@@ -17,15 +20,14 @@
 <body data-page="home">
 <header class="topbar">
   <button class="brand" type="button" data-nav="home" aria-label="Avilton ACCC — home">
-    <span class="brand-mark" aria-hidden="true">A</span>
-    <span class="brand-name">Avilton ACCC</span>
+<span class="brand-name">Avilton ACCC</span>
   </button>
   <nav class="main-nav" aria-label="Main">
     <button type="button" data-nav="home">Home</button>
-    <button type="button" data-nav="books">Books</button>
-    <button type="button" data-nav="categories">Categories</button>
-    <button type="button" data-nav="about">About</button>
-    <button type="button" class="nav-cart" data-open-cart aria-haspopup="dialog">Cart
+    <span class="nav-dot" aria-hidden="true">•</span><button type="button" data-nav="books">Books</button>
+    <span class="nav-dot" aria-hidden="true">•</span><button type="button" data-nav="categories">Categories</button>
+    <span class="nav-dot" aria-hidden="true">•</span><button type="button" data-nav="about">About</button>
+    <span class="nav-dot" aria-hidden="true">•</span><button type="button" class="nav-cart" data-open-cart aria-haspopup="dialog">Cart
       <span class="cart-count" data-cart-count>0</span></button>
   </nav>
 </header>
@@ -35,10 +37,11 @@
   <section class="stage" id="home" aria-label="Avilton ACCC — Luxury Digital Books">
     <div class="stage-title">
       <h1>Avilton ACCC</h1>
-      <p class="stage-sub">· Luxury Digital Books ·</p>
+      <p class="stage-sub">• Luxury Digital Books •</p>
       <p class="stage-tag">Instant Download, Read Anywhere</p>
     </div>
     <div class="stage-cards" data-featured aria-label="Featured books"></div>
+    <button class="btn-shop" type="button" data-nav="books">Shop Now</button>
   </section>
 </main>
 
