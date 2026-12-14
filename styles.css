@@ -234,3 +234,33 @@ body.home{position:fixed;inset:0;min-height:100dvh;overflow:hidden;overscroll-be
 .cart-note{text-align:center;font-size:.92rem;color:#6b5a33;margin-top:.7rem;font-style:italic}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Wide storefront: owner's reference image as the full template.
+   Desktop-wide frame on every screen, phone included: the image spans
+   the full viewport width edge to edge at its natural wide ratio,
+   vertically centred on royal green. No narrow phone layout, no crop,
+   no scroll. Transparent hot links sit over the painted controls. */
+body.wide-home{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;
+  background:radial-gradient(120% 90% at 50% 42%,#1e4634 0%,#123524 55%,#0a2417 100%)}
+.wide-stage{height:100dvh;width:100vw;display:flex;align-items:center;justify-content:center}
+.wide-frame{position:relative;width:100vw;flex:none;line-height:0;
+  box-shadow:0 0 0 1px rgba(212,175,55,.45),0 18px 60px rgba(0,0,0,.55)}
+.wide-img{display:block;width:100vw;height:auto}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.hot:focus-visible{outline:3px solid #ffe9b8;outline-offset:-3px;border-radius:999px}
+.hot-brand{left:5%;top:0;width:19%;height:9%}
+.hot-home{left:67.5%;top:1%;width:5%;height:7%}
+.hot-books{left:73.5%;top:1%;width:5%;height:7%}
+.hot-categories{left:79.5%;top:1%;width:8.5%;height:7%}
+.hot-about{left:88.8%;top:1%;width:5%;height:7%}
+.hot-cart{left:94.3%;top:1%;width:4.5%;height:7%}
+.card-1{left:11.5%;top:40.5%;width:16.1%;height:40%}
+.card-2{left:32.5%;top:40.5%;width:15.4%;height:40%}
+.card-3{left:51.8%;top:40.5%;width:15.3%;height:40%}
+.card-4{left:72%;top:40.5%;width:15.4%;height:40%}
+.dl-1{left:14.9%;top:81.5%;width:9.3%;height:5.2%}
+.dl-2{left:35.9%;top:81.5%;width:8.3%;height:5.2%}
+.dl-3{left:55.2%;top:81.5%;width:8.3%;height:5.2%}
+.dl-4{left:75.4%;top:81.5%;width:8.6%;height:5.2%}
+.hot-shop{left:41.5%;top:90.8%;width:16.8%;height:5.2%}

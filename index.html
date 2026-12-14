@@ -7,7 +7,7 @@
 <meta name="description" content="Welcome to Avilton ACCC. Luxury digital books, instant download, read anywhere.">
 <meta name="theme-color" content="#123524">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e4634'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d4af37' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="storefront.jpg" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js" defer></script>
 <script src="app.js" defer></script>
@@ -15,73 +15,28 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
 </head>
-<body class="home" data-page="home">
-<header class="home-header">
-  <a class="home-brand" href="index.html">Avilton ACCC</a>
-  <nav class="home-nav" aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a><span aria-hidden="true">•</span>
-    <a href="books.html">Books</a><span aria-hidden="true">•</span>
-    <a href="books.html#shop">Categories</a><span aria-hidden="true">•</span>
-    <a href="about.html">About</a><span aria-hidden="true">•</span>
-    <button class="home-cart" type="button" data-open-cart aria-haspopup="dialog">Cart <span class="cart-count" data-cart-count aria-label="items in cart">0</span></button>
-  </nav>
-</header>
-
-<main class="home-main">
-  <section class="home-title" aria-label="Welcome to Avilton ACCC">
-    <h1>Avilton ACCC</h1>
-    <p class="home-sub">• Luxury Digital Books •</p>
-    <p class="home-tag">Instant Download, Read Anywhere</p>
-  </section>
-
-  <section class="home-cards" aria-label="Featured digital books">
-    <article class="glass-card">
-      <span class="glass-sample">Sample</span>
-      <a class="glass-cover cover-emerald" href="product.html?id=the-golden-codex" aria-label="View The Golden Codex">
-        <span class="glass-cover-title">The<br>Golden<br>Codex</span>
-      </a>
-      <h2>The Golden Codex</h2>
-      <p class="glass-meta">Historical Mystery • 320 Pages</p>
-      <p class="glass-price">€24.99</p>
-      <a class="btn-gold" href="product.html?id=the-golden-codex">Download Now</a>
-    </article>
-
-    <article class="glass-card">
-      <span class="glass-sample">Sample</span>
-      <a class="glass-cover cover-navy cover-stars" href="product.html?id=nocturne-and-light" aria-label="View Nocturne and Light">
-        <span class="glass-cover-title">Nocturne<br>&amp; Light</span>
-      </a>
-      <h2>Nocturne &amp; Light</h2>
-      <p class="glass-meta">Philosophy • 210 Pages</p>
-      <p class="glass-price">€19.99</p>
-      <a class="btn-gold" href="product.html?id=nocturne-and-light">Download Now</a>
-    </article>
-
-    <article class="glass-card">
-      <span class="glass-sample">Sample</span>
-      <a class="glass-cover cover-sage cover-leaves" href="product.html?id=verdant-principles" aria-label="View Verdant Principles">
-        <span class="glass-cover-title">Verdant<br>Principles</span>
-      </a>
-      <h2>Verdant Principles</h2>
-      <p class="glass-meta">Science &amp; Nature • 278 Pages</p>
-      <p class="glass-price">€22.99</p>
-      <a class="btn-gold" href="product.html?id=verdant-principles">Download Now</a>
-    </article>
-
-    <article class="glass-card">
-      <span class="glass-sample">Sample</span>
-      <a class="glass-cover cover-deco" href="product.html?id=modern-elegance" aria-label="View Modern Elegance">
-        <span class="glass-cover-title">Modern<br>Elegance</span>
-      </a>
-      <h2>Modern Elegance</h2>
-      <p class="glass-meta">Design &amp; Culture • 356 Pages</p>
-      <p class="glass-price">€26.99</p>
-      <a class="btn-gold" href="product.html?id=modern-elegance">Download Now</a>
-    </article>
-  </section>
-
-  <div class="home-shop">
-    <a class="btn-gold btn-shop" href="books.html">Shop Now</a>
+<body class="home wide-home" data-page="home">
+<main class="wide-stage" aria-label="Avilton ACCC — Luxury Digital Books. Instant Download, Read Anywhere.">
+  <div class="wide-frame">
+    <img class="wide-img" src="storefront.jpg" width="2048" height="865" fetchpriority="high"
+      alt="Avilton ACCC Parisian library storefront with four featured digital books: The Golden Codex, Nocturne and Light, Verdant Principles, and Modern Elegance.">
+    <nav class="wide-links" aria-label="Main">
+      <a class="hot hot-brand" href="index.html" aria-label="Avilton ACCC home"></a>
+      <a class="hot hot-home" href="index.html" aria-label="Home"></a>
+      <a class="hot hot-books" href="books.html" aria-label="Books"></a>
+      <a class="hot hot-categories" href="books.html#shop" aria-label="Categories"></a>
+      <a class="hot hot-about" href="about.html" aria-label="About"></a>
+      <button class="hot hot-cart" type="button" data-open-cart aria-haspopup="dialog" aria-label="Open cart"></button>
+    </nav>
+    <a class="hot card-1" href="product.html?id=the-golden-codex" aria-label="View The Golden Codex, Historical Mystery, 320 pages, 24.99 euros"></a>
+    <a class="hot card-2" href="product.html?id=nocturne-and-light" aria-label="View Nocturne and Light, Philosophy, 210 pages, 19.99 euros"></a>
+    <a class="hot card-3" href="product.html?id=verdant-principles" aria-label="View Verdant Principles, Science and Nature, 278 pages, 22.99 euros"></a>
+    <a class="hot card-4" href="product.html?id=modern-elegance" aria-label="View Modern Elegance, Design and Culture, 356 pages, 26.99 euros"></a>
+    <a class="hot dl-1" href="product.html?id=the-golden-codex" aria-label="Download The Golden Codex now"></a>
+    <a class="hot dl-2" href="product.html?id=nocturne-and-light" aria-label="Download Nocturne and Light now"></a>
+    <a class="hot dl-3" href="product.html?id=verdant-principles" aria-label="Download Verdant Principles now"></a>
+    <a class="hot dl-4" href="product.html?id=modern-elegance" aria-label="Download Modern Elegance now"></a>
+    <a class="hot hot-shop" href="books.html" aria-label="Shop now"></a>
   </div>
 </main>
 
