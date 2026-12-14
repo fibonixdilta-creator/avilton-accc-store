@@ -9,19 +9,95 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e4634'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d4af37' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="register.js" defer></script>
 </head>
-<body class="home">
-<main class="hero" aria-label="Welcome to Avilton ACCC">
-  <h1 class="visually-hidden">Avilton ACCC — Luxury Digital Books</h1>
-  <img class="hero-img" src="hero.webp" width="1920" height="1280"
-       alt="Welcome to Avilton ACCC — Luxury Digital Books. A Parisian salon with royal green and bordeaux walls, gold ornament, green velvet chairs, small trees, and an Italian leather floor."
-       fetchpriority="high" decoding="async">
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="books.html">Explore the Books</a>
+<body class="home" data-page="home">
+<header class="home-header">
+  <a class="home-brand" href="index.html">Avilton ACCC</a>
+  <nav class="home-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a><span aria-hidden="true">•</span>
+    <a href="books.html">Books</a><span aria-hidden="true">•</span>
+    <a href="books.html#shop">Categories</a><span aria-hidden="true">•</span>
+    <a href="about.html">About</a><span aria-hidden="true">•</span>
+    <button class="home-cart" type="button" data-open-cart aria-haspopup="dialog">Cart <span class="cart-count" data-cart-count aria-label="items in cart">0</span></button>
+  </nav>
+</header>
+
+<main class="home-main">
+  <section class="home-title" aria-label="Welcome to Avilton ACCC">
+    <h1>Avilton ACCC</h1>
+    <p class="home-sub">• Luxury Digital Books •</p>
+    <p class="home-tag">Instant Download, Read Anywhere</p>
+  </section>
+
+  <section class="home-cards" aria-label="Featured digital books">
+    <article class="glass-card">
+      <span class="glass-sample">Sample</span>
+      <a class="glass-cover cover-emerald" href="product.html?id=the-golden-codex" aria-label="View The Golden Codex">
+        <span class="glass-cover-title">The<br>Golden<br>Codex</span>
+      </a>
+      <h2>The Golden Codex</h2>
+      <p class="glass-meta">Historical Mystery • 320 Pages</p>
+      <p class="glass-price">€24.99</p>
+      <a class="btn-gold" href="product.html?id=the-golden-codex">Download Now</a>
+    </article>
+
+    <article class="glass-card">
+      <span class="glass-sample">Sample</span>
+      <a class="glass-cover cover-navy cover-stars" href="product.html?id=nocturne-and-light" aria-label="View Nocturne and Light">
+        <span class="glass-cover-title">Nocturne<br>&amp; Light</span>
+      </a>
+      <h2>Nocturne &amp; Light</h2>
+      <p class="glass-meta">Philosophy • 210 Pages</p>
+      <p class="glass-price">€19.99</p>
+      <a class="btn-gold" href="product.html?id=nocturne-and-light">Download Now</a>
+    </article>
+
+    <article class="glass-card">
+      <span class="glass-sample">Sample</span>
+      <a class="glass-cover cover-sage cover-leaves" href="product.html?id=verdant-principles" aria-label="View Verdant Principles">
+        <span class="glass-cover-title">Verdant<br>Principles</span>
+      </a>
+      <h2>Verdant Principles</h2>
+      <p class="glass-meta">Science &amp; Nature • 278 Pages</p>
+      <p class="glass-price">€22.99</p>
+      <a class="btn-gold" href="product.html?id=verdant-principles">Download Now</a>
+    </article>
+
+    <article class="glass-card">
+      <span class="glass-sample">Sample</span>
+      <a class="glass-cover cover-deco" href="product.html?id=modern-elegance" aria-label="View Modern Elegance">
+        <span class="glass-cover-title">Modern<br>Elegance</span>
+      </a>
+      <h2>Modern Elegance</h2>
+      <p class="glass-meta">Design &amp; Culture • 356 Pages</p>
+      <p class="glass-price">€26.99</p>
+      <a class="btn-gold" href="product.html?id=modern-elegance">Download Now</a>
+    </article>
+  </section>
+
+  <div class="home-shop">
+    <a class="btn-gold btn-shop" href="books.html">Shop Now</a>
   </div>
 </main>
+
+<div class="cart-overlay" data-cart-overlay hidden></div>
+<aside class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="cart-head">
+    <h2 id="cart-title">Your Cart</h2>
+    <button class="icon-button" type="button" data-close-cart aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-items" data-cart-items></div>
+  <p class="cart-empty" data-cart-empty>Your cart is empty.</p>
+  <div class="cart-foot">
+    <p class="cart-total"><span>Total</span><strong data-cart-total>€0.00</strong></p>
+    <button class="btn btn-buy" type="button" data-checkout disabled>Pay with PayPal</button>
+    <p class="cart-note" data-checkout-note></p>
+  </div>
+</aside>
 </body>
 </html>

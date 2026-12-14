@@ -4,6 +4,6 @@
 // No secrets belong in this file: it is public code.
 window.AVILTON_CONFIG = Object.freeze({
   paypalMeHandle: "",
-  currency: "USD",
+  currency: "EUR",
   storeName: "Avilton ACCC",
 });

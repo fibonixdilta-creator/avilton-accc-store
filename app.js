@@ -17,7 +17,7 @@ let cart = []; // array of product ids, each at most once (digital books)
 
 const $ = (selector) => document.querySelector(selector);
 const money = (value) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(value);
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -42,6 +42,7 @@ function validateProduct(raw) {
   const description = cleanText(raw.description, 600);
   const format = cleanText(raw.format, 40);
   const language = cleanText(raw.language, 40);
+  const category = cleanText(raw.category, 60) || "Digital Book";
   const theme = THEMES.has(raw.theme) ? raw.theme : "emerald";
   const price = raw.price;
   const pages = raw.pages;
@@ -49,7 +50,7 @@ function validateProduct(raw) {
   if (typeof price !== "number" || !Number.isFinite(price) || price <= 0 || price > 10000) return null;
   if (!Number.isInteger(pages) || pages <= 0 || pages > 100000) return null;
   return Object.freeze({
-    id, title, author, description, format, language, theme, pages,
+    id, title, author, category, description, format, language, theme, pages,
     price: Math.round(price * 100) / 100,
     sample: raw.sample === true,
   });
@@ -124,7 +125,7 @@ function paypalUrl() {
   if (!HANDLE_PATTERN.test(handle)) return null;
   const total = cartTotal();
   if (!(total > 0)) return null;
-  const url = new URL("https://paypal.me/" + encodeURIComponent(handle) + "/" + total.toFixed(2) + "USD");
+  const url = new URL("https://paypal.me/" + encodeURIComponent(handle) + "/" + total.toFixed(2) + "EUR");
   if (url.protocol !== "https:" || url.hostname !== "paypal.me") return null;
   return url.href;
 }
@@ -157,7 +158,7 @@ function productCard(product) {
 
   if (product.sample) card.append(el("span", "sample-badge", "Sample"));
   card.append(el("h3", "card-title", product.title));
-  card.append(el("p", "card-meta", product.format + " · " + product.pages + " pages · " + product.language));
+  card.append(el("p", "card-meta", product.category + " · " + product.pages + " Pages"));
   card.append(el("p", "card-desc", product.description));
   card.append(el("p", "card-price", money(product.price)));
 
@@ -212,6 +213,7 @@ function renderProduct() {
 
   const facts = el("ul", "detail-facts");
   for (const [label, value] of [
+    ["Category", product.category],
     ["Format", product.format],
     ["Pages", String(product.pages)],
     ["Language", product.language],
