@@ -105,7 +105,7 @@ byId("file-book-layout").addEventListener("change", async (e) => {
   try {
     rendered = window.AviltonEngine.render(r.text, {
       title: "The Golden Codex", category: "Historical Mystery", price: 24.99, pages: 320,
-      slots: { books: "The Golden Codex — €24.99" },
+      slots: { books: "The Golden Codex — $24.99" },
       books: [{ title: "The Golden Codex", price: 24.99 }],
     });
   } catch { rendered = "(تعذّرت المعاينة · preview failed)"; }
@@ -143,7 +143,7 @@ byId("product-form").addEventListener("submit", (e) => {
   const card = el("div", null, "draft-card");
   card.append(el("h3", title),
     el("div", (category || "—") + (pages ? " · " + pages + " Pages" : "")),
-    el("div", "€" + price.toFixed(2)), el("p", description));
+    el("div", "$" + price.toFixed(2)), el("p", description));
   ok(box, "مسودة كتاب جاهزة — الحفظ على الخادم ينتظر الأسرار");
   byId("preview-books").replaceChildren(el("p", "معاينة مسودة كتاب · Book draft preview:"), card);
   setState("sec-books", "books", "مسودة كتاب · Book draft");
@@ -154,7 +154,7 @@ async function renderProducts() {
     const res = await fetch("products.json", { cache: "no-cache" });
     const data = await res.json();
     const items = (data.products || []).slice(0, 50).map((p) =>
-      el("li", p.title + " — €" + Number(p.price).toFixed(2) + (p.sample ? " (Sample)" : "")));
+      el("li", p.title + " — $" + Number(p.price).toFixed(2) + (p.sample ? " (Sample)" : "")));
     ul.replaceChildren(...(items.length ? items : [el("li", "لا كتب · No books")]));
   } catch { ul.replaceChildren(el("li", "تعذّر تحميل products.json")); }
 }
@@ -247,7 +247,7 @@ function drawStorefront(ctx, W, H, books) {
     ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#f3e7c8";
     ctx.fillText(String(b.category || "") + " • " + String(b.pages || "") + " Pages", x + cw / 2, y + 220);
     ctx.font = "bold 26px Georgia, serif"; ctx.fillStyle = "#fff6dd";
-    ctx.fillText("€" + Number(b.price || 0).toFixed(2), x + cw / 2, y + 252);
+    ctx.fillText("$" + Number(b.price || 0).toFixed(2), x + cw / 2, y + 252);
     goldButton(ctx, x + cw / 2, y + 272, 190, 34, "Download Now", 19);
   });
   goldButton(ctx, W / 2, H - 34, 330, 42, "Shop Now", 25);

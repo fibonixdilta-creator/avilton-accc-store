@@ -45,7 +45,7 @@ function lookup(data, path) {
 function format(value, kind) {
   if (kind === "money") {
     const n = Number(value);
-    return Number.isFinite(n) ? "€" + n.toFixed(2) : "";
+    return Number.isFinite(n) ? "$" + n.toFixed(2) : "";
   }
   if (kind === "raw") return String(value ?? ""); // trusted templates only
   return escapeHtml(value);
