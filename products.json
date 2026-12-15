@@ -1,1 +1,75 @@
-{"currency": "USD", "products": [{"author": "Avilton ACCC", "category": "Historical Mystery", "description": "A lost manuscript, a Parisian archive, and a code written in gold leaf that someone will kill to keep unread.", "format": "PDF + ePub", "id": "the-golden-codex", "language": "English", "pages": 320, "price": 24.99, "sample": true, "theme": "emerald", "title": "The Golden Codex", "cover": "book-golden-codex.webp"}, {"author": "Avilton ACCC", "category": "Philosophy", "description": "Night thoughts on attention, wonder, and the small lights by which a life finds its way.", "format": "PDF + ePub", "id": "nocturne-and-light", "language": "English", "pages": 210, "price": 19.99, "sample": true, "theme": "navy", "title": "Nocturne & Light", "cover": "book-nocturne-light.webp"}, {"author": "Avilton ACCC", "category": "Science & Nature", "description": "What forests know about patience, networks, and growing strong without growing loud.", "format": "PDF + ePub", "id": "verdant-principles", "language": "English", "pages": 278, "price": 22.99, "sample": true, "theme": "sage", "title": "Verdant Principles", "cover": "book-verdant-principles.webp"}, {"author": "Avilton ACCC", "category": "Design & Culture", "description": "Art deco lines, Parisian rooms, and the discipline of beauty in everyday things.", "format": "PDF + ePub", "id": "modern-elegance", "language": "English", "pages": 356, "price": 26.99, "sample": true, "theme": "gold", "title": "Modern Elegance", "cover": "book-modern-elegance.webp"}]}
+{
+  "currency": "USD",
+  "products": [
+    {
+      "id": "make-money-with-ai",
+      "title": "MAKE MONEY WITH AI",
+      "author": "Avilton ACCC",
+      "category": "AI & Income",
+      "description": "Turn AI tools into clear services, offers and income systems — step by step, with templates and a 30-day plan.",
+      "format": "PDF",
+      "language": "English",
+      "pages": 31,
+      "price": 22,
+      "sample": false,
+      "theme": "emerald",
+      "cover": "book-make-money-with-ai-v32.webp"
+    },
+    {
+      "id": "content-that-sells-forever",
+      "title": "CONTENT THAT SELLS FOREVER",
+      "author": "Avilton ACCC",
+      "category": "Evergreen Content",
+      "description": "Create content once that keeps bringing visitors, leads and sales for months — with keyword maps and a 90-day system.",
+      "format": "PDF",
+      "language": "English",
+      "pages": 29,
+      "price": 22,
+      "sample": false,
+      "theme": "emerald",
+      "cover": "book-content-that-sells-forever-v32.webp"
+    },
+    {
+      "id": "build-digital-assets",
+      "title": "BUILD DIGITAL ASSETS",
+      "author": "Avilton ACCC",
+      "category": "Digital Assets",
+      "description": "Build websites, stores, channels and lists that grow in value — with valuation maths, checklists and a 12-month plan.",
+      "format": "PDF",
+      "language": "English",
+      "pages": 28,
+      "price": 22,
+      "sample": false,
+      "theme": "emerald",
+      "cover": "book-build-digital-assets-v32.webp"
+    },
+    {
+      "id": "learn-marketing-sell-more",
+      "title": "LEARN MARKETING & SELL MORE",
+      "author": "Avilton ACCC",
+      "category": "Marketing",
+      "description": "Learn offers, funnels, ads and email that turn visitors into customers — with formulas, budgets and a 30-day launch plan.",
+      "format": "PDF",
+      "language": "English",
+      "pages": 29,
+      "price": 22,
+      "sample": false,
+      "theme": "emerald",
+      "cover": "book-learn-marketing-sell-more-v32.webp"
+    },
+    {
+      "id": "create-fashion-that-turns-heads",
+      "title": "CREATE FASHION THAT TURNS HEADS",
+      "author": "Avilton ACCC",
+      "category": "Fashion & Sewing",
+      "description": "Sew the puffy embroidered sweater and black wide jeans step by step — patterns, thread types, embroidery, chains and French sizes.",
+      "format": "PDF",
+      "language": "English",
+      "pages": 41,
+      "price": 22,
+      "sample": false,
+      "theme": "emerald",
+      "cover": "book-create-fashion-that-turns-heads-v32.webp"
+    }
+  ]
+}

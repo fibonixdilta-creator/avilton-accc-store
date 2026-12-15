@@ -1,15 +1,14 @@
 "use strict";
-/* Avilton ACCC service worker v31.
+/* Avilton ACCC service worker v32.
    On activation it deletes EVERY old cache, claims clients immediately,
    and always fetches HTML/JS/CSS/JSON fresh from the network (cache only
    as offline fallback) so updates reach phones instantly. */
-const CACHE = "avilton-v31";
+const CACHE = "avilton-v32";
 const ASSETS = [
   "./", "./index.html", "./books.html", "./product.html", "./about.html", "./404.html",
-  "./styles-v31.css", "./app-v31.js", "./config-v31.js", "./register-v31.js",
+  "./styles-v32.css", "./app-v32.js", "./config-v32.js", "./register-v32.js",
   "./products.json", "./hall-luxury-v15.webp",
-  "./book-golden-codex.webp", "./book-nocturne-light.webp",
-  "./book-verdant-principles.webp", "./book-modern-elegance.webp", "./manifest.webmanifest",
+  "./book-make-money-with-ai-v32.webp", "./book-content-that-sells-forever-v32.webp", "./book-build-digital-assets-v32.webp", "./book-learn-marketing-sell-more-v32.webp", "./book-create-fashion-that-turns-heads-v32.webp", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png",
   "./admin.html", "./admin.css", "./admin.js", "./engine.js"
 ];

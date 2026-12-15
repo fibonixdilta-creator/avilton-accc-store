@@ -104,9 +104,9 @@ byId("file-book-layout").addEventListener("change", async (e) => {
   let rendered = "";
   try {
     rendered = window.AviltonEngine.render(r.text, {
-      title: "The Golden Codex", category: "Historical Mystery", price: 24.99, pages: 320,
-      slots: { books: "The Golden Codex — $24.99" },
-      books: [{ title: "The Golden Codex", price: 24.99 }],
+      title: "MAKE MONEY WITH AI", category: "AI & Income", price: 22, pages: 31,
+      slots: { books: "MAKE MONEY WITH AI — $22.00" },
+      books: [{ title: "MAKE MONEY WITH AI", price: 22 }],
     });
   } catch { rendered = "(تعذّرت المعاينة · preview failed)"; }
   preview.replaceChildren(
