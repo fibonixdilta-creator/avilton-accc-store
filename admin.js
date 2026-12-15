@@ -221,7 +221,7 @@ function drawStorefront(ctx, W, H, books) {
   ctx.fillStyle = "#fff3d6"; ctx.font = "42px Georgia, serif"; ctx.textAlign = "left";
   ctx.fillText("Avilton ACCC", 88, 46);
   ctx.font = "22px Georgia, serif"; ctx.textAlign = "right"; ctx.fillStyle = "#ffe9b8";
-  ctx.fillText("Home  •  Books  •  Categories  •  About  •  Cart", W - 88, 42);
+  ctx.fillText("Home  •  Books  •  About  •  Cart", W - 88, 42);
   // centre title
   ctx.textAlign = "center"; ctx.fillStyle = "#fff6dd";
   ctx.font = "40px Georgia, serif"; ctx.fillText("Avilton ACCC", W / 2, 190);
@@ -250,7 +250,7 @@ function drawStorefront(ctx, W, H, books) {
     ctx.fillText("$" + Number(b.price || 0).toFixed(2), x + cw / 2, y + 252);
     goldButton(ctx, x + cw / 2, y + 272, 190, 34, "Download Now", 19);
   });
-  goldButton(ctx, W / 2, H - 34, 330, 42, "Shop Now", 25);
+  goldButton(ctx, W / 2, H - 34, 330, 42, "How to Buy", 25);
 }
 function goldButton(ctx, cx, cy, w, h, label, fontSize) {
   const g = ctx.createLinearGradient(0, cy - h / 2, 0, cy + h / 2);
