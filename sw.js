@@ -1,12 +1,12 @@
 "use strict";
-/* Avilton ACCC service worker v38.
+/* Avilton ACCC service worker v39.
    On activation it deletes EVERY old cache, claims clients immediately,
    and always fetches HTML/JS/CSS/JSON fresh from the network (cache only
    as offline fallback) so updates reach phones instantly. */
-const CACHE = "avilton-v38";
+const CACHE = "avilton-v39";
 const ASSETS = [
   "./", "./index.html", "./books.html", "./product.html", "./about.html", "./404.html",
-  "./styles-v38.css", "./app-v38.js", "./config-v38.js", "./register-v38.js",
+  "./styles-v39.css", "./app-v39.js", "./config-v39.js", "./register-v39.js",
   "./products.json", "./hall-luxury-v15.webp",
   "./book-make-money-with-ai-v32.webp", "./book-content-that-sells-forever-v32.webp", "./book-build-digital-assets-v32.webp", "./book-learn-marketing-sell-more-v32.webp", "./book-create-fashion-that-turns-heads-v32.webp", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png",
@@ -16,7 +16,7 @@ const ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then((cache) => Promise.allSettled(ASSETS.map((u) => cache.add(new Request(u, { cache: "reload" })))))
       .then(() => self.skipWaiting())
   );
 });
