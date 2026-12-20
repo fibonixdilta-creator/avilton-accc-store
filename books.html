@@ -27,9 +27,6 @@
   </a>
   <nav class="site-nav" aria-label="Main">
     <a href="index.html">Home</a>
-    <button class="cart-button" type="button" data-open-cart aria-haspopup="dialog">
-      Cart <span class="cart-count" data-cart-count aria-label="items in cart">0</span>
-    </button>
   </nav>
 </header>
 
@@ -49,21 +46,7 @@
   <p class="footer-small">Secure checkout by card or Google Pay in US dollars.</p>
 </footer>
 
-<div class="cart-overlay" data-cart-overlay hidden></div>
-<aside class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
-  <div class="cart-head">
-    <h2 id="cart-title">Your Cart</h2>
-    <button class="icon-button" type="button" data-close-cart aria-label="Close cart">×</button>
-  </div>
-  <div class="cart-items" data-cart-items></div>
-  <p class="cart-empty" data-cart-empty>Your cart is empty.</p>
-  <div class="cart-foot">
-    <p class="cart-total"><span>Total</span><strong data-cart-total>$0.00</strong></p>
-    <p class="cart-note" data-checkout-note></p>
-  </div>
-</aside>
-
-<noscript><p class="noscript">This shop needs JavaScript to show the books and cart.</p></noscript>
+<noscript><p class="noscript">This shop needs JavaScript to show the books.</p></noscript>
 <p class="toast" data-toast role="status" aria-live="polite" hidden></p>
 </body>
 </html>
