@@ -862,3 +862,4 @@ body[data-page="product"] .status a{color:#F3DC8E;text-decoration:underline;
 .pc-stage .stage-sub{color:#b7d3c0}
 .pc-stage .stage-tag{color:#e8dcc3}
 .pc-stage .stage-welcome{color:#cfe3d4}
+.pc-stage .stage-cards{transform:translateY(-6px)}
