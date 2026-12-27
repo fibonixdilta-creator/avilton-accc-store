@@ -196,7 +196,7 @@ function payByCardLink(p,cls,label){
   a.setAttribute("data-pay-by-card",p.id);
   a.setAttribute("aria-label","Pay by card for "+p.title+" — secure checkout by Whop");
   a.addEventListener("click",()=>{ if(url)
-    toast("Opening secure card payment — your book is emailed after payment"); });
+    toast("Opening secure payment — after payment, get your book by email or download it from your unlocked library"); });
   return a;
 }
 /* Google Pay via the same Whop checkout (Whop shows Google Pay there). */
@@ -212,7 +212,7 @@ function googlePayLink(p,cls){
   a.setAttribute("data-google-pay",p.id);
   a.setAttribute("aria-label","Pay with Google Pay for "+p.title+" — secure checkout by Whop");
   a.addEventListener("click",()=>{ if(url)
-    toast("Opening Google Pay — your book is emailed after payment"); });
+    toast("Opening Google Pay — after payment, get your book by email or download it from your unlocked library"); });
   return a;
 }
 
@@ -322,7 +322,7 @@ function renderCart(){
   if(total) total.textContent = money(cartTotal());
   if(note && cart.size) note.textContent =
     "Pay securely by card or Google Pay with the buttons on each book. " +
-    "Your book is emailed to you after payment.";
+    "After payment, choose: receive your book by email or download it from your unlocked library.";
   if(note && !cart.size) note.textContent="";
 }
 
@@ -362,7 +362,7 @@ function detailNode(p){
   const facts=el("ul","detail-facts");
   for(const [k,v] of [["Category",p.category],["Format",p.format],
       ["Pages",String(p.pages)],["Language",p.language],
-      ["Delivery","Instant download by email after payment"]]){
+      ["Delivery","Email delivery or unlocked library download"]]){
     const li=el("li"); li.append(el("strong","",k+": "),document.createTextNode(v));
     facts.append(li);
   }
@@ -373,7 +373,7 @@ function detailNode(p){
     googlePayLink(p,"btn btn-gpay leather-gpay"));
   info.append(actions);
   info.append(el("p","leather-note",
-    "Secure payment by Whop · Card & Google Pay · Delivered by email"));
+    "Secure payment by Whop · Card & Google Pay · Email or library download"));
   wrap.append(coverWrap,info); return wrap;
 }
 function openProduct(id){
@@ -438,9 +438,9 @@ const INFO = {
   how:{eyebrow:"Store Guide",title:"How to Buy",body:[
     "1 — Choose your book on the home page and tap Download Now to open it.",
     "2 — Tap the green Pay by Card button, or Google Pay, and complete the secure Whop checkout.",
-    "3 — Your book is sent to your email right after payment. That is all — happy reading!"]},
+    "3 — After payment, choose either option: receive your book by email, or open your unlocked library and download it from the site."]},
   delivery:{eyebrow:"Store Guide",title:"Delivery",body:[
-    "Delivery is instant and digital: after payment confirmation, your book arrives by email as PDF.",
+    "Delivery is digital. After payment confirmation, you have two options: receive your PDF by email, or open your unlocked library on the site and download it there.",
     "Read it on your phone, tablet, computer or e-reader, anywhere in the world.",
     "Nothing arrived? Check your spam folder, then contact us and we will resend it right away."]},
   help:{eyebrow:"Store Guide",title:"Help",mail:true,body:[
@@ -450,7 +450,7 @@ const INFO = {
     "Questions about a book, your order, or delivery? Write to us — a real person from Avilton ACCC will answer.",
     "We reply within 24 hours on working days. Please include the email you used at checkout so we can find your order quickly."]},
   faq:{eyebrow:"Good To Know",title:"FAQ",body:[
-    "How do I receive my book? After your card payment is confirmed, your book is sent to your email — instant download, read anywhere.",
+    "How do I receive my book? After payment is confirmed, choose email delivery or download from your unlocked library on the site.",
     "Which formats? Every book comes as PDF, readable on phone, tablet, computer and e-readers.",
     "How do I pay? Securely by card or Google Pay through Whop, in US dollars ($). You never share card details with us.",
     "I paid but nothing arrived — check your spam folder first, then contact us and we will resend your book right away."]},
@@ -463,7 +463,7 @@ const INFO = {
     "Payments are processed by Whop; we never see or store your card details. We never sell your personal data.",
     "Want your details deleted? Email us and we will remove them, keeping only what tax law obliges us to retain."]},
   terms:{eyebrow:"The Fine Print, Briefly",title:"Terms",body:[
-    "Avilton ACCC sells digital books (PDF) delivered by email after card payment confirmation. Prices are shown in US dollars ($).",
+    "Avilton ACCC sells digital books (PDF). After payment confirmation, delivery is by email or unlocked library download. Prices are shown in US dollars ($).",
     "Each purchase is a personal licence for your own reading. Please do not copy, share, resell or redistribute the files.",
     "By completing checkout you agree to these terms and to instant digital delivery. If anything goes wrong with delivery, our Refund Policy applies."]}
 };
