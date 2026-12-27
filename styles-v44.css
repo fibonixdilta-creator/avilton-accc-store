@@ -854,3 +854,11 @@ body[data-page="product"] .status a{color:#F3DC8E;text-decoration:underline;
 /* v44.3: About/Books header frame and welcome text slightly up */
 .pc-stage .topbar{transform:translateY(-8px)}
 .pc-stage .stage-title{transform:translateY(-24px)}
+
+/* v44.4: uncover big AVILTON ACCC title from header frame */
+.pc-stage .stage-title{transform:translateY(-4px)}
+
+/* v44.5: smart rational welcome text, natural colours */
+.pc-stage .stage-sub{color:#b7d3c0}
+.pc-stage .stage-tag{color:#e8dcc3}
+.pc-stage .stage-welcome{color:#cfe3d4}
