@@ -850,3 +850,7 @@ body[data-page="product"] .status a{color:#F3DC8E;text-decoration:underline;
 /* v44.2: welcome/title slightly up; books slightly larger, precise fit */
 .pc-stage .stage-title{transform:translateY(-14px)}
 .pc-stage .stage-cards{grid-template-columns:repeat(5,294px);gap:10px;transform:translateY(-18px)}
+
+/* v44.3: About/Books header frame and welcome text slightly up */
+.pc-stage .topbar{transform:translateY(-8px)}
+.pc-stage .stage-title{transform:translateY(-24px)}
