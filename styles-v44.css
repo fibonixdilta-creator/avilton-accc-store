@@ -843,3 +843,6 @@ body[data-page="product"] .status{position:relative;z-index:5;text-align:center;
   padding:2.2rem 1rem 0;font-size:1.15rem}
 body[data-page="product"] .status a{color:#F3DC8E;text-decoration:underline;
   text-underline-offset:4px}
+
+/* v44.1: books moved slightly up, exact card sizes preserved */
+.pc-stage .stage-cards{transform:translateY(-14px)}
