@@ -220,7 +220,7 @@ function googlePayLink(p,cls){
 function coverNode(p){
   const img=document.createElement("img");
   img.className="cover-img"; img.src=p.cover||"hall-luxury-v15.webp"; img.alt=p.title+" — 3D hardcover";
-  img.loading="eager"; img.decoding="sync";
+  img.loading="eager"; img.decoding="async"; img.fetchPriority="high";
   return img;
 }
 function productCard(p){
@@ -345,7 +345,7 @@ function detailNode(p){
   coverImg.className="book-cover-main";
   coverImg.src=p.cover||"hall-luxury-v15.webp";
   coverImg.alt=p.title+" — book cover";
-  coverImg.loading="eager"; coverImg.decoding="sync";
+  coverImg.loading="eager"; coverImg.decoding="async"; coverImg.fetchPriority="high";
   coverFrame.append(coverImg);
   coverWrap.append(coverFrame);
 
