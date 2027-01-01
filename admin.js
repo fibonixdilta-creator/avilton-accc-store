@@ -66,7 +66,7 @@ async function readTemplateFile(file, box) {
 /* ---- أ: store template / design (image or template code) ---- */
 byId("file-store-template").addEventListener("change", async (e) => {
   const box = byId("result-store-template"), preview = byId("preview-store-template");
-  const file = e.target.files[0]; if (!file) return;
+  const file = e.target.files[0]; if (!file || file.size === 0) return err(box, "ملف فارغ · Empty file");
   if (/\.(html?|css|txt)$/i.test(file.name)) {
     const r = await readTemplateFile(file, box); if (!r) return;
     show(box, analysisLines(file, r.analysis));
@@ -92,13 +92,14 @@ byId("file-store-template").addEventListener("change", async (e) => {
     preview.replaceChildren(el("p", "مسودة تصميم المتجر · Store design draft: " + file.name), img);
     setState("sec-template", "template", "مسودة تصميم · Design draft");
   };
+  reader.onerror = () => err(box, "تعذّرت قراءة الصورة · Image read failed");
   reader.readAsDataURL(file);
 });
 
 /* ---- ب: book layout template ---- */
 byId("file-book-layout").addEventListener("change", async (e) => {
   const box = byId("result-book-layout"), preview = byId("preview-book-layout");
-  const file = e.target.files[0]; if (!file) return;
+  const file = e.target.files[0]; if (!file || file.size === 0) return err(box, "ملف فارغ · Empty file");
   const r = await readTemplateFile(file, box); if (!r) return;
   show(box, analysisLines(file, r.analysis));
   let rendered = "";
@@ -118,7 +119,7 @@ byId("file-book-layout").addEventListener("change", async (e) => {
 /* ---- ج: digital books (file + product draft) ---- */
 byId("file-book").addEventListener("change", async (e) => {
   const box = byId("result-book");
-  const file = e.target.files[0]; if (!file) return;
+  const file = e.target.files[0]; if (!file || file.size === 0) return err(box, "ملف فارغ · Empty file");
   if (file.size > LIMITS.book) return err(box, "الملف أكبر من 50MB · File over 50MB");
   const b = await magic(file, 5);
   const tail = new TextDecoder().decode(await file.slice(Math.max(0, file.size - 2048)).arrayBuffer());
@@ -157,7 +158,9 @@ async function renderProducts() {
     const res = await fetch("products.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("products");
     const data = await res.json();
-    const items = (data.products || []).slice(0, 50).map((p) =>
+    const items = (Array.isArray(data.products) ? data.products : [])
+      .filter((p) => p && typeof p.title === "string" && Number.isFinite(Number(p.price)))
+      .slice(0, 50).map((p) =>
       el("li", p.title + " — $" + Number(p.price).toFixed(2) + (p.sample ? " (Sample)" : "")));
     ul.replaceChildren(...(items.length ? items : [el("li", "لا كتب · No books")]));
   } catch { ul.replaceChildren(el("li", "تعذّر تحميل products.json")); }
@@ -165,10 +168,10 @@ async function renderProducts() {
 renderProducts();
 
 /* ---- د: payment & connections (no secrets accepted) ---- */
-const SECRET_KEY_RE = /(secret|password|passwd|token|api[_-]?key|private|credential)/i;
+const SECRET_KEY_RE = /(secret|password|passwd|token|api[_-]?key|private|credential|auth|bearer|session|cookie|whop|supabase|service[_-]?role)/i;
 byId("file-payment").addEventListener("change", async (e) => {
   const box = byId("result-payment"), preview = byId("preview-payment");
-  const file = e.target.files[0]; if (!file) return;
+  const file = e.target.files[0]; if (!file || file.size === 0) return err(box, "ملف فارغ · Empty file");
   if (file.size > LIMITS.json) return err(box, "الملف أكبر من 64KB · Over 64KB");
   let data;
   try { data = JSON.parse(await file.text()); }
@@ -177,8 +180,8 @@ byId("file-payment").addEventListener("change", async (e) => {
     return err(box, "خاص كائن JSON · JSON object required");
   const keys = Object.keys(data).slice(0, 50);
   const secretKeys = [];
-  (function scan(v, path) { if (!v || typeof v !== "object") return;
-    for (const [k, val] of Object.entries(v)) { if (SECRET_KEY_RE.test(k)) secretKeys.push(path + k); scan(val, path + k + "."); } })(data, "");
+  (function scan(v, path, depth) { if (!v || typeof v !== "object" || depth > 8) return;
+    for (const [k, val] of Object.entries(v)) { if (SECRET_KEY_RE.test(k) || (typeof val === "string" && /^(sk-|whop_|sbp_|eyJ[A-Za-z0-9_-]{20,})/.test(val))) secretKeys.push(path + k); scan(val, path + k + ".", depth + 1); } })(data, "", 0);
   if (secretKeys.length)
     return err(box, "مرفوض: فيه مفاتيح سرية (" + secretKeys.join(", ") +
       ") — الأسرار تُضبط في الـWorker فقط · Secrets belong in the Worker only");
@@ -195,7 +198,8 @@ async function loadBooks() {
     const res = await fetch("products.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("products");
     const data = await res.json();
-    return (data.products || []).slice(0, 5);
+    return (Array.isArray(data.products) ? data.products : [])
+      .filter((p) => p && typeof p.title === "string").slice(0, 5);
   } catch { return []; }
 }
 function drawStorefront(ctx, W, H, books) {
@@ -222,14 +226,14 @@ function drawStorefront(ctx, W, H, books) {
   books.forEach((b, i) => {
     const x = xStart + i * (cw + gap);
     ctx.fillStyle = "#fdf6e0";
-    ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 20); ctx.fill();
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, cw, ch, 20); else ctx.rect(x, y, cw, ch); ctx.fill();
     ctx.strokeStyle = "rgba(185,151,91,.95)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = "#17452e"; ctx.font = "bold 21px Georgia, serif";
     wrapText(ctx, String(b.title || ""), x + cw / 2, y + 52, cw - 36, 27);
     ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#5d6b55";
     ctx.fillText(String(b.category || "") + " • " + String(b.pages || "") + " Pages • PDF", x + cw / 2, y + 196);
     ctx.fillStyle = "#17452e"; ctx.font = "bold 40px Georgia, serif";
-    ctx.fillText("$" + Number(b.price || 22).toFixed(0), x + cw / 2, y + 256);
+    ctx.fillText(Number.isFinite(Number(b.price)) ? "$" + Number(b.price).toFixed(0) : "—", x + cw / 2, y + 256);
     ctx.font = "bold 20px Arial, sans-serif";
     ctx.fillText("BUY NOW", x + cw / 2, y + 292);
   });
@@ -267,7 +271,7 @@ byId("btn-health").addEventListener("click", async () => {
   let status = null, detail = "";
   for (const path of ["/api/health", "/"]) {
     try {
-      const r = await fetch(WORKER_URL + path, { credentials: "omit" });
+      const r = await fetch(WORKER_URL + path, { credentials: "omit", signal: AbortSignal.timeout(8000) });
       status = r.status;
       detail = (await r.text()).slice(0, 300);
       if (r.ok || path === "/") break;

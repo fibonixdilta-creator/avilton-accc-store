@@ -46,7 +46,7 @@ function lookup(data, path) {
 function format(value, kind) {
   if (kind === "money") {
     const n = Number(value);
-    return Number.isFinite(n) ? "$" + n.toFixed(2) : "";
+    return Number.isFinite(n) && n >= 0 ? "$" + n.toFixed(2) : "";
   }
   return escapeHtml(value);
 }
@@ -65,7 +65,7 @@ function render(source, data = {}) {
     });
   out = out.replace(VAR_RE, (m, sigil, name, kind) => {
     if (sigil) return "";
-    if (name === "slot") return escapeHtml(lookup(data, "slots." + kind) ?? "");
+    if (name === "slot") return kind ? escapeHtml(lookup(data, "slots." + kind) ?? "") : "";
     return format(lookup(data, name), kind);
   });
   return out;
@@ -76,6 +76,7 @@ function render(source, data = {}) {
    for any book. Longest values first to avoid partial clobbering. */
 function templatize(design, product) {
   let out = String(design);
+  if (out.length > 200_000) throw new TypeError("template must be a string under 200KB");
   const entries = Object.entries(product || {})
     .filter(([, v]) => typeof v === "string" && v.length >= 3)
     .sort((a, b) => b[1].length - a[1].length);

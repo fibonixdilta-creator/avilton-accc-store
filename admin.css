@@ -8,10 +8,8 @@ body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-grad
 .top a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold)}
 .notice{margin:1rem;padding:.9rem 1rem;border:1px solid var(--gold);border-radius:12px;background:rgba(110,20,35,.35);line-height:1.7}
 main{padding:0 1rem 1rem;max-width:1200px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
 .card{background:rgba(247,240,220,.07);border:1px solid rgba(212,175,55,.55);border-radius:16px;padding:1rem;backdrop-filter:blur(4px)}
 .card h2{margin-top:0;color:var(--gold);font-size:1.15rem}
-.card.wide{margin-bottom:1rem}
 .slot{display:block;margin-top:.7rem;padding:1rem;border:2px dashed var(--gold);border-radius:12px;text-align:center;cursor:pointer;background:rgba(0,0,0,.2)}
 .slot:hover{background:rgba(212,175,55,.15)}
 .slot input{display:block;margin:.6rem auto 0;max-width:100%;color:var(--cream)}
@@ -28,7 +26,6 @@ form input,form textarea{width:100%;margin-top:.25rem;padding:.55rem;border-radi
 .draft-card h3{margin:.2rem 0;color:var(--gold)}
 .list{list-style:none;margin:0;padding:0;line-height:1.9}
 .list li{border-bottom:1px solid rgba(212,175,55,.3);padding:.35rem 0}
-.muted{opacity:.8}
 code{color:var(--gold)}
 footer{text-align:center;padding:1rem;opacity:.75}
 @media (max-width:480px){.top{padding:.8rem}.notice,main{margin-inline:.5rem;padding-inline:.5rem}}
