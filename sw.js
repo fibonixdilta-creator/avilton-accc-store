@@ -1,13 +1,13 @@
-/* Avilton ACCC v54 — smart offline cache.
+/* Avilton ACCC v55 — smart offline cache.
    HTML: network-first (newest version always wins online), cache fallback
    offline. Assets (css/js/webp/png/woff2/json): cache-first, versioned
    cache name; old caches deleted on activation. Whop never intercepted. */
-const CACHE="avilton-v54";
+const CACHE="avilton-v55";
 const CORE=["./","books.html","about.html","404.html","product.html",
 "100-screen-free-learning-activities-for-kids.html","the-90-day-digital-skill-plan.html",
 "the-30-day-ecommerce-sales-plan.html","from-practical-skill-to-side-business.html",
-"the-60-day-home-business-launch-plan.html","styles-v54.css","app-v54.js",
-"stage-salon-v54.webp","beach-top-v52.webp","products.json","manifest.webmanifest",
+"the-60-day-home-business-launch-plan.html","styles-v55.css","app-v55.js",
+"salon-top-v55.webp","beach-top-v52.webp","products.json","manifest.webmanifest",
 "icon-192.png","icon-512.png","cormorant.woff2","cormorant-italic.woff2","montserrat.woff2",
 "book-100-screen-free-learning-activities-for-kids-v44.webp",
 "book-the-90-day-digital-skill-plan-v44.webp",
