@@ -73,7 +73,7 @@ byId("file-store-template").addEventListener("change", async (e) => {
     let rendered = "";
     try {
       rendered = window.AviltonEngine.render(r.text, {
-        title: "Avilton ACCC", slots: { hero: "Luxury Digital Books", books: "" }, books: [],
+        title: "Avilton ACCC", slots: { hero: "Practical Digital Books", books: "" }, books: [],
       });
     } catch { rendered = "(تعذّرت المعاينة · preview failed)"; }
     preview.replaceChildren(
@@ -188,69 +188,46 @@ async function loadBooks() {
   try {
     const res = await fetch("products.json", { cache: "no-cache" });
     const data = await res.json();
-    return (data.products || []).slice(0, 4);
+    return (data.products || []).slice(0, 5);
   } catch { return []; }
 }
 function drawStorefront(ctx, W, H, books) {
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#2a5240"); g.addColorStop(.55, "#1e4634"); g.addColorStop(1, "#33200f");
+  g.addColorStop(0, "#faf2dc"); g.addColorStop(1, "#f3e7c6");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // shelves
-  const spine = ["#5c1220", "#c9a437", "#1e4634", "#6e5316", "#33475e", "#3f5a3a"];
-  for (const x0 of [0, W - 240]) {
-    ctx.fillStyle = "#241407"; ctx.fillRect(x0, 90, 240, 470);
-    for (let row = 0; row < 5; row++)
-      for (let i = 0; i < 22; i++) {
-        ctx.fillStyle = spine[(i + row) % spine.length];
-        ctx.fillRect(x0 + 14 + i * 9.6, 108 + row * 92, 7.5, 72);
-      }
+  // natural side foliage bands
+  for (const x0 of [0, W - 70]) {
+    const fg = ctx.createLinearGradient(x0, 0, x0 + 70, 0);
+    fg.addColorStop(0, "#5d7a3a"); fg.addColorStop(1, "rgba(93,122,58,0)");
+    ctx.fillStyle = fg; ctx.fillRect(x0, 0, 70, H);
   }
-  // arched windows
-  for (const cx of [470, W - 470]) {
-    ctx.fillStyle = "#e9e4cd";
-    ctx.beginPath();
-    ctx.moveTo(cx - 62, 400); ctx.lineTo(cx - 62, 210);
-    ctx.arc(cx, 210, 62, Math.PI, 0); ctx.lineTo(cx + 62, 400); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#2b1c0c"; ctx.lineWidth = 6; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx, 148); ctx.lineTo(cx, 400);
-    ctx.moveTo(cx - 62, 290); ctx.lineTo(cx + 62, 290); ctx.stroke();
-  }
-  // header
-  ctx.fillStyle = "#123524"; ctx.fillRect(0, 0, W, 64);
-  ctx.fillStyle = "#d4af37"; ctx.fillRect(0, 64, W, 2);
-  ctx.fillStyle = "#fff3d6"; ctx.font = "42px Georgia, serif"; ctx.textAlign = "left";
-  ctx.fillText("Avilton ACCC", 88, 46);
-  ctx.font = "22px Georgia, serif"; ctx.textAlign = "right"; ctx.fillStyle = "#ffe9b8";
-  ctx.fillText("Home  •  Books  •  About  •  Cart", W - 88, 42);
-  // centre title
-  ctx.textAlign = "center"; ctx.fillStyle = "#fff6dd";
-  ctx.font = "40px Georgia, serif"; ctx.fillText("Avilton ACCC", W / 2, 190);
-  ctx.font = "30px Georgia, serif"; ctx.fillStyle = "#ffe9b8";
-  ctx.fillText("· Luxury Digital Books ·", W / 2, 232);
-  ctx.font = "23px Georgia, serif"; ctx.fillStyle = "#fff6dd";
-  ctx.fillText("Instant Download, Read Anywhere", W / 2, 266);
-  // book cards from data
-  const themes = { emerald: "#123524", navy: "#12294d", sage: "#2e5c46", gold: "#161616", bordeaux: "#4d0d18" };
-  const cw = 300, gap = 42, xStart = (W - (cw * 4 + gap * 3)) / 2, y = 300, ch = 300;
+  ctx.strokeStyle = "rgba(185,151,91,.9)"; ctx.lineWidth = 2;
+  ctx.strokeRect(14, 14, W - 28, H - 28);
+  ctx.textAlign = "left"; ctx.fillStyle = "#17452e";
+  ctx.font = "bold 30px Georgia, serif"; ctx.fillText("Avilton ACCC", 96, 58);
+  ctx.textAlign = "right"; ctx.font = "24px Georgia, serif";
+  ctx.fillText("Home   Books   About", W - 96, 58);
+  ctx.textAlign = "center";
+  ctx.font = "64px Georgia, serif"; ctx.fillText("Avilton ACCC", W / 2, 140);
+  ctx.font = "30px Georgia, serif"; ctx.fillStyle = "#5d6b55";
+  ctx.fillText("— Practical Digital Books —", W / 2, 186);
+  const cw = 252, gap = 34, xStart = (W - (cw * 5 + gap * 4)) / 2, y = 224, ch = 330;
   books.forEach((b, i) => {
     const x = xStart + i * (cw + gap);
-    ctx.fillStyle = "rgba(18,53,36,.88)";
-    ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 22); ctx.fill();
-    ctx.strokeStyle = "rgba(232,207,138,.8)"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = themes[b.theme] || "#123524";
-    ctx.fillRect(x + 105, y + 22, 90, 135);
-    ctx.strokeStyle = "#d4af37"; ctx.strokeRect(x + 105, y + 22, 90, 135);
-    ctx.fillStyle = "#fff6dd"; ctx.font = "19px Georgia, serif";
-    wrapText(ctx, String(b.title || ""), x + cw / 2, y + 66, 84, 23);
-    ctx.font = "bold 25px Georgia, serif"; ctx.fillStyle = "#fff3d6";
-    ctx.fillText(String(b.title || ""), x + cw / 2, y + 192);
-    ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#f3e7c8";
-    ctx.fillText(String(b.category || "") + " • " + String(b.pages || "") + " Pages", x + cw / 2, y + 220);
-    ctx.font = "bold 26px Georgia, serif"; ctx.fillStyle = "#fff6dd";
-    ctx.fillText("$" + Number(b.price || 0).toFixed(2), x + cw / 2, y + 252);
-    goldButton(ctx, x + cw / 2, y + 272, 190, 34, "Download Now", 19);
+    ctx.fillStyle = "#fdf6e0";
+    ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 20); ctx.fill();
+    ctx.strokeStyle = "rgba(185,151,91,.95)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#17452e"; ctx.font = "bold 21px Georgia, serif";
+    wrapText(ctx, String(b.title || ""), x + cw / 2, y + 52, cw - 36, 27);
+    ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#5d6b55";
+    ctx.fillText(String(b.category || "") + " • " + String(b.pages || "") + " Pages • PDF", x + cw / 2, y + 196);
+    ctx.fillStyle = "#17452e"; ctx.font = "bold 40px Georgia, serif";
+    ctx.fillText("$22", x + cw / 2, y + 256);
+    ctx.font = "bold 20px Arial, sans-serif";
+    ctx.fillText("BUY NOW", x + cw / 2, y + 292);
   });
-  goldButton(ctx, W / 2, H - 34, 330, 42, "How to Buy", 25);
+  ctx.font = "20px Arial, sans-serif"; ctx.fillStyle = "#4c5a45";
+  ctx.fillText("A V I L T O N   A C C C   •   P R A C T I C A L   A C T I O N   S E R I E S", W / 2, H - 42);
 }
 function goldButton(ctx, cx, cy, w, h, label, fontSize) {
   const g = ctx.createLinearGradient(0, cy - h / 2, 0, cy + h / 2);
