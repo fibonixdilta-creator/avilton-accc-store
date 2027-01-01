@@ -1,0 +1,73 @@
+/* Avilton ACCC v62 PRODUCT ONLY — Younes's gallery reference exactly:
+   translucent glass panel over the gallery, cover large at left, texts at
+   right, What's inside + price below, natural-colour pay buttons.
+   Loaded ONLY by book/product pages; home CSS is a separate file, so
+   fixing this page can never distort the home page. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:Georgia,'Times New Roman',serif;background:#120d08;color:#f7ecd2;
+  -webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+body.leaving{opacity:0}
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;font-style:italic;src:url(cormorant-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format('woff2');font-display:swap}
+.product{position:fixed;inset:0;overflow:hidden;background:#120d08;
+  font-family:Cormorant,Georgia,serif;color:#f7ecd2}
+.product .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.product .shade{position:absolute;inset:0;background:rgba(8,5,3,.18)}
+.product .col{position:relative;height:100svh;display:flex;flex-direction:column;
+  padding:max(1.4svh,env(safe-area-inset-top)) max(3.2vw,env(safe-area-inset-right)) max(1.6svh,env(safe-area-inset-bottom)) max(3.2vw,env(safe-area-inset-left));gap:.7svh}
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:.5em;
+  font-family:Montserrat,sans-serif;font-size:clamp(12.5px,3.7vw,16px);font-weight:600;
+  letter-spacing:.04em;color:#f3e5c3;text-decoration:none;padding:.55em 1.05em;border-radius:999px;
+  background:linear-gradient(160deg,rgba(74,64,38,.92),rgba(46,40,22,.94));
+  border:1px solid rgba(217,169,79,.75);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.back:active{transform:scale(.97)}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:.7svh;
+  padding:1.2svh 4.2vw;border-radius:20px;border:1px solid rgba(232,205,150,.55);
+  background:linear-gradient(165deg,rgba(38,29,17,.86),rgba(20,15,9,.9) 55%,rgba(30,22,12,.86));
+  box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,233,189,.22)}
+.panel .main{display:grid;grid-template-columns:32% 1fr;gap:4vw;align-items:start;min-height:0}
+.panel .cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;
+  border:1px solid rgba(232,205,150,.5);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.ornament{text-align:center;color:#d9a94f;font-size:13px;letter-spacing:.35em;line-height:1}
+.cat{font-family:Montserrat,sans-serif;font-size:clamp(9.5px,min(2.9vw,1.5svh),12.5px);font-weight:700;
+  letter-spacing:.16em;color:#e6c37a;text-transform:uppercase;margin:.35em 0 .4em;text-align:center}
+.panel h1{font-size:clamp(19px,min(5.6vw,3svh),27px);line-height:1.12;margin:0;font-weight:600;
+  background:linear-gradient(180deg,#fdf6e3 30%,#e8cd96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.byline{font-style:italic;font-size:clamp(13px,min(3.9vw,2svh),17px);color:#e9d9ae;margin:.3em 0 .5em}
+.badges{display:flex;flex-wrap:wrap;gap:.4em}
+.badges span{font-family:Montserrat,sans-serif;font-size:clamp(9.5px,min(2.9vw,1.5svh),12.5px);font-weight:600;
+  color:#f3e5c3;border:1px solid rgba(232,205,150,.55);border-radius:999px;padding:.32em .8em;
+  background:rgba(20,15,9,.45)}
+.desc{font-size:clamp(12px,min(3.55vw,1.78svh),15.5px);line-height:1.3;color:#f6ead0;margin:.55em 0 0}
+.panel .lower{display:grid;grid-template-columns:1.05fr .95fr;gap:4.5vw;
+  border-top:1px solid rgba(217,169,79,.4);padding-top:1svh}
+.inside h2{font-size:clamp(16px,min(4.8vw,2.5svh),22px);margin:0 0 .35em;color:#fdf6e3;font-weight:600}
+.inside ul{list-style:none;margin:0;padding:0}
+.inside li{font-size:clamp(11.5px,min(3.5vw,1.8svh),15px);line-height:1.28;color:#f6ead0;
+  padding-left:1.1em;position:relative;margin-bottom:.2em}
+.inside li::before{content:"◆";position:absolute;left:0;color:#d9a94f;font-size:.6em;top:.45em}
+.pricebox{border-left:1px solid rgba(217,169,79,.4);padding-left:4.5vw}
+.price{font-size:clamp(30px,min(9vw,4.6svh),42px);line-height:1;color:#fdf6e3;font-weight:600}
+.price small{font-size:.42em;color:#e6c37a;letter-spacing:.08em}
+.facts{list-style:none;margin:.65em 0 0;padding:0}
+.facts li{font-family:Montserrat,sans-serif;font-size:clamp(10px,min(3vw,1.6svh),12.5px);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.45;color:#f0e2bc;margin-bottom:.3em}
+.facts b{color:#fdf6e3;font-weight:700}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:3.5vw}
+.pay{display:flex;align-items:center;justify-content:center;gap:.55em;text-decoration:none;
+  border-radius:14px;padding:.62em .4em;font-family:Cormorant,Georgia,serif;
+  font-size:clamp(17px,min(5.2vw,2.7svh),23px);font-weight:700;letter-spacing:.02em;
+  box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.pay:active{transform:scale(.98)}
+.pay-card{color:#fdf6e3;background:linear-gradient(160deg,#1c5c38,#123f27 60%,#0d2f1d);
+  border:1px solid rgba(232,205,150,.65)}
+.pay-now{color:#1d2a5e;background:linear-gradient(160deg,#fffaf0,#f5e7c6 60%,#ecd9ac);
+  border:1px solid rgba(217,169,79,.8)}
+@media (min-aspect-ratio:3/4){.product .col{max-width:min(94vw,980px);margin:0 auto;width:100%}
+.panel .main{grid-template-columns:250px 1fr}.panel .cover{max-height:46svh}.panel h1{font-size:40px}.desc{font-size:19px}}
+@media (max-height:640px){.product{overflow-y:auto}.product .col{height:auto;min-height:100svh}.panel{flex:none}}
+.back:focus-visible,.pay:focus-visible{outline:2px solid #d9a94f;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+.product.pending .panel{visibility:hidden}

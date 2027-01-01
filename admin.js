@@ -159,7 +159,7 @@ async function renderProducts() {
     if (!res.ok) throw new Error("products");
     const data = await res.json();
     const items = (Array.isArray(data.products) ? data.products : [])
-      .filter((p) => p && typeof p.title === "string" && Number.isFinite(Number(p.price)))
+      .filter((p) => p && typeof p.title === "string" && Number(p.price) > 0 && Number(p.price) <= 9999)
       .slice(0, 50).map((p) =>
       el("li", p.title + " — $" + Number(p.price).toFixed(2) + (p.sample ? " (Sample)" : "")));
     ul.replaceChildren(...(items.length ? items : [el("li", "لا كتب · No books")]));
@@ -180,8 +180,19 @@ byId("file-payment").addEventListener("change", async (e) => {
     return err(box, "خاص كائن JSON · JSON object required");
   const keys = Object.keys(data).slice(0, 50);
   const secretKeys = [];
-  (function scan(v, path, depth) { if (!v || typeof v !== "object" || depth > 8) return;
-    for (const [k, val] of Object.entries(v)) { if (SECRET_KEY_RE.test(k) || (typeof val === "string" && /^(sk-|whop_|sbp_|eyJ[A-Za-z0-9_-]{20,})/.test(val))) secretKeys.push(path + k); scan(val, path + k + ".", depth + 1); } })(data, "", 0);
+  const stack = [[data, ""]];
+  let scanned = 0;
+  while (stack.length && scanned < 5000) {
+    const [v, path] = stack.pop();
+    if (!v || typeof v !== "object") continue;
+    for (const [k, val] of Object.entries(v)) {
+      scanned++;
+      if (SECRET_KEY_RE.test(k) || (typeof val === "string" &&
+          /^(sk-|whop_|sbp_|ghp_|github_pat_|AKIA|xox[baprs]-|-----BEGIN|eyJ[A-Za-z0-9_-]{20,})/.test(val)))
+        secretKeys.push(path + k);
+      if (val && typeof val === "object") stack.push([val, path + k + "."]);
+    }
+  }
   if (secretKeys.length)
     return err(box, "مرفوض: فيه مفاتيح سرية (" + secretKeys.join(", ") +
       ") — الأسرار تُضبط في الـWorker فقط · Secrets belong in the Worker only");
@@ -231,9 +242,9 @@ function drawStorefront(ctx, W, H, books) {
     ctx.fillStyle = "#17452e"; ctx.font = "bold 21px Georgia, serif";
     wrapText(ctx, String(b.title || ""), x + cw / 2, y + 52, cw - 36, 27);
     ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#5d6b55";
-    ctx.fillText(String(b.category || "") + " • " + String(b.pages || "") + " Pages • PDF", x + cw / 2, y + 196);
+    ctx.fillText([b.category, b.pages ? b.pages + " Pages" : "", "PDF"].filter(Boolean).join(" • "), x + cw / 2, y + 196);
     ctx.fillStyle = "#17452e"; ctx.font = "bold 40px Georgia, serif";
-    ctx.fillText(Number.isFinite(Number(b.price)) ? "$" + Number(b.price).toFixed(0) : "—", x + cw / 2, y + 256);
+    ctx.fillText(Number(b.price) > 0 ? "$" + Number(b.price).toFixed(2) : "—", x + cw / 2, y + 256);
     ctx.font = "bold 20px Arial, sans-serif";
     ctx.fillText("BUY NOW", x + cw / 2, y + 292);
   });
@@ -243,6 +254,16 @@ function drawStorefront(ctx, W, H, books) {
 function wrapText(ctx, text, cx, y, maxWidth, lineHeight) {
   const words = text.split(/\s+/); let line = "", yy = y;
   for (const word of words) {
+    if (ctx.measureText(word).width > maxWidth) {
+      if (line) { ctx.fillText(line, cx, yy); yy += lineHeight; line = ""; }
+      let chunk = "";
+      for (const ch of word) {
+        if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+          ctx.fillText(chunk, cx, yy); yy += lineHeight; chunk = ch;
+        } else chunk += ch;
+      }
+      line = chunk; continue;
+    }
     const test = line ? line + " " + word : word;
     if (ctx.measureText(test).width > maxWidth && line) {
       ctx.fillText(line, cx, yy); line = word; yy += lineHeight;
@@ -253,7 +274,9 @@ function wrapText(ctx, text, cx, y, maxWidth, lineHeight) {
 byId("btn-render").addEventListener("click", async () => {
   const canvas = byId("preview-canvas"), box = byId("result-preview");
   const books = await loadBooks();
-  drawStorefront(canvas.getContext("2d"), canvas.width, canvas.height, books);
+  const ctx = canvas.getContext && canvas.getContext("2d");
+  if (!ctx) return err(box, "Canvas غير متاح · Canvas unavailable");
+  drawStorefront(ctx, canvas.width, canvas.height, books);
   const link = byId("btn-download-png");
   link.href = canvas.toDataURL("image/png");
   link.hidden = false;

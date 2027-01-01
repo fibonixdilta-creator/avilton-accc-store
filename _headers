@@ -24,6 +24,7 @@
 
 /*.webp
   Cache-Control: public, max-age=604800, immutable
+  Cross-Origin-Resource-Policy: cross-origin
 
 /*.svg
   Cache-Control: public, max-age=604800, immutable
@@ -43,5 +44,3 @@
   Cache-Control: public, max-age=604800, immutable
   Cross-Origin-Resource-Policy: cross-origin
 
-/*.webp
-  Cross-Origin-Resource-Policy: cross-origin

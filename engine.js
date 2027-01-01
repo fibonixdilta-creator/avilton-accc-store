@@ -5,7 +5,7 @@
    Syntax: {{title}} escaped text, {{price:money}} formatted,
    {{#each books}}...{{/each}} loops, {{slot:hero}} named positions. */
 
-const VAR_RE = /\{\{\s*([#\/]?)([a-zA-Z][\w.-]*)(?::([a-zA-Z]+))?\s*\}\}/g;
+const VAR_RE = /\{\{\s*([#\/]?)([a-zA-Z][\w.-]*)(?::([a-zA-Z][\w-]*))?\s*\}\}/g;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -53,22 +53,36 @@ function format(value, kind) {
 
 function render(source, data = {}) {
   analyse(source); // validates size/type
-  let out = source.replace(
-    /\{\{#each\s+([\w.]+)\}\}([\s\S]*?)\{\{\/each\}\}/g,
-    (_, path, body) => {
-      const items = lookup(data, path);
-      if (!Array.isArray(items)) return "";
-      return items.slice(0, 100).map((item) =>
-        body.replace(VAR_RE, (m, sigil, name, kind) =>
-          sigil ? m : format(name === "this" ? item : lookup(item, name), kind))
-      ).join("");
-    });
-  out = out.replace(VAR_RE, (m, sigil, name, kind) => {
+  const renderVars = (text, scope) => text.replace(VAR_RE, (m, sigil, name, kind) => {
     if (sigil) return "";
     if (name === "slot") return kind ? escapeHtml(lookup(data, "slots." + kind) ?? "") : "";
-    return format(lookup(data, name), kind);
+    return format(name === "this" ? scope : lookup(scope, name), kind);
   });
-  return out;
+  const renderBlock = (text, scope, depth) => {
+    if (depth > 10) return "";
+    let out = "", rest = text;
+    for (;;) {
+      const open = /\{\{#each\s+([\w.]+)\}\}/.exec(rest);
+      if (!open) return out + renderVars(rest, scope);
+      out += renderVars(rest.slice(0, open.index), scope);
+      let i = open.index + open[0].length, level = 1, bodyEnd = -1, afterEnd = -1;
+      const tagRe = /\{\{(#each\s+[\w.]+|\/each)\}\}/g;
+      tagRe.lastIndex = i;
+      let tag;
+      while ((tag = tagRe.exec(rest))) {
+        if (tag[1].startsWith("#")) level++;
+        else if (--level === 0) { bodyEnd = tag.index; afterEnd = tag.index + tag[0].length; break; }
+      }
+      if (bodyEnd < 0) return out + renderVars(rest.slice(open.index), scope);
+      const body = rest.slice(i, bodyEnd);
+      const items = lookup(scope, open[1]);
+      if (Array.isArray(items)) {
+        out += items.slice(0, 100).map((item) => renderBlock(body, item, depth + 1)).join("");
+      }
+      rest = rest.slice(afterEnd);
+    }
+  };
+  return renderBlock(source, data, 0);
 }
 
 /* Turn a finished design + product data into a reusable template:
