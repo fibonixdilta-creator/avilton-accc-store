@@ -1,14 +1,12 @@
-const CACHE="avilton-v47";
-const CORE=["./","books","about","styles-v47.css","app-v47.js","products.json","bg-store-v47.webp","bg-product-v47.webp"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener("fetch",e=>{
-  if(e.request.method!=="GET")return;
-  const url=new URL(e.request.url);
-  if(url.origin!==location.origin)return;
-  if(e.request.mode==="navigate"||url.pathname.endsWith(".html")||url.pathname.endsWith("products.json")){
-    e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(cache=>cache.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(cache=>cache.put(e.request,c));return r;})));
+/* Kill-switch: remove every old cache, unregister, reload open pages once.
+   No fetch handler: the network always serves the newest version. */
+self.addEventListener("install",()=>{self.skipWaiting();});
+self.addEventListener("activate",e=>{
+  e.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.map(k=>caches.delete(k)));
+    await self.registration.unregister();
+    const clients=await self.clients.matchAll({type:"window"});
+    clients.forEach(c=>{try{c.navigate(c.url);}catch(_){}});
+  })());
 });
