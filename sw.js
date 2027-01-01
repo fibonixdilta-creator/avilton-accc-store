@@ -1,12 +1,12 @@
-/* Avilton ACCC v69 — instant cache.
+/* Avilton ACCC v70 — instant cache.
    HTML: stale-while-revalidate — cached page served IMMEDIATELY
    (no 2.5s network wait that made home/product feel blocked),
    fresh copy fetched in background for next visit.
    Extensionless <-> .html keys unified so every route hits cache.
    Lean precache only; the rest caches at runtime. Whop/admin untouched. */
-const CACHE = "avilton-v69";
-const CORE = ["./", "index.html", "styles-home-v69.css", "app-v69.js",
-  "home-v69-small.webp", "icon-192.png", "manifest.webmanifest"];
+const CACHE = "avilton-v70";
+const CORE = ["./", "index.html", "styles-home-v70.css", "app-v70.js",
+  "home-v70.jpg", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)
     .then(c => Promise.allSettled(CORE.map(u => c.add(u))))
