@@ -14,7 +14,14 @@
       "price": 22,
       "sample": false,
       "theme": "emerald",
-      "title": "100 Screen-Free Learning Activities for Kids"
+      "title": "100 Screen-Free Learning Activities for Kids",
+      "inside": [
+        "100 numbered screen-free activities",
+        "Letters, numbers, focus and drawing",
+        "Simple science, movement and structured play",
+        "Tools, setup and safety for each activity",
+        "Easier or harder variations"
+      ]
     },
     {
       "author": "Avilton ACCC",
@@ -29,7 +36,14 @@
       "price": 22,
       "sample": false,
       "theme": "emerald",
-      "title": "The 90-Day Digital Skill Plan"
+      "title": "The 90-Day Digital Skill Plan",
+      "inside": [
+        "Choose one valuable skill",
+        "Set up the tools and training projects",
+        "Build a portfolio step by step",
+        "Write a clear offer",
+        "Work toward your first client"
+      ]
     },
     {
       "author": "Avilton ACCC",
@@ -44,7 +58,14 @@
       "price": 22,
       "sample": false,
       "theme": "emerald",
-      "title": "The 30-Day Ecommerce Sales Plan"
+      "title": "The 30-Day Ecommerce Sales Plan",
+      "inside": [
+        "Improve product pages and photography",
+        "Fix descriptions and checkout",
+        "Recover lost customers",
+        "Handle shipping and abandoned carts",
+        "Measure profit over 30 days"
+      ]
     },
     {
       "author": "Avilton ACCC",
@@ -59,7 +80,14 @@
       "price": 22,
       "sample": false,
       "theme": "emerald",
-      "title": "From Practical Skill to Side Business"
+      "title": "From Practical Skill to Side Business",
+      "inside": [
+        "Choose a safe practical skill",
+        "Prepare tools and workspace",
+        "Price your service with care",
+        "Reach local clients",
+        "Work toward your first 10 clients"
+      ]
     },
     {
       "author": "Avilton ACCC",
@@ -74,7 +102,14 @@
       "price": 22,
       "sample": false,
       "theme": "emerald",
-      "title": "The 60-Day Home Business Launch Plan"
+      "title": "The 60-Day Home Business Launch Plan",
+      "inside": [
+        "Choose a home business idea",
+        "Create an offer and price it",
+        "Price with local costs",
+        "Sell and package your offer",
+        "Get your first customers"
+      ]
     }
   ]
 }
