@@ -1,5 +1,5 @@
-const CACHE="avilton-v46-fix1";
-const CORE=["./","books","about","styles-v46.css","app-v46.js","products.json","bg-store-v46b.svg","bg-product-v46b.svg"];
+const CACHE="avilton-v47";
+const CORE=["./","books","about","styles-v47.css","app-v47.js","products.json","bg-store-v47.webp","bg-product-v47.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
