@@ -1,12 +1,12 @@
-/* Avilton ACCC v71 — instant cache. HTML matched EXACTLY (no ignoreSearch: product.html?id=a must never serve id=b).
+/* Avilton ACCC v72 — instant cache. HTML matched EXACTLY (no ignoreSearch: product.html?id=a must never serve id=b).
    HTML: stale-while-revalidate — cached page served IMMEDIATELY
    (no 2.5s network wait that made home/product feel blocked),
    fresh copy fetched in background for next visit.
    Extensionless <-> .html keys unified so every route hits cache.
    Lean precache only; the rest caches at runtime. Whop/admin untouched. */
-const CACHE = "avilton-v71";
-const CORE = ["./", "index.html", "styles-home-v71.css", "app-v71.js",
-  "home-v71.jpg", "icon-192.png", "manifest.webmanifest"];
+const CACHE = "avilton-v72";
+const CORE = ["./", "index.html", "styles-home-v72.css", "app-v72.js",
+  "home-v72.jpg", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)
     .then(c => Promise.allSettled(CORE.map(u => c.add(u))))

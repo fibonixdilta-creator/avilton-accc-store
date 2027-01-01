@@ -1,0 +1,32 @@
+/* Avilton ACCC v72 HOME ONLY — Younes's official reference image literally, its own lighting, plaques baked in — no overlay added.
+   This file is loaded ONLY by index/books. Product CSS lives in its own
+   file, so fixing the product page can never distort the home page. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:Georgia,'Times New Roman',serif;background:#14100b;color:#f3e5c3;
+  -webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+.sr-only{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:fixed;inset:0;overflow:hidden;background:#14100b}
+.stage .fill{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;
+  display:none}
+.stage .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+}
+.stage .frame>img{display:block;width:100%;height:100%}
+/* exact reference ratio 1:2, cover-fit: eats the whole phone screen,
+   no margins, no distortion; only ceiling/floor edges crop on odd ratios */
+.frame-home{width:max(100vw,50svh);height:max(200vw,100svh)}
+
+@media (min-aspect-ratio:3/4){.frame-home{width:min(100vw,50svh);height:min(200vw,100svh)}}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;min-height:24px}
+.hot:focus-visible{outline:2px solid #d4af69;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+@media (forced-colors:active){.hot{border:1px solid ButtonText}}
+.hot{touch-action:manipulation}
+.hot:active{background:rgba(255,246,220,.14)}
+
+/* v72 — Home/Books/About truly clickable: invisible top zones over the
+   reference itself, no visible element added, design untouched. */
+.topnav{position:absolute;top:0;left:0;right:0;height:9%;display:flex;z-index:5}
+.topnav a{flex:1;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.topnav a:active{background:rgba(255,246,220,.10)}
+.topnav a:focus-visible{outline:2px solid #d4af69;outline-offset:-3px}

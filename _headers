@@ -49,10 +49,10 @@
   Cache-Control: public, max-age=604800, immutable
   Cross-Origin-Resource-Policy: cross-origin
 
-/*-v71.css
+/*-v72.css
   Cache-Control: public, max-age=604800, immutable
 
-/*-v71.js
+/*-v72.js
   Cache-Control: public, max-age=604800, immutable
 
 /100-screen-free-learning-activities-for-kids
