@@ -1,0 +1,22 @@
+/* Avilton ACCC v68 simple pages ONLY (about/404). */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:Georgia,'Times New Roman',serif;background:#171208;color:#f3e5c3;
+  -webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+body.leaving{opacity:0}
+.page{min-height:100svh;background:#171208;padding:28px 20px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{color:#e8cd96;font-size:26px;text-decoration:none}
+nav.main a{color:#f3e5c3;text-decoration:none;margin-left:18px;font-size:18px}
+.hero{text-align:center;padding:44px 0 24px}
+.store-title{font-size:52px;margin:0;color:#f3e5c3;font-weight:600}
+.subtitle{color:#d4af69;font-size:24px;margin:8px 0 20px}
+.ornament{text-align:center;color:#d4af69}
+.intro{font-size:19px;line-height:1.65;color:#efe6d2}
+.intro a{color:#e8cd96}
+.footer{text-align:center;color:#cbb27a;letter-spacing:.14em;font-size:13px;padding:34px 0 8px}
+.info{text-align:left;max-width:680px;margin:0 auto;padding:10px 4px 30px;color:#efe6d2;font-size:18px;line-height:1.65}
+.info h2{color:#e8cd96;font-size:26px;margin:28px 0 8px}.info a{color:#e8cd96}.info ul{line-height:1.9}
+nav.main a:focus-visible,.brand:focus-visible,.info a:focus-visible{outline:2px solid #d9a94f;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
