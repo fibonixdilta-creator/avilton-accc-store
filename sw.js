@@ -1,11 +1,11 @@
-/* Avilton ACCC v59 — smart offline cache.
+/* Avilton ACCC v60 — smart offline cache.
    HTML: network-first (newest version always wins online), cache fallback
    offline. Assets (css/js/webp/png/woff2/json): cache-first, versioned
    cache name; old caches deleted on activation. Whop never intercepted. */
-const CACHE="avilton-v59";
-const CORE=["./", "books.html", "about.html", "404.html", "product.html", "100-screen-free-learning-activities-for-kids.html", "the-90-day-digital-skill-plan.html", "the-30-day-ecommerce-sales-plan.html", "from-practical-skill-to-side-business.html", "the-60-day-home-business-launch-plan.html", "styles-v59.css", "app-v59.js", "home-v59.webp", "gallery-v59.webp", "products.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "book-100-screen-free-learning-activities-for-kids-v44.webp", "book-the-90-day-digital-skill-plan-v44.webp", "book-the-30-day-ecommerce-sales-plan-v44.webp", "book-from-practical-skill-to-side-business-v44.webp", "book-the-60-day-home-business-launch-plan-v44.webp", ];
+const CACHE="avilton-v60";
+const CORE=["./", "books.html", "about.html", "404.html", "product.html", "100-screen-free-learning-activities-for-kids.html", "the-90-day-digital-skill-plan.html", "the-30-day-ecommerce-sales-plan.html", "from-practical-skill-to-side-business.html", "the-60-day-home-business-launch-plan.html", "styles-v60.css", "app-v60.js", "home-v60.webp", "gallery-v60.webp", "products.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "book-100-screen-free-learning-activities-for-kids-v44.webp", "book-the-90-day-digital-skill-plan-v44.webp", "book-the-30-day-ecommerce-sales-plan-v44.webp", "book-from-practical-skill-to-side-business-v44.webp", "book-the-60-day-home-business-launch-plan-v44.webp", "cormorant.woff2", "cormorant-italic.woff2", "montserrat.woff2"];
 self.addEventListener("install",e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate",e=>{
   e.waitUntil((async()=>{
@@ -24,8 +24,7 @@ self.addEventListener("fetch",e=>{
     e.respondWith((async()=>{
       try{
         const fresh=await fetch(req);
-        const cache=await caches.open(CACHE);
-        cache.put(req,fresh.clone());
+        if(fresh.ok){const cache=await caches.open(CACHE);await cache.put(req,fresh.clone());}
         return fresh;
       }catch(_){
         const cached=await caches.match(req,{ignoreSearch:true})||await caches.match(url.pathname+".html")||await caches.match(url.pathname.replace(/\/$/,"")+".html");

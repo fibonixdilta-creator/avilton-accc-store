@@ -38,8 +38,9 @@ function analyse(source) {
 }
 
 function lookup(data, path) {
-  return path.split(".").reduce(
-    (acc, key) => (acc && typeof acc === "object" ? acc[key] : undefined), data);
+  return path.split(".").reduce((acc, key) =>
+    acc && typeof acc === "object" && !["__proto__", "constructor", "prototype"].includes(key)
+      ? acc[key] : undefined, data);
 }
 
 function format(value, kind) {
@@ -47,7 +48,6 @@ function format(value, kind) {
     const n = Number(value);
     return Number.isFinite(n) ? "$" + n.toFixed(2) : "";
   }
-  if (kind === "raw") return String(value ?? ""); // trusted templates only
   return escapeHtml(value);
 }
 

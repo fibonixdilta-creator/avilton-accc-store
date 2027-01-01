@@ -41,7 +41,7 @@ async function imageKind(file) {
   const b = await magic(file, 12);
   if (startsWith(b, [0xff, 0xd8, 0xff])) return "JPEG";
   if (startsWith(b, [0x89, 0x50, 0x4e, 0x47])) return "PNG";
-  if (startsWith(b, [0x52, 0x49, 0x46, 0x46]) && b[8] === 0x57 && b[9] === 0x45) return "WebP";
+  if (startsWith(b, [0x52, 0x49, 0x46, 0x46]) && b[8]===0x57&&b[9]===0x45&&b[10]===0x42&&b[11]===0x50) return "WebP";
   return null;
 }
 function analyseTemplate(text) { return window.AviltonEngine.analyse(text); }
@@ -104,9 +104,9 @@ byId("file-book-layout").addEventListener("change", async (e) => {
   let rendered = "";
   try {
     rendered = window.AviltonEngine.render(r.text, {
-      title: "MAKE MONEY WITH AI", category: "AI & Income", price: 22, pages: 31,
-      slots: { books: "MAKE MONEY WITH AI — $22.00" },
-      books: [{ title: "MAKE MONEY WITH AI", price: 22 }],
+      title: "The 90-Day Digital Skill Plan", category: "Digital Skills", price: 22, pages: 40,
+      slots: { books: "The 90-Day Digital Skill Plan — $22.00" },
+      books: [{ title: "The 90-Day Digital Skill Plan", price: 22 }],
     });
   } catch { rendered = "(تعذّرت المعاينة · preview failed)"; }
   preview.replaceChildren(
@@ -121,8 +121,10 @@ byId("file-book").addEventListener("change", async (e) => {
   const file = e.target.files[0]; if (!file) return;
   if (file.size > LIMITS.book) return err(box, "الملف أكبر من 50MB · File over 50MB");
   const b = await magic(file, 5);
-  const isPdf = startsWith(b, [0x25, 0x50, 0x44, 0x46]);
-  const isEpub = startsWith(b, [0x50, 0x4b, 0x03, 0x04]);
+  const tail = new TextDecoder().decode(await file.slice(Math.max(0, file.size - 2048)).arrayBuffer());
+  const headText = new TextDecoder().decode(await file.slice(0, 4096).arrayBuffer());
+  const isPdf = startsWith(b, [0x25, 0x50, 0x44, 0x46]) && tail.includes("%%EOF");
+  const isEpub = startsWith(b, [0x50, 0x4b, 0x03, 0x04]) && headText.includes("application/epub+zip");
   if (!isPdf && !isEpub) return err(box, "خاص PDF أو ePub حقيقي · Invalid book file");
   ok(box, file.name + " · " + (isPdf ? "PDF" : "ePub") + " · " + fmtSize(file.size) +
      " — جاهز للرفع عند ضبط الأسرار");
@@ -139,7 +141,8 @@ byId("product-form").addEventListener("submit", (e) => {
   const price = Number(f.get("price")), pages = Number(f.get("pages"));
   const description = String(f.get("description") || "").trim().slice(0, 600);
   if (!title) return err(box, "العنوان مطلوب · Title required");
-  if (!Number.isFinite(price) || price < 0 || price > 9999) return err(box, "ثمن غير صالح · Invalid price");
+  if (pages && (!Number.isInteger(pages) || pages < 1 || pages > 100000)) return err(box, "عدد صفحات غير صالح · Invalid pages");
+  if (!Number.isFinite(price) || price <= 0 || price > 9999) return err(box, "ثمن غير صالح · Invalid price");
   const card = el("div", null, "draft-card");
   card.append(el("h3", title),
     el("div", (category || "—") + (pages ? " · " + pages + " Pages" : "")),
@@ -152,6 +155,7 @@ async function renderProducts() {
   const ul = byId("products-list");
   try {
     const res = await fetch("products.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("products");
     const data = await res.json();
     const items = (data.products || []).slice(0, 50).map((p) =>
       el("li", p.title + " — $" + Number(p.price).toFixed(2) + (p.sample ? " (Sample)" : "")));
@@ -172,11 +176,13 @@ byId("file-payment").addEventListener("change", async (e) => {
   if (!data || typeof data !== "object" || Array.isArray(data))
     return err(box, "خاص كائن JSON · JSON object required");
   const keys = Object.keys(data).slice(0, 50);
-  const secretKeys = keys.filter((k) => SECRET_KEY_RE.test(k));
+  const secretKeys = [];
+  (function scan(v, path) { if (!v || typeof v !== "object") return;
+    for (const [k, val] of Object.entries(v)) { if (SECRET_KEY_RE.test(k)) secretKeys.push(path + k); scan(val, path + k + "."); } })(data, "");
   if (secretKeys.length)
     return err(box, "مرفوض: فيه مفاتيح سرية (" + secretKeys.join(", ") +
       ") — الأسرار تُضبط في الـWorker فقط · Secrets belong in the Worker only");
-  const safe = keys.map((k) => k + " = " + String(data[k]).slice(0, 80));
+  const safe = keys.map((k) => k + " = [hidden]");
   ok(box, file.name + " · " + keys.length + " إعدادًا بلا أسرار");
   preview.replaceChildren(el("p", "إعدادات دفع آمنة · Safe payment settings:"),
     el("pre", safe.join("\n") || "—"));
@@ -187,6 +193,7 @@ byId("file-payment").addEventListener("change", async (e) => {
 async function loadBooks() {
   try {
     const res = await fetch("products.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("products");
     const data = await res.json();
     return (data.products || []).slice(0, 5);
   } catch { return []; }
@@ -222,20 +229,12 @@ function drawStorefront(ctx, W, H, books) {
     ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#5d6b55";
     ctx.fillText(String(b.category || "") + " • " + String(b.pages || "") + " Pages • PDF", x + cw / 2, y + 196);
     ctx.fillStyle = "#17452e"; ctx.font = "bold 40px Georgia, serif";
-    ctx.fillText("$22", x + cw / 2, y + 256);
+    ctx.fillText("$" + Number(b.price || 22).toFixed(0), x + cw / 2, y + 256);
     ctx.font = "bold 20px Arial, sans-serif";
     ctx.fillText("BUY NOW", x + cw / 2, y + 292);
   });
   ctx.font = "20px Arial, sans-serif"; ctx.fillStyle = "#4c5a45";
   ctx.fillText("A V I L T O N   A C C C   •   P R A C T I C A L   A C T I O N   S E R I E S", W / 2, H - 42);
-}
-function goldButton(ctx, cx, cy, w, h, label, fontSize) {
-  const g = ctx.createLinearGradient(0, cy - h / 2, 0, cy + h / 2);
-  g.addColorStop(0, "#f6dd8f"); g.addColorStop(.55, "#d4af37"); g.addColorStop(1, "#b8912a");
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fill();
-  ctx.fillStyle = "#3a2c05"; ctx.font = "bold " + fontSize + "px Georgia, serif";
-  ctx.textAlign = "center"; ctx.fillText(label, cx, cy + fontSize / 3);
 }
 function wrapText(ctx, text, cx, y, maxWidth, lineHeight) {
   const words = text.split(/\s+/); let line = "", yy = y;
@@ -274,7 +273,7 @@ byId("btn-health").addEventListener("click", async () => {
       if (r.ok || path === "/") break;
     } catch (e) { detail = String(e && e.message || e); }
   }
-  const alive = status !== null;
+  const alive = status !== null && status >= 200 && status < 400;
   box.textContent = alive
     ? "السيرفر يرد · Server responding (HTTP " + status + ") " + detail
     : "السيرفر لا يرد · Server unreachable: " + detail;
