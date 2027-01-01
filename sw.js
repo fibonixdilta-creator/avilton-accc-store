@@ -1,24 +1,12 @@
-/* Avilton ACCC v68 — smart offline cache, lean precache.
-   HTML/products.json: network-first, short timeout, cache fallback.
-   Versioned assets: cache-first. Admin: never intercepted/cached.
-   Whop: never intercepted. Old Avilton caches deleted on activation. */
-const CACHE = "avilton-v68";
-const CORE = ["./", "books.html", "about.html", "404.html", "product.html",
-  "100-screen-free-learning-activities-for-kids.html",
-  "the-90-day-digital-skill-plan.html",
-  "the-30-day-ecommerce-sales-plan.html",
-  "from-practical-skill-to-side-business.html",
-  "the-60-day-home-business-launch-plan.html",
-  "styles-home-v68.css", "styles-product-v68.css", "styles-page-v68.css",
-  "app-v68.js", "product-v68.js", "home-v68-small.webp",
-  "gallery-v68-small.webp", "products.json", "manifest.webmanifest",
-  "icon-192.png", "icon-512.png",
-  "book-100-screen-free-learning-activities-for-kids-v68.webp",
-  "book-the-90-day-digital-skill-plan-v68.webp",
-  "book-the-30-day-ecommerce-sales-plan-v68.webp",
-  "book-from-practical-skill-to-side-business-v68.webp",
-  "book-the-60-day-home-business-launch-plan-v68.webp",
-  "cormorant.woff2", "cormorant-italic.woff2", "montserrat.woff2"];
+/* Avilton ACCC v69 — instant cache.
+   HTML: stale-while-revalidate — cached page served IMMEDIATELY
+   (no 2.5s network wait that made home/product feel blocked),
+   fresh copy fetched in background for next visit.
+   Extensionless <-> .html keys unified so every route hits cache.
+   Lean precache only; the rest caches at runtime. Whop/admin untouched. */
+const CACHE = "avilton-v69";
+const CORE = ["./", "index.html", "styles-home-v69.css", "app-v69.js",
+  "home-v69-small.webp", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)
     .then(c => Promise.allSettled(CORE.map(u => c.add(u))))
@@ -27,28 +15,21 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys
-      .filter(k => k.startsWith("avilton-") && k !== CACHE)
+    await Promise.all(keys.filter(k => k.startsWith("avilton-") && k !== CACHE)
       .map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
-async function put(cache, req, res) {
-  try { await cache.put(req, res); } catch (_) { /* quota: serve anyway */ }
+function htmlKeys(url) {
+  const p = url.pathname;
+  const keys = [p];
+  if (p.endsWith("/")) keys.push(p + "index.html");
+  else if (!p.endsWith(".html")) keys.push(p + ".html");
+  else keys.push(p.replace(/\.html$/, ""));
+  return keys;
 }
-async function networkFirst(req, timeoutMs) {
-  const cache = await caches.open(CACHE);
-  const cached = await caches.match(req, { ignoreSearch: true });
-  const network = fetch(req).then(async fresh => {
-    if (fresh.status === 200) await put(cache, req, fresh.clone());
-    return fresh;
-  });
-  if (!cached) return network;
-  let timer;
-  const slow = new Promise(resolve => { timer = setTimeout(() => resolve(null), timeoutMs); });
-  const winner = await Promise.race([network.catch(() => null), slow]);
-  clearTimeout(timer);
-  return winner || cached;
+async function put(req, res) {
+  try { const c = await caches.open(CACHE); await c.put(req, res); } catch (_) {}
 }
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -60,30 +41,33 @@ self.addEventListener("fetch", e => {
     (req.headers.get("accept") || "").includes("text/html");
   if (isHTML) {
     e.respondWith((async () => {
-      try {
-        return await networkFirst(req, 2500);
-      } catch (_) {
-        const cached = await caches.match(req, { ignoreSearch: true }) ||
-          await caches.match(url.pathname + ".html") ||
-          await caches.match(url.pathname.replace(/\/$/, "") + ".html");
-        return cached || caches.match("./");
+      let cached = null;
+      for (const k of htmlKeys(url)) {
+        cached = await caches.match(k, { ignoreSearch: true });
+        if (cached) break;
       }
+      const network = fetch(req).then(async fresh => {
+        if (fresh.status === 200) await put(req, fresh.clone());
+        return fresh;
+      }).catch(() => null);
+      if (cached) { e.waitUntil(network); return cached; }
+      const fresh = await network;
+      return fresh || (await caches.match("./")) || Response.error();
     })());
     return;
   }
-  if (url.pathname.endsWith("/products.json") ||
-      url.pathname.endsWith("/manifest.webmanifest")) {
-    e.respondWith(networkFirst(req, 2500).catch(() => caches.match(req)));
-    return;
-  }
   e.respondWith((async () => {
-    const cached = await caches.match(req);
-    if (cached) return cached;
-    const fresh = await fetch(req);
-    if (fresh.status === 200) {
-      const cache = await caches.open(CACHE);
-      await put(cache, req, fresh.clone());
+    const cached = await caches.match(req, { ignoreSearch: true });
+    if (cached) {
+      if (url.pathname.endsWith("products.json")) {
+        e.waitUntil(fetch(req).then(async f => {
+          if (f.status === 200) await put(req, f.clone());
+        }).catch(() => {}));
+      }
+      return cached;
     }
+    const fresh = await fetch(req);
+    if (fresh.status === 200) await put(req, fresh.clone());
     return fresh;
   })());
 });
