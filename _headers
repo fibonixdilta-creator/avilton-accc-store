@@ -45,8 +45,36 @@
   Cross-Origin-Resource-Policy: cross-origin
 
 
-/*-v70.css
+/*.jpg
+  Cache-Control: public, max-age=604800, immutable
+  Cross-Origin-Resource-Policy: cross-origin
+
+/*-v71.css
   Cache-Control: public, max-age=604800, immutable
 
-/*-v70.js
+/*-v71.js
   Cache-Control: public, max-age=604800, immutable
+
+/100-screen-free-learning-activities-for-kids
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/the-90-day-digital-skill-plan
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/the-30-day-ecommerce-sales-plan
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/from-practical-skill-to-side-business
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/the-60-day-home-business-launch-plan
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/books
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/about
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+/product
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
