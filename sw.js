@@ -1,19 +1,9 @@
-/* Avilton ACCC v56 — smart offline cache.
+/* Avilton ACCC v57 — smart offline cache.
    HTML: network-first (newest version always wins online), cache fallback
    offline. Assets (css/js/webp/png/woff2/json): cache-first, versioned
    cache name; old caches deleted on activation. Whop never intercepted. */
-const CACHE="avilton-v56";
-const CORE=["./","books.html","about.html","404.html","product.html",
-"100-screen-free-learning-activities-for-kids.html","the-90-day-digital-skill-plan.html",
-"the-30-day-ecommerce-sales-plan.html","from-practical-skill-to-side-business.html",
-"the-60-day-home-business-launch-plan.html","styles-v56.css","app-v56.js",
-"stage-salon-v56.webp","gallery-v56.webp","beach-top-v52.webp","products.json","manifest.webmanifest",
-"icon-192.png","icon-512.png","cormorant.woff2","cormorant-italic.woff2","montserrat.woff2",
-"book-100-screen-free-learning-activities-for-kids-v44.webp",
-"book-the-90-day-digital-skill-plan-v44.webp",
-"book-the-30-day-ecommerce-sales-plan-v44.webp",
-"book-from-practical-skill-to-side-business-v44.webp",
-"book-the-60-day-home-business-launch-plan-v44.webp"];
+const CACHE="avilton-v57";
+const CORE=["./", "books.html", "about.html", "404.html", "product.html", "100-screen-free-learning-activities-for-kids.html", "the-90-day-digital-skill-plan.html", "the-30-day-ecommerce-sales-plan.html", "from-practical-skill-to-side-business.html", "the-60-day-home-business-launch-plan.html", "styles-v57.css", "app-v57.js", "home-v57.webp", "products.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "product-100-screen-free-learning-activities-for-kids-v57.webp", "product-the-90-day-digital-skill-plan-v57.webp", "product-the-30-day-ecommerce-sales-plan-v57.webp", "product-from-practical-skill-to-side-business-v57.webp", "product-the-60-day-home-business-launch-plan-v57.webp"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
 });

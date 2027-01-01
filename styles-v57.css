@@ -1,0 +1,36 @@
+/* Avilton ACCC v57 — Younes's two images ARE the design.
+   No visible element added: home is his salon image itself with invisible
+   tap zones over its own $22 BUY NOW plaques; product pages are his gallery
+   image with cover/info replaced per book. Blurred copy of the same image
+   fills any leftover screen so nothing is cropped, stretched or empty. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:Georgia,'Times New Roman',serif;background:#14100b;color:#f3e5c3;
+  -webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+body.leaving{opacity:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:fixed;inset:0;overflow:hidden;background:#14100b}
+.stage .fill{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;
+  filter:blur(26px) brightness(.72);transform:scale(1.06)}
+.stage .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  animation:stage-in .45s ease both}
+.stage .frame>img{display:block;width:100%;height:100%}
+.frame-home{width:min(100vw,50svh);height:min(200vw,100svh)}
+.frame-product{width:min(100vw,66.667svh);height:min(150vw,100svh)}
+@keyframes stage-in{from{opacity:0}to{opacity:1}}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer}
+.hot:focus-visible{outline:2px solid #d4af69;outline-offset:-2px}
+/* about / 404 simple pages */
+.page{min-height:100svh;background:#171208;padding:28px 20px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{color:#e8cd96;font-size:26px;text-decoration:none}
+nav.main a{color:#f3e5c3;text-decoration:none;margin-left:18px;font-size:18px}
+.hero{text-align:center;padding:44px 0 24px}
+.store-title{font-size:52px;margin:0;color:#f3e5c3;font-weight:600}
+.subtitle{color:#d4af69;font-size:24px;margin:8px 0 20px}
+.intro{font-size:19px;line-height:1.65;color:#efe6d2}
+.intro a{color:#e8cd96}
+.footer{text-align:center;color:#cbb27a;letter-spacing:.14em;font-size:13px;padding:34px 0 8px}
+.seo{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.stage .frame{animation:none}body{transition:none}}
