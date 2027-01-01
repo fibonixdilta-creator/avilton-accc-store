@@ -1,0 +1,33 @@
+/* Avilton ACCC v66 HOME ONLY — reduced natural light, no glow, no fog — Younes's salon image exactly as given.
+   This file is loaded ONLY by index/books. Product CSS lives in its own
+   file, so fixing the product page can never distort the home page. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:Georgia,'Times New Roman',serif;background:#14100b;color:#f3e5c3;
+  -webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+body.leaving{opacity:0}
+.sr-only{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:fixed;inset:0;overflow:hidden;background:#14100b}
+.stage .fill{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;
+  display:none}
+.stage .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+}
+.stage .frame>img{display:block;width:100%;height:100%}
+/* exact reference ratio 1:2, cover-fit: eats the whole phone screen,
+   no margins, no distortion; only ceiling/floor edges crop on odd ratios */
+.frame-home{width:max(100vw,50svh);height:max(200vw,100svh)}
+
+@media (min-aspect-ratio:3/4){.frame-home{width:min(100vw,50svh);height:min(200vw,100svh)}}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;min-height:24px}
+.hot:focus-visible{outline:2px solid #d4af69;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+@media (forced-colors:active){.hot{border:1px solid ButtonText}}
+/* v66: luxury BUY NOW plaques — deep emerald, gold line, cream-gold text */
+.frame-home{--fw:max(100vw,50svh)}
+@media (min-aspect-ratio:3/4){.frame-home{--fw:min(100vw,50svh)}}
+.buy{position:absolute;inset:0 2%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--fw)*.0035);border-radius:calc(var(--fw)*.024);background:linear-gradient(165deg,#175c3a 0%,#0b3d2a 45%,#052419 100%);border:1px solid #c9a45c;box-shadow:inset 0 0 0 1px rgba(240,217,160,.35),inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.45);color:#f0d9a0;font-family:Georgia,'Times New Roman',serif;line-height:1;text-align:center}
+.buy b{font-size:calc(var(--fw)*.044);font-weight:700;letter-spacing:.02em}
+.buy>span{font-size:calc(var(--fw)*.0245);font-weight:700;letter-spacing:.22em;padding-left:.22em;border-top:1px solid rgba(201,164,92,.65);padding-top:calc(var(--fw)*.0045)}
+.hot{touch-action:manipulation}
+.hot:active .buy{transform:scale(.965);filter:brightness(1.18)}
+.buy{transition:transform .06s ease,filter .06s ease}
