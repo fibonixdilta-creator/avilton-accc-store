@@ -1,0 +1,27 @@
+/* Avilton ACCC v81 HOME — single clean file, exact 1:2 reference,
+   contain-fit: never cropped, never zoomed, never distorted. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;background:#14100b;color:#f3e5c3;-webkit-tap-highlight-color:transparent}
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format('woff2');font-display:swap}
+.sr-only{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:fixed;inset:0;overflow:hidden;background:#14100b}
+.stage .fill{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(28px) brightness(.55);display:block}
+.stage .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);container-type:size}
+.stage .frame>img{display:block;width:100%;height:100%;object-fit:fill}
+.frame-home{width:min(100vw,50svh);height:min(200vw,100svh)}
+.hot{position:absolute;display:block;background:transparent;border:0;padding:0;cursor:pointer;min-height:24px;touch-action:manipulation}
+.hot:focus-visible{outline:2px solid #d4af69;outline-offset:-2px}
+.hot:active{background:rgba(255,246,220,.14)}
+.topnav{position:absolute;top:0;left:0;right:0;height:9%;display:flex;z-index:5}
+.topnav a{flex:1;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.topnav a:active{background:rgba(255,246,220,.10)}
+.topnav a:focus-visible{outline:2px solid #d4af69;outline-offset:-3px}
+.buy-plaque .plaque-in{position:absolute;inset:-8% -7%;display:flex;align-items:center;justify-content:center;gap:1cqw;padding:0 1.6cqw;color:#f6ecd4;background:linear-gradient(165deg,#46b978,#258a52 58%,#17663c);border:1px solid rgba(201,162,90,.92);border-radius:999px 999px 2.2cqw 2.2cqw;box-shadow:0 .7cqw 1.8cqw rgba(20,16,8,.38),inset 0 1px 0 rgba(255,248,225,.28);font-family:Georgia,'Times New Roman',serif;pointer-events:none;overflow:hidden;white-space:nowrap;transition:transform .06s ease,filter .06s ease}
+.buy-plaque .plaque-in::before{content:"";position:absolute;inset:.7cqw;border:1px solid rgba(246,236,212,.42);border-radius:999px 999px 1.6cqw 1.6cqw;pointer-events:none}
+.buy-plaque b{font-size:2.7cqw;font-weight:700;letter-spacing:.02em;line-height:1}
+.buy-plaque i{width:1px;height:52%;background:linear-gradient(transparent,rgba(201,162,90,.95),transparent)}
+.buy-plaque strong{font-family:Montserrat,Arial,sans-serif;font-size:1.95cqw;font-weight:800;letter-spacing:.07em;line-height:1}
+.buy-plaque:active .plaque-in{filter:brightness(1.16);transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (forced-colors:active){.hot{border:1px solid ButtonText}}
