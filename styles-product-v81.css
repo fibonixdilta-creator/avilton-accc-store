@@ -1,0 +1,77 @@
+/* Avilton ACCC v81 PRODUCT — single clean deterministic file.
+   No layered overrides. Exact sizes, no zoom, no distortion. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;background:#0d0a07;color:#f7ecd2;-webkit-tap-highlight-color:transparent}
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;font-style:italic;src:url(cormorant-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format('woff2');font-display:swap}
+img{max-width:100%}
+.product{position:fixed;inset:0;overflow:hidden;background:#0d0a07;font-family:Cormorant,Georgia,serif;color:#f7ecd2}
+.product .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.product .shade{position:absolute;inset:0;background:rgba(5,3,2,.24)}
+.product .col{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(6svh,env(safe-area-inset-top)) 1.5vw max(1svh,env(safe-area-inset-bottom))}
+.back{position:absolute;top:max(.7svh,env(safe-area-inset-top));left:1.5vw;z-index:6;display:inline-flex;align-items:center;font-family:Montserrat,sans-serif;font-size:clamp(11px,3.2vw,15px);font-weight:600;letter-spacing:.04em;color:#f6ecd4;text-decoration:none;padding:.5em 1em;border-radius:999px 999px 999px 12px;background:linear-gradient(160deg,rgba(46,89,65,.94),rgba(21,46,33,.96));border:1px solid rgba(201,162,90,.85);box-shadow:0 4px 14px rgba(0,0,0,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.back:active{transform:scale(.97)}
+.panel{position:relative;width:min(97vw,54svh,860px);height:min(92svh,calc(100svh - 7svh));overflow:hidden;display:flex;flex-direction:column;gap:1.4cqw;padding:3.4cqw 4.4cqw 3cqw;border-radius:9cqw 9cqw 4.5cqw 4.5cqw;border:1px solid rgba(201,162,90,.78);background:linear-gradient(165deg,rgba(35,27,17,.92),rgba(19,14,9,.95) 55%,rgba(28,21,12,.92));box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,162,90,.28);container-type:inline-size}
+.panel>*{flex:none;min-width:0}
+.panel .main{display:grid;grid-template-columns:34% minmax(0,1fr);gap:4cqw;align-items:start;min-height:min-content}
+.panel .cover{width:100%;height:auto;max-height:34svh;aspect-ratio:2/3;object-fit:cover;border-radius:1.2cqw;border:1px solid rgba(201,162,90,.85);outline:1px solid rgba(201,162,90,.38);outline-offset:.8cqw;background:linear-gradient(165deg,#3a2c1a,#1d150d);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.ornament{display:flex;align-items:center;justify-content:center;gap:2.4cqw;color:#c9a25a;font-size:3cqw;line-height:1;margin:0}
+.ornament::before,.ornament::after{content:"";height:1px;width:14cqw;background:linear-gradient(90deg,transparent,rgba(201,162,90,.85))}
+.ornament::after{background:linear-gradient(90deg,rgba(201,162,90,.85),transparent)}
+.cat{font-family:Montserrat,sans-serif;font-size:2.6cqw;font-weight:700;letter-spacing:.16em;color:#d8b878;text-transform:uppercase;margin:.5em 0 .45em;text-align:center;overflow-wrap:anywhere}
+.panel h1{font-size:5.7cqw;line-height:1.12;margin:0;font-weight:600;color:#faf1dc;overflow-wrap:break-word}
+.byline{font-style:italic;font-size:3.8cqw;color:#e9d9ae;margin:.35em 0 .55em}
+.badges{display:flex;flex-wrap:wrap;gap:.45em}
+.badges span{font-family:Montserrat,sans-serif;font-size:2.6cqw;font-weight:600;color:#f3e5c3;border:1px solid rgba(201,162,90,.68);border-radius:999px;padding:.34em .85em;background:rgba(12,9,6,.55);white-space:nowrap}
+.desc{position:relative;font-size:3.2cqw;line-height:1.3;color:#f8edd4;margin:2cqw 0 0;padding:2cqw 2.6cqw;border:1px solid rgba(201,162,90,.62);border-radius:1.6cqw;background:linear-gradient(165deg,rgba(46,36,22,.55),rgba(20,15,10,.55));overflow-wrap:break-word}
+.desc::before{content:"❦";position:absolute;top:-.72em;left:50%;transform:translateX(-50%);padding:0 .45em;background:#241b11;color:#c9a25a;font-size:3.2cqw;line-height:1}
+.panel .lower{display:grid;grid-template-columns:1.05fr .95fr;gap:4cqw;border-top:1px solid rgba(201,162,90,.55);padding-top:2cqw;min-height:min-content}
+.inside,.pricebox{border:1px solid rgba(201,162,90,.34);border-radius:1.6cqw;padding:2.2cqw 2.6cqw;background:rgba(14,10,7,.38);min-width:0}
+.inside h2{font-size:4.2cqw;margin:0 0 .4em;color:#e3c98f;font-weight:600;border-bottom:1px solid rgba(201,162,90,.4);padding-bottom:.28em}
+.inside ul{list-style:none;margin:0;padding:0}
+.inside li{font-size:3cqw;line-height:1.28;color:#f6ead0;padding-left:1.1em;position:relative;margin-bottom:.28em;overflow-wrap:break-word}
+.inside li::before{content:"◆";position:absolute;left:0;color:#d9a94f;font-size:.6em;top:.45em}
+.price{font-size:7.8cqw;white-space:nowrap;line-height:1;color:#fdf6e3;font-weight:600}
+.price small{font-size:.42em;color:#d8b878;letter-spacing:.08em}
+.taxnote{font-family:Montserrat,sans-serif;font-size:2.5cqw;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e3c98f;margin:.45em 0 0}
+.facts{list-style:none;margin:.7em 0 0;padding:0}
+.facts li{font-family:Montserrat,sans-serif;font-size:2.45cqw;letter-spacing:.02em;text-transform:uppercase;line-height:1.42;color:#f0e2bc;margin-bottom:.35em;overflow-wrap:break-word}
+.facts b{color:#fdf6e3;font-weight:700}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:auto;padding-top:1.6cqw}
+.pay{position:relative;display:flex;align-items:center;justify-content:center;gap:.5em;min-height:12.5cqw;padding:.55em .3em;text-decoration:none;border-radius:999px 999px 3cqw 3cqw;font-family:Cormorant,Georgia,serif;font-size:4.9cqw;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .06s ease,filter .06s ease}
+.pay::before{content:"";position:absolute;inset:1cqw;border:1px solid rgba(246,236,212,.5);border-radius:999px 999px 2.2cqw 2.2cqw;pointer-events:none}
+.pay::after{content:"◆";position:absolute;top:.24em;left:50%;transform:translateX(-50%);font-size:.32em;line-height:1;color:#d8b878;pointer-events:none}
+.pay:active,.pay.pressed{transform:scale(.965);filter:brightness(1.14)}
+.pay-card{color:#f8efdb;border:1px solid rgba(201,162,90,.95);background:linear-gradient(165deg,#2e5941,#1d3d2c 58%,#142c20)}
+.pay-now{color:#fff3df;border:1px solid rgba(216,184,120,.95);background:linear-gradient(165deg,#9a5a3c,#74402a 58%,#552d1e)}
+.trust{font-family:Montserrat,sans-serif;font-size:2.5cqw;line-height:1.45;color:#f0e2bc;text-align:center;margin:.8cqw 0 0}
+.trust a{color:#e3c98f}
+.back:focus-visible,.pay:focus-visible{outline:2px solid #d9a94f;outline-offset:3px}
+.product.pending .panel{visibility:hidden}
+@media (max-width:699px){
+  .panel{width:97vw;height:92svh;padding:3.2vw 4vw 2.6vw;gap:1.6vw;border-radius:8vw 8vw 4vw 4vw}
+  .panel .main{gap:4vw}.panel .cover{max-height:34svh}
+  .ornament{font-size:3vw}.cat{font-size:2.5vw}
+  .panel h1{font-size:5.4vw}.byline{font-size:3.6vw}.badges span{font-size:2.5vw}
+  .desc{font-size:3.25vw;margin-top:2vw;padding:2vw 2.6vw}
+  .panel .lower{gap:4vw;padding-top:2vw}.inside,.pricebox{padding:2.2vw 2.6vw}
+  .inside h2{font-size:4.2vw}.inside li{font-size:3vw}
+  .price{font-size:7.8vw}.taxnote{font-size:2.5vw}.facts li{font-size:2.45vw}
+  .pay{min-height:12.5vw;font-size:4.9vw}.trust{font-size:2.5vw}
+}
+@media (min-width:700px){
+  .panel{width:min(62svh,760px);height:min(93svh,calc(100svh - 14px));padding:22px 30px 18px;gap:12px;border-radius:54px 54px 28px 28px}
+  .panel .main{grid-template-columns:190px minmax(0,1fr);gap:26px}
+  .panel .cover{width:190px;height:285px;max-height:285px}
+  .ornament{font-size:18px}.cat{font-size:12px}
+  .panel h1{font-size:34px}.byline{font-size:20px}.badges span{font-size:12px}
+  .desc{font-size:16.5px;margin-top:12px;padding:12px 15px}
+  .panel .lower{gap:26px;padding-top:12px}.inside,.pricebox{padding:13px 16px}
+  .inside h2{font-size:22px}.inside li{font-size:15px}
+  .price{font-size:42px}.taxnote{font-size:12px}.facts li{font-size:12.5px}
+  .pay{min-height:56px;font-size:24px;border-radius:999px 999px 18px 18px}
+  .trust{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

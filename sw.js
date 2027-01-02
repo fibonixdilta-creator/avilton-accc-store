@@ -4,7 +4,7 @@
    fresh copy fetched in background for next visit.
    Extensionless <-> .html keys unified so every route hits cache.
    Lean precache only; the rest caches at runtime. Whop/admin untouched. */
-const CACHE = "avilton-v80";
+const CACHE = "avilton-v81";
 const CORE = ["./", "index.html", "styles-home-v74.css", "app-v73.js",
   "home-v72.jpg", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", e => {
